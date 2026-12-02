@@ -1,0 +1,31 @@
+<footer class="pie banda banda--oscura">
+  <div class="ancho pie__rejilla">
+    <div class="pila">
+      <img src="{{ '/img/since-logo.avif' | relative_url }}" width="135" height="44" alt="Since" loading="lazy">
+      <p>{{ site.pie_texto }}</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <nav aria-label="Pie">
+      <ul class="pie__lista">
+        {%- for item in site.data.menu %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
+        {%- endfor %}
+        {%- for item in site.data.legales %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+  <div class="ancho pie__base">
+    <nav class="selector" aria-label="Since en otros países">
+      <p>Since en:</p>
+      <ul>
+        {%- for p in site.data.paises %}
+        {%- assign clave = p[0] -%}{%- assign d = p[1] %}
+        <li>{% if clave == site.pais %}<a href="{{ '/' | relative_url }}" aria-current="page">{{ d.nombre }}</a>{% elsif d.lanzado == true %}<a href="{{ d.url }}">{{ d.nombre }}</a>{% else %}<span>{{ d.nombre }}, pronto</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <p>© {{ site.time | date: '%Y' }} Since Marketing</p>
+  </div>
+</footer>

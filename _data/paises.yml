@@ -1,0 +1,37 @@
+# Datos de la sección «presencia internacional» y del selector de país del pie.
+# Son los mismos en los tres sitios; cada sitio marca el suyo con `pais:` en _config.yml.
+# Fuente de cada dato: el sitio publicado de ese país (revisado el 2026-12-02).
+# El precio de México sale de since-mexico/_data/precios.yml: si cambia allí, se cambia aquí.
+
+co:
+  nombre: Colombia
+  lanzado: true
+  url: https://agenciasincemarketing.com/
+  dominio: agenciasincemarketing.com
+  lineas:
+    - WhatsApp +57 316 052 0942
+    - Precios en pesos colombianos, redes sociales desde $750.000/mes
+    - "Sede en Bogotá: Cra. 59 #152-52, piso 4"
+  enlace: { texto: Casos de éxito, url: "https://agenciasincemarketing.com/casos-exito-latinoamerica/" }
+
+ec:
+  nombre: Ecuador
+  lanzado: true
+  url: https://agenciamarketingecuador.com/
+  dominio: agenciamarketingecuador.com
+  lineas:
+    - WhatsApp +593 99 517 1362
+    - Precios en dólares, planes desde $180/mes
+    - Quito, Guayaquil, Cuenca, Ambato, Loja y Manta
+  enlace: { texto: Caso Holographic Ecuador, url: "https://agenciamarketingecuador.com/casos-exito/#holographic-ecuador" }
+
+mx:
+  nombre: México
+  lanzado: false                             # true cuando el dominio esté comprado y el sitio publicado
+  url: https://sincemarketing.mx/            # [confirmar] dominio pendiente de compra
+  dominio: sincemarketing.mx                 # [confirmar]
+  lineas:
+    - WhatsApp [dato]
+    - Precios en pesos mexicanos, redes sociales desde $5,100/mes
+    - Clienta en Nezahualcóyotl, Estado de México
+  enlace: { texto: Ver el sitio de la clienta, url: "https://serviciosdentalespersonalizados.mx/" }

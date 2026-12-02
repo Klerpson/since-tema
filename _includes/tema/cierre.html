@@ -1,0 +1,18 @@
+{%- comment -%} Cierre de página con el CTA. Parámetros: titulo, texto, boton, mensaje, ubicacion, garantia, personas (opcional: fotos reales del equipo en fila). {%- endcomment -%}
+<section class="banda banda--oscura cierre">
+  <div class="ancho cierre__caja">
+    {%- if include.personas %}
+    <ul class="avatares" aria-label="Parte del equipo de Since">
+      {%- for p in include.personas %}
+      <li><img src="{{ p.foto | relative_url }}" width="300" height="350" alt="{{ p.nombre }}" loading="lazy" decoding="async"></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <h2>{{ include.titulo }}</h2>
+    <p>{{ include.texto }}</p>
+    <div class="cta">
+      {% include tema/boton-wa.html texto=include.boton mensaje=include.mensaje ubicacion=include.ubicacion %}
+      <p class="cta__garantia">{{ include.garantia }}</p>
+    </div>
+  </div>
+</section>

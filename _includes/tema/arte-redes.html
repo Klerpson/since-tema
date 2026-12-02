@@ -1,0 +1,8 @@
+{%- comment -%} Ilustración de redes: un celular con la parrilla del mes. El rango de diseños sale de _data/precios.yml (paquetes de redes). {%- endcomment -%}
+{%- assign pq = site.data.precios.redes -%}{%- assign pq_min = pq | first -%}{%- assign pq_max = pq | last -%}
+{%- unless plataformas_listas %}{% include tema/plataformas.svg %}{% assign plataformas_listas = true %}{% endunless %}
+<div class="arte arte--redes" aria-hidden="true">
+  <div class="arte__telefono"><span class="arte__muesca"></span><span class="arte__parrilla">{% for i in (1..9) %}<i></i>{% endfor %}</span></div>
+  <p class="arte__chip arte__chip--a"><b>{{ pq_min.disenos }} a {{ pq_max.disenos }}</b> diseños al mes</p>
+  <p class="arte__chip arte__chip--b"><svg viewBox="0 0 24 24"><use href="#p-instagram"/></svg><svg viewBox="0 0 24 24"><use href="#p-facebook"/></svg><svg viewBox="0 0 24 24"><use href="#p-tiktok"/></svg></p>
+</div>

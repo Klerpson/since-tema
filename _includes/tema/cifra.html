@@ -1,0 +1,17 @@
+{%- comment -%}
+  Cifra que «se asienta»: cada dígito es una tira 0…d que rueda con el scroll (CSS, movimiento.css).
+  El valor real va como texto para lectores de pantalla, buscadores y quien no tenga CSS moderno;
+  las tiras son aria-hidden. Parámetro: valor (texto, p. ej. "+12,000").
+{%- endcomment -%}
+{%- assign chars = include.valor | split: '' -%}
+<b class="cifra"><span class="sr">{{ include.valor }}</span><span class="cifra__rodillo" aria-hidden="true">
+  {%- for c in chars -%}
+    {%- if '0123456789' contains c -%}
+      {%- assign d = c | plus: 0 -%}
+      <span class="rueda"><span class="rueda__tira">
+        {%- if d == 0 -%}{%- for i in (0..9) -%}<span>{{ i }}</span>{%- endfor -%}<span>0</span>
+        {%- else -%}{%- for i in (0..d) -%}<span>{{ i }}</span>{%- endfor -%}{%- endif -%}
+      </span></span>
+    {%- else -%}<span>{{ c }}</span>{%- endif -%}
+  {%- endfor -%}
+</span></b>

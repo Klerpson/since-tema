@@ -1,0 +1,16 @@
+{%- comment -%} Barra fija: logo + un CTA en contorno (el sólido es el del hero, el flotante o el del cierre). Debajo, el menú, que se oculta al bajar (CSS con scroll()). El menú sale de _data/menu.yml del sitio. {%- endcomment -%}
+<header class="cabecera">
+  <div class="cabecera__barra">
+    <a class="cabecera__logo" href="{{ '/' | relative_url }}" aria-label="Since, inicio">
+      <img src="{{ '/img/since-logo.avif' | relative_url }}" width="180" height="59" alt="Since" fetchpriority="high">
+    </a>
+    {% include tema/boton-wa.html texto="Escríbenos" mensaje=page.wa_mensaje ubicacion="cabecera" clase="boton--chico boton--contorno" %}
+  </div>
+  <nav class="menu" aria-label="Principal">
+    <ul class="menu__lista">
+      {%- for item in site.data.menu %}
+      <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.texto }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

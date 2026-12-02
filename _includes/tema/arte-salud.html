@@ -1,0 +1,8 @@
+{%- comment -%} Ilustración de médicos y dentistas: los tratamientos del sitio que Since hizo en Nezahualcóyotl, en filas que se deslizan con el ratón. {%- endcomment -%}
+{%- assign trat = "Implantes dentales,Ortodoncia,Periodoncia,Limpieza dental" | split: "," -%}
+<div class="arte arte--salud" aria-hidden="true">
+  {%- for fila in (1..6) %}
+  <p class="arte__fila">{% for t in trat %}<span>{{ t }}</span>{% endfor %}{% for t in trat %}<span>{{ t }}</span>{% endfor %}</p>
+  {%- endfor %}
+  <div class="arte__radar"><span class="icono icono--grande"><svg viewBox="0 0 24 24"><use href="#i-salud"/></svg></span></div>
+</div>

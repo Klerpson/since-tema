@@ -1,0 +1,33 @@
+{%- comment -%}
+  Precio en la moneda del sitio a partir del precio en COP (la lista de precios de Since es la de Colombia).
+  Con tasa en _data/precios.yml: precio = COP ÷ (cop_por_usd ÷ moneda_por_usd) × recargo, redondeado a `redondeo`.
+  Sin tasa (Colombia): el mismo valor en COP.
+  Parámetros: cop (entero), sin_recargo (true para topes de pauta, que no son honorarios), crudo (true para el schema: sin separador).
+  Separador de miles: site.separador_miles (por defecto «,», el de México; Colombia usa «.»). Sin símbolo de moneda.
+{%- endcomment -%}
+{%- assign pz = site.data.precios -%}
+{%- if pz.cop_por_usd -%}
+  {%- assign pz_factor = pz.recargo | default: 1 -%}
+  {%- if include.sin_recargo -%}{%- assign pz_factor = 1 -%}{%- endif -%}
+  {%- assign pz_tasa = pz.cop_por_usd | times: 1.0 | divided_by: pz.moneda_por_usd -%}
+  {%- assign pz_red = pz.redondeo | default: 1 -%}
+  {%- assign pz_n = include.cop | times: 1.0 | divided_by: pz_tasa | times: pz_factor | divided_by: pz_red | round | times: pz_red -%}
+{%- else -%}
+  {%- assign pz_n = include.cop | plus: 0 -%}
+{%- endif -%}
+{%- if include.crudo -%}
+  {{- pz_n -}}
+{%- else -%}
+  {%- assign pz_sep = site.separador_miles | default: ',' -%}
+  {%- assign pz_s = pz_n | append: '' -%}
+  {%- assign pz_largo = pz_s | size -%}
+  {%- capture pz_salida -%}
+    {%- for pz_i in (1..pz_largo) -%}
+      {%- assign pz_quedan = pz_largo | minus: forloop.index0 -%}
+      {%- assign pz_r = pz_quedan | modulo: 3 -%}
+      {%- if forloop.index0 > 0 and pz_r == 0 -%}{{ pz_sep }}{%- endif -%}
+      {{- pz_s | slice: forloop.index0 -}}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {{- pz_salida -}}
+{%- endif -%}

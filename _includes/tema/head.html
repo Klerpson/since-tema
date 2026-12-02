@@ -1,0 +1,15 @@
+{%- comment -%}
+  Head del tema. Tres partes las pone el sitio, porque cada país tiene las suyas y al migrar no pueden cambiar:
+  seo.html (title, description, canonical, robots, OG), schema.html (JSON-LD) y analitica-head.html / analitica-body.html.
+  El tema trae una versión por defecto de cada una en _includes/; un archivo con el mismo nombre en el sitio la reemplaza.
+{%- endcomment -%}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <meta name="theme-color" content="#16262e">
+  <link rel="preload" href="{{ '/assets/tema/fuentes/roboto-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/tema/tema.css' | relative_url }}">
+  {% include schema.html %}
+  {% include analitica-head.html %}
+</head>

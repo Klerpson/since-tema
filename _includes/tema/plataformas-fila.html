@@ -1,0 +1,11 @@
+{%- comment -%} Fila de logos de las plataformas que maneja Since (referencia 21st: fila de iconos de Marketing Hero 29522). Parámetro: texto. {%- endcomment -%}
+<div class="plataformas">
+  <p>{{ include.texto }}</p>
+  <ul>
+    {%- assign plataformas = "facebook:Facebook,instagram:Instagram,tiktok:TikTok,linkedin:LinkedIn,google:Perfil de Negocio de Google" | split: "," -%}
+    {%- for pl in plataformas %}{% assign par = pl | split: ":" %}
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="{{ par[1] }}"><title>{{ par[1] }}</title><use href="#p-{{ par[0] }}"/></svg></li>
+    {%- endfor %}
+  </ul>
+  {%- unless plataformas_listas %}{% include tema/plataformas.svg %}{% assign plataformas_listas = true %}{% endunless %}
+</div>

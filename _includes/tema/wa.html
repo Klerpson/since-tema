@@ -1,0 +1,3 @@
+{%- comment -%} URL de WhatsApp con mensaje prellenado. Parámetro: mensaje. El número sale de _config.yml (whatsapp_numero). {%- endcomment -%}
+{%- assign wa_texto = include.mensaje | default: site.wa_mensaje -%}
+https://wa.me/{{ site.whatsapp_numero }}?text={{ wa_texto | url_encode }}

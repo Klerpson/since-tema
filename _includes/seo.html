@@ -1,0 +1,18 @@
+{%- comment -%} Por defecto del tema. Colombia y Ecuador lo reemplazan con el suyo para no cambiar ni una etiqueta al migrar. {%- endcomment -%}
+<title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if page.robots %}
+  <meta name="robots" content="{{ page.robots }}">
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ site.lang | replace: '-', '_' }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- assign og = page.imagen | default: site.og_imagen -%}
+  {%- if og and og != "" %}
+  <meta property="og:image" content="{{ og | absolute_url }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{% if og and og != "" %}summary_large_image{% else %}summary{% endif %}">

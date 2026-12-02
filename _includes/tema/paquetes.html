@@ -1,0 +1,37 @@
+{%- comment -%}
+  Paquetes con precio (referencia 21st: Pricing Interval 47823, adaptada a radios nativos + :has()).
+  Todo el contenido está en el HTML. Desde 900 px se ven los cuatro paneles a la vez;
+  en el celular se elige uno y el panel cruza con translate + opacity.
+  Parámetros: paquetes (lista {id, nombre, para, cop, pauta_cop, incluye[]}), unidad, nota, ubicacion, mensaje_base.
+{%- endcomment -%}
+<div class="paquetes">
+  <fieldset class="paquetes__elegir">
+    <legend>Elige un paquete</legend>
+    {%- for p in include.paquetes %}
+    <label class="opcion">
+      <input type="radio" name="paquete" value="{{ p.id }}" id="paq-{{ p.id }}"{% if forloop.first %} checked{% endif %}>
+      <span class="opcion__nombre">{{ p.nombre }}</span>
+      <span class="opcion__precio">${% include tema/precio.html cop=p.cop %}</span>
+    </label>
+    {%- endfor %}
+  </fieldset>
+
+  <div class="paquetes__paneles">
+    {%- for p in include.paquetes %}
+    <article class="panel" aria-labelledby="t-{{ p.id }}">
+      <h3 id="t-{{ p.id }}">Paquete {{ p.nombre }}</h3>
+      <p class="panel__para">{{ p.para }}</p>
+      <p class="panel__precio"><b>${% include tema/precio.html cop=p.cop %}</b> {{ include.unidad }}</p>
+      {%- if p.pauta_cop %}<p class="panel__pauta">Pauta mensual máxima que gestionamos: ${% include tema/precio.html cop=p.pauta_cop sin_recargo=true %} {{ site.moneda }}, se paga aparte a Meta</p>{% endif %}
+      <ul class="panel__lista">
+        {%- for i in p.incluye %}
+        <li>{{ i }}</li>
+        {%- endfor %}
+      </ul>
+      {%- capture msg %}{{ include.mensaje_base }} {{ p.nombre }}{% endcapture %}
+      <a class="flecha" href="{% capture u %}{% include tema/wa.html mensaje=msg %}{% endcapture %}{{ u | strip }}" data-tracking="whatsapp" data-location="{{ include.ubicacion }}-{{ p.id }}" target="_blank" rel="noopener"><span>Cotizar {{ p.nombre }} por WhatsApp</span></a>
+    </article>
+    {%- endfor %}
+  </div>
+  <p class="nota">{{ include.nota }}</p>
+</div>

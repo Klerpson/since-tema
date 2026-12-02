@@ -1,0 +1,28 @@
+{%- comment -%}
+  Rejilla de servicios (referencia 21st: Services Bento Grid 48324). Marcos punteados de plano que se salen de la tarjeta,
+  una ilustración por servicio (tema/arte-<icono>.html, aria-hidden y sin datos inventados) y el icono que pasa a dorado.
+  Parámetros: items (lista {titulo, texto, desde_cop, unidad, url, icono, forma: ancho|alto|pleno}), titulo, intro, id, antetitulo, clase.
+{%- endcomment -%}
+<section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" aria-labelledby="{{ include.id }}">
+  <div class="ancho pila">
+    <div class="cabeza cabeza--centro">
+      {%- if include.antetitulo %}<p class="antetitulo">{{ include.antetitulo }}</p>{% endif %}
+      <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
+      <p>{{ include.intro }}</p>
+    </div>
+    <ul class="bento">
+      {%- for srv in include.items %}
+      <li class="bento__item{% if srv.forma %} bento__item--{{ srv.forma }}{% endif %}">
+        <div class="bento__texto">
+          <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-{{ srv.icono }}"/></svg><svg class="icono__luz" viewBox="0 0 24 24"><use href="#i-{{ srv.icono }}"/></svg></span>
+          <h3><a class="bento__enlace" href="{{ srv.url | relative_url }}">{{ srv.titulo }}</a></h3>
+          <p>{{ srv.texto }}</p>
+          {%- if srv.desde_cop %}<p class="bento__precio">Desde <b>${% include tema/precio.html cop=srv.desde_cop %}</b> {{ site.moneda }} {{ srv.unidad }}</p>{% endif %}
+        </div>
+        {% include tema/arte-{{ srv.icono }}.html %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- unless iconos_listos %}{% include tema/iconos.svg %}{% assign iconos_listos = true %}{% endunless %}
+</section>
