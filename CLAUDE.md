@@ -6,7 +6,7 @@ Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su pl
 
 - La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. since-mexico la carga en local con `path: "../since-tema"` y, para publicar, con `git:` y la etiqueta de versión (hoy `v0.2.0`).
 - Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta. Un cambio de versión sube `spec.version` en el gemspec, la cabecera de `assets/tema/tema.css` y una etiqueta `vX.Y.Z`.
-- Push y etiquetas: los hace Julián. No está autorizado para Claude en este repo.
+- Push y etiquetas: solo con el sí de Julián para esta tarea («Autorizaciones» del `CLAUDE.md` común).
 
 ## Reglas de código que no están en metodo-web
 
