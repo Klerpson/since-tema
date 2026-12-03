@@ -1,12 +1,17 @@
-# since-tema: reglas propias de since-tema
+# since-tema: reglas propias de la gema del tema de Since
 
-Antes de trabajar, lee `_plans/ESTADO-DEL-PROYECTO.md` (estado y pendientes) y `_plans/ficha.md` (datos del negocio), si existen. Las reglas comunes del equipo están en `~/.claude/CLAUDE.md` y en las skills: no se repiten aquí.
+Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su plan viven en los sitios que la usan: `~/dev/sitios/since-mexico/_plans/estrategia/04-TEMA-COMPARTIDO.md` y `~/dev/sitios/since-web/_plans/planes/2026-12-02-mexico-y-rediseno.md`. Las reglas comunes del equipo están en `~/.claude/CLAUDE.md` y en las skills: no se repiten aquí.
 
 ## Publicación: no se publica; es la gema del tema de los sitios de Since
 
-- Es una gema de tema Jekyll (`since-tema.gemspec`) que usan los sitios de Since. since-mexico la carga en local con `path: "../since-tema"`; la versión publicada se fija con una etiqueta de git (hoy `v0.2.0`). Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta.
-- Push: lo hace Julián.
+- La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. since-mexico la carga en local con `path: "../since-tema"` y, para publicar, con `git:` y la etiqueta de versión (hoy `v0.2.0`).
+- Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta. Un cambio de versión sube `spec.version` en el gemspec, la cabecera de `assets/tema/tema.css` y una etiqueta `vX.Y.Z`.
+- Push y etiquetas: los hace Julián. No está autorizado para Claude en este repo.
 
-## Reglas de código y contenido de este sitio: por escribir
+## Reglas de código que no están en metodo-web
 
-Se anotan aquí cuando aparezcan, con su motivo (`~/.claude/skills/estado-proyecto/references/estructura-del-repo.md`).
+- Todo el CSS vive en `assets/tema/tema.css` con capas (`@layer tokens, base, primitivas, ...`) y el JS opcional en `assets/tema/tema.js`; el contenido nunca depende del JS.
+- Los componentes están en `_includes/tema/` y el esqueleto en `_layouts/tema-base.html`. `_includes/schema.html`, `seo.html`, `analitica-head.html` y `analitica-body.html` son valores por defecto que cada sitio puede reemplazar con un include del mismo nombre.
+- El tema no guarda datos de un país salvo `_data/paises.yml` (presencia internacional y selector del pie), que es igual en los tres sitios: cada sitio marca el suyo con `pais:` en su `_config.yml`. El precio de México sale de `since-mexico/_data/precios.yml`; si cambia allí, se cambia en `paises.yml`.
+- La analítica carga solo si el sitio define `ga4_id`, y el WhatsApp sale del `whatsapp_numero` de cada sitio: el tema no escribe ningún número.
+- Los includes comparten variables con quien los llama: se usan nombres con prefijo (`pz_` en `precio.html`).
