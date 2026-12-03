@@ -8,3 +8,18 @@ node_modules/
 .env
 .env.*
 *.gem
+
+# Estándar de repo de cliente (revisar-repo.py --aplicar)
+.claude/settings.local.json
+.impeccable/config.local.json
+.remember/
+.playwright-mcp/
+.vscode/
+.vs/
+.DS_Store
+desktop.ini
+Thumbs.db
+_plans/material/
+docs/material/
+Claude outputs/
+!.env.ejemplo
