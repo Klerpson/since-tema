@@ -1,12 +1,12 @@
 # since-tema: reglas propias de la gema del tema de Since
 
-Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su plan viven en los sitios que la usan: `~/dev/sitios/since-mexico/_plans/estrategia/04-TEMA-COMPARTIDO.md` y `~/dev/sitios/since-web/_plans/planes/2026-12-02-mexico-y-rediseno.md`. Las reglas comunes del equipo están en `~/.claude/CLAUDE.md` y en las skills: no se repiten aquí.
+Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su plan viven en los sitios que la usan: `~/dev/sitios/since-mexico/_plans/estrategia/04-TEMA-COMPARTIDO.md` y `~/dev/sitios/since-web/_plans/planes/2026-12-02-mexico-y-rediseno.md`. Las reglas comunes del equipo están en las skills (protocolo del equipo, `metodo-web`, `redaccion-geo`): no se repiten aquí.
 
 ## Publicación: no se publica; es la gema del tema de los sitios de Since
 
 - La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. since-mexico la carga en local con `path: "../since-tema"` y, para publicar, con `git:` y la etiqueta de versión (hoy `v0.2.0`).
 - Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta. Un cambio de versión sube `spec.version` en el gemspec, la cabecera de `assets/tema/tema.css` y una etiqueta `vX.Y.Z`.
-- Push y etiquetas: solo con el sí de Julián para esta tarea («Autorizaciones» del `CLAUDE.md` común).
+- Push y etiquetas: solo con el sí de la persona que dirige el trabajo para esta tarea (regla 7 del protocolo del equipo).
 
 ## Reglas de código que no están en metodo-web
 
