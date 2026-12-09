@@ -1,9 +1,9 @@
-{%- comment -%} Fila de personas reales del equipo (nombre y cargo publicados). Parámetros: personas (lista {nombre, cargo, foto}), titulo, clase, etiqueta y alt (opcionales; alt se añade tras el nombre en cada foto). Las 3 primeras fotos no llevan lazy: se ven sin hacer scroll. {%- endcomment -%}
+{%- comment -%} Fila de personas reales del equipo (nombre y cargo publicados). Parámetros: personas (lista {nombre, cargo, foto, alt, title}), titulo, clase, etiqueta y alt (opcionales). Cada persona puede traer su alt y su title; sin alt, se usa «Foto de NOMBRE, ALT». Las 3 primeras fotos no llevan lazy: se ven sin hacer scroll. {%- endcomment -%}
 <figure class="equipo{% if include.clase %} {{ include.clase }}{% endif %}">
   <ul class="equipo__lista" tabindex="0" aria-label="{{ include.etiqueta | default: 'Equipo de Since' }}">
     {%- for p in include.personas %}
     <li class="persona">
-      <img src="{{ p.foto | relative_url }}" width="300" height="350" alt="Foto de {{ p.nombre }}{% if include.alt %}, {{ include.alt }}{% endif %}"{% if forloop.index > 3 %} loading="lazy"{% endif %} decoding="async">
+      <img src="{{ p.foto | relative_url }}" width="300" height="350" alt="{% if p.alt %}{{ p.alt }}{% else %}Foto de {{ p.nombre }}{% if include.alt %}, {{ include.alt }}{% endif %}{% endif %}"{% if p.title %} title="{{ p.title }}"{% endif %}{% if forloop.index > 3 %} loading="lazy"{% endif %} decoding="async">
       <span><b>{{ p.nombre }}</b> {{ p.cargo }}</span>
     </li>
     {%- endfor %}

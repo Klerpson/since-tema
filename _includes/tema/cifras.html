@@ -1,19 +1,19 @@
 {%- comment -%}
-  Cifras en una placa negra (no una banda de ancho completo): una cifra grande y una fila de cifras con línea de corte
-  (referencia 21st: Bold Stats 18908). Los números reales están en el HTML.
-  Parámetros: grande ({valor, texto}), items (lista {valor, texto}), titulo, id, fuente (opcional).
+  Cifras en una placa negra con línea de corte entre ellas (referencia 21st: Bold Stats 18908). Los números reales están en el HTML.
+  Parámetros: items (lista {valor, texto}), titulo, id, clase, fuente (opcional). Sin titulo, solo la placa (para ponerla dentro de otra sección).
 {%- endcomment -%}
-<section class="banda banda--plata" aria-labelledby="{{ include.id }}">
+{%- if include.titulo %}
+<section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" aria-labelledby="{{ include.id }}">
   <div class="ancho pila aparece">
     <div class="cabeza"><h2 id="{{ include.id }}">{{ include.titulo }}</h2></div>
-    <div class="cif__placa">
-      <p class="cif__grande"><b>{{ include.grande.valor }}</b><span>{{ include.grande.texto }}</span></p>
-      <ul class="cif__fila">
-        {%- for c in include.items %}
-        <li><b>{{ c.valor }}</b><span>{{ c.texto }}</span></li>
-        {%- endfor %}
-      </ul>
-    </div>
+{%- endif %}
+    <ul class="cif__placa">
+      {%- for c in include.items %}
+      <li><b>{{ c.valor }}</b><span>{{ c.texto }}</span></li>
+      {%- endfor %}
+    </ul>
     {%- if include.fuente %}<p class="nota">{{ include.fuente }}</p>{% endif %}
+{%- if include.titulo %}
   </div>
 </section>
+{%- endif %}

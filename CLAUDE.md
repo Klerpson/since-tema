@@ -4,13 +4,13 @@ Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su pl
 
 ## Publicación: no se publica; es la gema del tema de los sitios de Since
 
-- La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. since-mexico la carga en local con `path: "../since-tema"` y, para publicar, con `git:` y la etiqueta de versión (hoy `v0.2.0`).
-- Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta. Un cambio de versión sube `spec.version` en el gemspec, la cabecera de `assets/tema/tema.css` y una etiqueta `vX.Y.Z`.
+- La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data`, `_sass` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. since-mexico la carga en local con `path: "../since-tema"` y, para publicar, con `git:` y la etiqueta de versión (hoy `v0.2.0`).
+- Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta. Un cambio de versión sube `spec.version` en el gemspec, la cabecera de `_sass/since/tema.css` y una etiqueta `vX.Y.Z`.
 - Push y etiquetas: solo con el sí de la persona que dirige el trabajo para esta tarea (regla 7 del protocolo del equipo).
 
 ## Reglas de código que no están en metodo-web
 
-- Todo el CSS vive en `assets/tema/tema.css` con capas (`@layer tokens, base, primitivas, ...`) y el JS opcional en `assets/tema/tema.js`; el contenido nunca depende del JS.
+- Todo el CSS vive en `_sass/since/tema.css` con capas (`@layer tokens, base, primitivas, ...`); `assets/tema/tema.scss` lo compila con Dart Sass y cada sitio lo sirve comprimido (`sass: style: compressed` y `sourcemap: never` en su `_config.yml`). Tope: 6 KB con gzip, medido sobre el `tema.css` del build. El JS opcional va en `assets/tema/tema.js`; el contenido nunca depende del JS.
 - Los componentes están en `_includes/tema/` y el esqueleto en `_layouts/tema-base.html`. `_includes/schema.html`, `seo.html`, `analitica-head.html` y `analitica-body.html` son valores por defecto que cada sitio puede reemplazar con un include del mismo nombre.
 - El tema no guarda datos de un país salvo `_data/paises.yml` (presencia internacional y selector del pie), que es igual en los tres sitios: cada sitio marca el suyo con `pais:` en su `_config.yml`. El precio de México sale de `since-mexico/_data/precios.yml`; si cambia allí, se cambia en `paises.yml`.
 - La analítica carga solo si el sitio define `ga4_id`, y el WhatsApp sale del `whatsapp_numero` de cada sitio: el tema no escribe ningún número.

@@ -1,22 +1,22 @@
 {%- comment -%}
-  Diferenciales en pila (referencia 21st: Sticky Services Stack 46692). Cada carta lleva número, texto y un dato real en una placa negra;
-  desde 821 px cada carta se queda fija arriba y la siguiente la cubre. El orden del HTML es el orden de lectura.
-  Parámetros: items (lista {titulo, texto, dato, dato_texto}), titulo, id.
+  Cartas en pila (referencia 21st: Sticky Services Stack 46692): desde 1000 px cada carta se queda arriba y la siguiente la cubre.
+  Parámetros: items (lista {valor, titulo, texto}), titulo, intro, id, clase, fuente (nota bajo las cartas).
+  valor: cifra real que encabeza la carta (sin él, el número de orden decorativo). titulo es opcional.
 {%- endcomment -%}
-<section class="banda" aria-labelledby="{{ include.id }}">
+<section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila">
-    <div class="cabeza"><h2 id="{{ include.id }}">{{ include.titulo }}</h2></div>
+    <div class="cabeza aparece"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
     <ol class="dif__lista">
       {%- for d in include.items %}
       <li class="dif__item"><article class="dif__carta">
-        <span class="dif__num" aria-hidden="true">{{ forloop.index }}</span>
+        {%- if d.valor %}<b class="dif__num">{{ d.valor }}</b>{% else %}<span class="dif__num" aria-hidden="true">{{ forloop.index }}</span>{% endif %}
         <div class="dif__cuerpo">
-          <h3>{{ d.titulo }}</h3>
+          {%- if d.titulo %}<h3>{{ d.titulo }}</h3>{% endif %}
           <p>{{ d.texto }}</p>
         </div>
-        <p class="dif__dato"><b>{{ d.dato }}</b><span>{{ d.dato_texto }}</span></p>
       </article></li>
       {%- endfor %}
     </ol>
+    {%- if include.fuente %}<p class="nota">{{ include.fuente }}</p>{% endif %}
   </div>
 </section>

@@ -1,14 +1,18 @@
 {%- comment -%}
-  Fila estática de logos de partners en una franja plata (referencia 21st: Logo Cloud Marquee 26922, sin el marquee).
-  Parámetros: items (lista {src, alt, ancho, alto}), rotulo.
+  Fila estática de logos de partners (referencia 21st: Logo Cloud Marquee 26922, sin el marquee).
+  Parámetros: items (lista {src, alt, title, ancho, alto}), rotulo, sin_banda (true: solo la fila, para ponerla dentro de otra sección).
 {%- endcomment -%}
+{%- unless include.sin_banda %}
 <section class="banda banda--plata" aria-label="{{ include.rotulo }}">
   <div class="ancho aparece">
+{%- endunless %}
     <p class="logos__rotulo">{{ include.rotulo }}</p>
     <ul class="logos">
       {%- for l in include.items %}
-      <li><img src="{{ l.src | relative_url }}" width="{{ l.ancho | default: 120 }}" height="{{ l.alto | default: 34 }}" alt="{{ l.alt }}" loading="lazy" decoding="async"></li>
+      <li><img src="{{ l.src | relative_url }}" width="{{ l.ancho | default: 120 }}" height="{{ l.alto | default: 34 }}" alt="{{ l.alt }}"{% if l.title %} title="{{ l.title }}"{% endif %} loading="lazy" decoding="async"></li>
       {%- endfor %}
     </ul>
+{%- unless include.sin_banda %}
   </div>
 </section>
+{%- endunless %}

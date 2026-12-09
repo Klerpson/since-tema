@@ -1,6 +1,6 @@
 {%- comment -%}
   Cierre de página: tarjeta negra (placa) sobre franja plata, con el mensaje, un solo botón y la microgarantía (referencia 21st: CTA Section 47197).
-  Parámetros: titulo, texto, boton, mensaje, ubicacion, garantia, personas (opcional: fotos reales del equipo en fila).
+  Parámetros: titulo, texto, boton, mensaje, ubicacion, garantia, url (opcional: ancla de la misma página en lugar del CTA del sitio, p. ej. #cotizar en contacto), personas (opcional: fotos reales del equipo en fila).
 {%- endcomment -%}
 <section class="banda banda--plata" aria-labelledby="cierre-t">
   <div class="ancho aparece">
@@ -15,7 +15,8 @@
       <h2 id="cierre-t">{{ include.titulo }}</h2>
       <p>{{ include.texto }}</p>
       <div class="cta">
-        {% include tema/boton-cta.html texto=include.boton mensaje=include.mensaje ubicacion=include.ubicacion %}
+        {%- if include.url %}<a class="boton" href="{{ include.url }}" data-location="{{ include.ubicacion }}"><span>{{ include.boton }}</span></a>
+        {%- else %}{% include tema/boton-cta.html texto=include.boton mensaje=include.mensaje ubicacion=include.ubicacion %}{% endif %}
       </div>
       <p class="cta__garantia">{{ include.garantia }}</p>
     </div>

@@ -4,10 +4,10 @@
   Parámetros: h1, h1_marca (parte del H1 con marcador), texto, boton, mensaje, ubicacion, garantia,
   secundario (texto del botón de contorno), secundario_url, secundario_ubicacion (opcionales), centro (true para la home),
   personas (lista {nombre, cargo, foto}), alt y pie_foto (opcionales: ver tema/equipo-fila.html).
-  tel ({cuenta, etiqueta, items}): pone un teléfono en CSS (tema/tel.html) a la derecha del texto desde 900 px y debajo en móvil.
+  tel (lista {oscuro}): pone un teléfono decorativo en CSS (tema/tel.html) a la derecha del texto desde 900 px y debajo en móvil.
   El texto puede llevar enlaces; los datos del negocio los pone el sitio.
 {%- endcomment -%}
-<section class="hero{% if include.centro %} hero--centro{% endif %}{% if include.tel %} hero--tel{% endif %}" aria-labelledby="h1">
+<section class="hero{% if include.centro %} hero--centro{% endif %}{% if include.tel %} hero--lado{% endif %}" aria-labelledby="h1">
   <div class="ancho">
     <div class="hero__texto">
       <h1 id="h1">{{ include.h1 }}{% if include.h1_marca %} <mark class="marca">{{ include.h1_marca }}</mark>{% endif %}</h1>
@@ -21,7 +21,7 @@
       <p class="cta__garantia">{{ include.garantia }}</p>
     </div>
     {%- if include.tel %}
-    {% include tema/tel.html items=include.tel.items cuenta=include.tel.cuenta etiqueta=include.tel.etiqueta %}
+    {% include tema/tel.html items=include.tel %}
     {%- endif %}
     {%- if include.personas %}
     {% include tema/equipo-fila.html personas=include.personas alt=include.alt titulo=include.pie_foto %}

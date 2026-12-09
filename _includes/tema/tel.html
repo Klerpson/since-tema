@@ -1,17 +1,14 @@
 {%- comment -%}
-  Teléfono hecho en HTML y CSS (marco, ranura y pantalla) para el hero de un servicio (referencia 21st: Hero with Dashboard Mockup 19068).
-  Entra una vez al cargar la página (translate + opacity, @starting-style); las piezas de la pantalla entran escalonadas. Sin movimiento, se ve quieto.
-  Parámetros: items (lista {titulo, texto, oscuro}), cuenta (nombre que se ve arriba de la pantalla), etiqueta (descripción para lector de pantalla;
-  sin ella el teléfono se oculta como decorativo). Las piezas son ilustrativas: no llevan cifras ni clientes que la ficha no confirme.
-  oscuro: true pinta esa pieza como placa negra (una por pantalla, la que lleva el dato). Para el hero, mejor usar el parámetro tel de tema/hero.html.
+  Teléfono en HTML y CSS (referencia 21st: Hero with Dashboard Mockup 19068), decorativo: piezas planas de feed en plata y negro, sin texto, cifras ni marcas.
+  Entra una vez al cargar (@starting-style); sus piezas lo siguen escalonadas. Sin movimiento, se ve quieto.
+  Parámetros: items (lista {oscuro}): una pieza por elemento; oscuro: true la pinta en negro. Desde el hero se pasa con el parámetro tel.
 {%- endcomment -%}
-<div class="tel"{% if include.etiqueta %} role="img" aria-label="{{ include.etiqueta }}"{% else %} aria-hidden="true"{% endif %}>
+<div class="tel" aria-hidden="true">
   <div class="tel__marco">
-    <span class="tel__ranura"></span>
+
     <div class="tel__pantalla">
-      {%- if include.cuenta %}<p class="tel__cuenta"><span class="tel__avatar"></span>{{ include.cuenta }}</p>{% endif %}
       {%- for p in include.items %}
-      <div class="tel__pieza{% if p.oscuro %} tel__pieza--oscura{% endif %}"><b>{{ p.titulo }}</b><span>{{ p.texto }}</span></div>
+      <div class="tel__pieza{% if p.oscuro %} tel__pieza--oscura{% endif %}"><span class="tel__img"></span><i></i><i></i></div>
       {%- endfor %}
     </div>
   </div>

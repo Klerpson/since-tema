@@ -1,41 +1,69 @@
 {%- comment -%}
-  Formulario de cotización en pasos, para los sitios sin WhatsApp (cta_modo: formulario). Referencia 21st: Multi Step Form 47824, en nativo.
-  Un <fieldset> por paso (servicio, negocio y presupuesto, contacto). Sin JS se ve completo, en una sola página, y se envía igual.
-  Con JS (tema.js) se muestra un paso a la vez con barra de progreso, Siguiente y Atrás, y la validación nativa corre antes de pasar de paso.
-  La acción la fija el sitio en _config.yml (formulario_accion). Vacía, el formulario se construye igual (sin action) y el JS no intercepta el envío.
-  Con acción, el JS lo envía con fetch y muestra el mensaje de éxito; sin JS el navegador envía de forma normal y, si el destino vuelve a #enviado, se ve el mismo mensaje.
-  Parámetros: servicios (lista de textos), ubicacion (data-location del envío), exito y exito_texto (título y texto del mensaje de éxito, opcionales).
+  Formulario de cotización en pasos (referencias 21st: Multi Step Form 47824 y Segmented Progress Questionnaire 29790, en nativo).
+  Un <fieldset> por paso. Sin JS se ve completo y se envía igual; con tema.js se ve un paso a la vez, con barra de progreso,
+  validación por paso con los mensajes del sitio, resumen antes de enviar y mensaje de éxito o de error.
+  La acción la fija el sitio en _config.yml (formulario_accion); vacía, el formulario se construye igual y no envía.
+  Parámetros: datos (el bloque formulario del front matter de la página):
+    pasos     lista {legend, progreso, corto, ayuda, error, grupos[{tipo: radio|checkbox, name, etiqueta, ayuda, opciones[]}],
+              campos[{name, label, tipo: text|email|tel|url|textarea, autocomplete, inputmode, requerido, ayuda, error}]}
+    siguiente, atras, enviar, resumen, cambiar, aviso, exito_titulo ([nombre]), exito_texto ([correo]), exito_enlaces[{texto, url}], error_envio
+  ubicacion: data-location del envío. Las opciones y textos pueden llevar <span class="pendiente">[dato]</span>.
 {%- endcomment -%}
+{%- assign fd = include.datos -%}
 <form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% endif %} data-location="{{ include.ubicacion }}">
-  <div class="formulario__progreso" role="progressbar" aria-label="Avance del formulario" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" hidden>
-    <p class="formulario__paso" aria-live="polite">Paso 1 de 3</p>
+  <div class="formulario__progreso" role="progressbar" aria-label="Avance del formulario" aria-valuemin="1" aria-valuemax="{{ fd.pasos.size }}" aria-valuenow="1" hidden>
+    <p class="formulario__paso" aria-live="polite">{{ fd.pasos[0].progreso }}</p>
   </div>
-  <fieldset class="formulario__grupo">
-    <legend>1. Qué servicio te interesa</legend>
-    <div class="chips">
-      {%- for s in include.servicios %}
-      <label class="opcion"><input type="radio" name="servicio" value="{{ s }}" required><span class="opcion__nombre">{{ s }}</span></label>
-      {%- endfor %}
+  {%- for paso in fd.pasos %}
+  <fieldset class="formulario__grupo" data-progreso="{{ paso.progreso }}" data-corto="{{ paso.corto }}"{% if paso.error %} data-error="{{ paso.error }}"{% endif %}>
+    <legend>{{ paso.legend }}</legend>
+    {%- if paso.ayuda %}<p class="nota">{{ paso.ayuda }}</p>{% endif %}
+    {%- for g in paso.grupos %}
+    <div class="campo" role="group"{% if g.etiqueta %} aria-labelledby="g-{{ g.name }}"{% endif %}>
+      {%- if g.etiqueta %}<p class="campo__rotulo" id="g-{{ g.name }}">{{ g.etiqueta }}</p>{% endif %}
+      {%- if g.ayuda %}<p class="nota">{{ g.ayuda }}</p>{% endif %}
+      <div class="chips">
+        {%- for o in g.opciones %}
+        <label class="opcion"><input type="{{ g.tipo }}" name="{{ g.name }}{% if g.tipo == 'checkbox' %}[]{% endif %}" value="{{ o | strip_html }}"{% if g.tipo == 'radio' %} required{% endif %}><span class="opcion__nombre">{{ o }}</span></label>
+        {%- endfor %}
+      </div>
     </div>
+    {%- endfor %}
+    {%- for c in paso.campos %}
+    <p class="campo">
+      <label for="f-{{ c.name }}">{{ c.label }}</label>
+      {%- if c.tipo == "textarea" %}
+      <textarea id="f-{{ c.name }}" name="{{ c.name }}" rows="3"{% if c.requerido %} required{% endif %}{% if c.ayuda %} aria-describedby="a-{{ c.name }}"{% endif %}{% if c.error %} data-error="{{ c.error }}"{% endif %}></textarea>
+      {%- else %}
+      <input id="f-{{ c.name }}" name="{{ c.name }}" type="{{ c.tipo | default: 'text' }}"{% if c.autocomplete %} autocomplete="{{ c.autocomplete }}"{% endif %}{% if c.inputmode %} inputmode="{{ c.inputmode }}"{% endif %}{% if c.requerido %} required{% endif %}{% if c.ayuda %} aria-describedby="a-{{ c.name }}"{% endif %}{% if c.error %} data-error="{{ c.error }}"{% endif %}>
+      {%- endif %}
+      {%- if c.ayuda %}<span class="nota" id="a-{{ c.name }}">{{ c.ayuda }}</span>{% endif %}
+    </p>
+    {%- endfor %}
+    <p class="campo__error" role="alert" hidden></p>
+    {%- if forloop.last %}
+    <div class="formulario__resumen" hidden>
+      <p class="campo__rotulo">{{ fd.resumen }}</p>
+      <dl data-cambiar="{{ fd.cambiar }}"></dl>
+    </div>
+    <p class="nota">{{ fd.aviso }}</p>
+    {%- endif %}
   </fieldset>
-  <fieldset class="formulario__grupo">
-    <legend>2. Tu negocio</legend>
-    <p class="campo"><label for="f-negocio">Nombre de tu negocio</label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" required></p>
-    <p class="campo"><label for="f-presupuesto">Presupuesto mensual aproximado en {{ site.moneda }}</label><input id="f-presupuesto" name="presupuesto" type="text" inputmode="numeric" autocomplete="off" required></p>
-  </fieldset>
-  <fieldset class="formulario__grupo">
-    <legend>3. A dónde te respondemos</legend>
-    <p class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></p>
-    <p class="campo"><label for="f-correo">Correo para responderte</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></p>
-  </fieldset>
+  {%- endfor %}
   <div class="formulario__acciones">
-    <button class="boton boton--contorno formulario__atras" type="button" hidden><span>Atrás</span></button>
-    <button class="boton boton--contorno formulario__siguiente" type="button" hidden><span>Siguiente</span></button>
-    <button class="boton formulario__enviar" type="submit" data-tracking="cotizar" data-location="{{ include.ubicacion }}"><span>Enviar y recibir propuesta</span></button>
+    <button class="boton boton--contorno formulario__atras" type="button" hidden><span>{{ fd.atras }}</span></button>
+    <button class="boton formulario__siguiente" type="button" hidden><span>{{ fd.siguiente }}</span></button>
+    <button class="boton formulario__enviar" type="submit" data-tracking="cotizar" data-location="{{ include.ubicacion }}"><span>{{ fd.enviar }}</span></button>
   </div>
+  <p class="campo__error formulario__fallo" role="alert" hidden>{{ fd.error_envio }}</p>
 </form>
-<div class="formulario__exito" id="enviado" role="status" tabindex="-1">
-  <p><b>{{ include.exito | default: "Recibimos tu solicitud." }}</b></p>
-  <p>{{ include.exito_texto | default: "Since te responde con una propuesta al correo que dejaste." }}</p>
+<div class="formulario__exito" id="enviado" tabindex="-1">
+  <h2>{{ fd.exito_titulo | replace: "[nombre]", '<span data-campo="nombre"></span>' }}</h2>
+  <p>{{ fd.exito_texto | replace: "[correo]", '<b data-campo="correo"></b>' }}</p>
+  <div class="cta">
+    {%- for e in fd.exito_enlaces %}
+    <a class="boton boton--contorno" href="{{ e.url | relative_url }}"><span>{{ e.texto }}</span></a>
+    {%- endfor %}
+  </div>
 </div>
 <script src="{{ '/assets/tema/tema.js' | relative_url }}" defer></script>

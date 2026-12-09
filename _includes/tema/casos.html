@@ -1,31 +1,26 @@
 {%- comment -%}
-  Casos en bento: una tarjeta grande y las demás pequeñas, cada una con su dato en una placa negra y toda la tarjeta como enlace
-  (referencia 21st: Bento Grid casestudy-5 2201). Solo casos documentados en la ficha del sitio.
-  Parámetros: items (lista {etiqueta, titulo, texto, cita, autor, url, enlace, ubicacion, dato, dato_texto, comparador, grande}), titulo, intro, id, clase.
-  comparador (solo en la grande, {id, etiqueta, escritorio, celular, alt_escritorio, alt_celular, frase}): comparador de capturas reales que sustituye a la placa del dato; ubicacion es el data-location del enlace del caso. url es opcional: sin ella la tarjeta no es un enlace.
+  Casos en tarjetas (referencia 21st: Bento Grid casestudy-5 2201): toda la tarjeta es enlace cuando trae url. Solo casos documentados en la ficha.
+  Parámetros: items (lista {etiqueta, titulo, texto, url, externo, enlace, ubicacion, imagen, alt, title}), titulo, intro, id, clase, pie (HTML bajo las tarjetas).
+  imagen: captura real (con alt y title); la tarjeta pasa a dos columnas desde 820 px.
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila aparece">
     <div class="cabeza"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
     <div class="cas__rejilla">
       {%- for c in include.items %}
-      <article class="cas__tarjeta{% if c.grande %} cas__tarjeta--grande{% endif %}">
+      <article class="cas__tarjeta{% if c.imagen %} cas__tarjeta--foto{% endif %}">
         <div class="cas__texto">
           <span class="cas__etiqueta">{{ c.etiqueta }}</span>
           <h3>{{ c.titulo }}</h3>
           {%- if c.texto %}<p>{{ c.texto }}</p>{% endif %}
-          {%- if c.cita %}<blockquote>{{ c.cita }}</blockquote><p><strong>{{ c.autor }}</strong></p>{% endif %}
           {%- if c.url %}
-          <a class="flecha cas__enlace" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
+          <a class="boton boton--contorno{% if c.externo %} boton--externo{% endif %} cas__enlace" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener" target="_blank{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
           {%- endif %}
         </div>
-        {%- if c.comparador %}
-        {% include tema/comparador.html id=c.comparador.id etiqueta=c.comparador.etiqueta escritorio=c.comparador.escritorio celular=c.comparador.celular alt_escritorio=c.comparador.alt_escritorio alt_celular=c.comparador.alt_celular frase=c.comparador.frase ubicacion=c.ubicacion %}
-        {%- else %}
-        <p class="cas__dato"><b>{{ c.dato }}</b><span>{{ c.dato_texto }}</span></p>
-        {%- endif %}
+        {%- if c.imagen %}<img class="cas__foto" src="{{ c.imagen | relative_url }}" width="960" height="600" alt="{{ c.alt }}" title="{{ c.title }}" loading="lazy" decoding="async">{% endif %}
       </article>
       {%- endfor %}
     </div>
+    {%- if include.pie %}<p>{{ include.pie }}</p>{% endif %}
   </div>
 </section>

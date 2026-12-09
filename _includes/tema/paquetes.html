@@ -1,17 +1,17 @@
 {%- comment -%}
-  Paquetes con precio (referencia 21st: Pricing Interval 47823, adaptada a radios nativos + :has()).
-  Todo el contenido está en el HTML. Desde 900 px se ven los cuatro paneles a la vez;
-  en el celular se elige uno y el panel cruza con translate + opacity.
-  Parámetros: paquetes (lista {id, nombre, para, cop, pauta_cop, incluye[]}), unidad, nota, ubicacion, mensaje_base (solo WhatsApp).
+  Paquetes con precio (referencia 21st: Pricing Interval 47823, con radios nativos + :has()). Todo el contenido está en el HTML.
+  Desde 900 px se ven todos los paneles; en el celular se elige uno y el panel cruza con translate + opacity.
+  Parámetros: paquetes (lista {id, nombre, titulo, para, cop, pauta_cop, incluye[]}), unidad, nota, ubicacion, mensaje_base (solo WhatsApp),
+  boton (texto antes del nombre en el botón sólido de cada panel, «Quiero» por defecto), pendiente (true: el precio sale como [dato]).
 {%- endcomment -%}
 <div class="paquetes">
   <fieldset class="paquetes__elegir">
     <legend>Elige un paquete</legend>
     {%- for p in include.paquetes %}
     <label class="opcion">
-      <input type="radio" name="paquete" value="{{ p.id }}" id="paq-{{ p.id }}"{% if forloop.first %} checked{% endif %}>
+      <input type="radio" name="paquete" value="{{ p.id }}"{% if forloop.first %} checked{% endif %}>
       <span class="opcion__nombre">{{ p.nombre }}</span>
-      <span class="opcion__precio">${% include tema/precio.html cop=p.cop %}</span>
+      <span class="opcion__precio">{% if include.pendiente %}${{ '[dato]' }}{% else %}${% include tema/precio.html cop=p.cop %}{% endif %}</span>
     </label>
     {%- endfor %}
   </fieldset>
@@ -19,19 +19,18 @@
   <div class="paquetes__paneles">
     {%- for p in include.paquetes %}
     <article class="panel" aria-labelledby="t-{{ p.id }}">
-      <h3 id="t-{{ p.id }}">Paquete {{ p.nombre }}</h3>
+      <h3 id="t-{{ p.id }}">{{ p.titulo | default: p.nombre }}</h3>
       <p class="panel__para">{{ p.para }}</p>
-      <p class="panel__precio"><b>${% include tema/precio.html cop=p.cop %}</b> {{ include.unidad }}</p>
-      {%- if p.pauta_cop %}<p class="panel__pauta">Pauta mensual máxima que gestionamos: ${% include tema/precio.html cop=p.pauta_cop sin_recargo=true %} {{ site.moneda }}, se paga aparte a Meta</p>{% endif %}
+      <p class="panel__precio"><b>{% if include.pendiente %}$<span class="pendiente">[dato]</span>{% else %}${% include tema/precio.html cop=p.cop %}{% endif %}</b> {{ include.unidad }}</p>
       <ul class="panel__lista">
         {%- for i in p.incluye %}
         <li>{{ i }}</li>
         {%- endfor %}
       </ul>
-      {%- capture msg %}{{ include.mensaje_base }} {{ p.nombre }}{% endcapture %}
-      {%- capture cotizar %}Cotizar {{ p.nombre }}{% endcapture %}
+      {%- capture msg %}{{ include.mensaje_base }} {{ p.nombre }}.{% endcapture %}
+      {%- capture pq_texto %}{{ include.boton | default: "Quiero" }} {{ p.nombre }}{% endcapture %}
       {%- capture pq_ubic %}{{ include.ubicacion }}-{{ p.id }}{% endcapture %}
-      {% include tema/boton-cta.html estilo="flecha" texto=cotizar mensaje=msg ubicacion=pq_ubic %}
+      {% include tema/boton-cta.html texto=pq_texto mensaje=msg ubicacion=pq_ubic %}
     </article>
     {%- endfor %}
   </div>
