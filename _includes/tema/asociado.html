@@ -1,9 +1,9 @@
 {%- comment -%}
-  Caja del asociado que gerencia la web y el SEO, con enlace a su sitio.
+  Caja del asociado que gerencia la web y el SEO, con enlace a su sitio. Opcional: ninguna página ni include del tema lo exige; el sitio que no lo incluye (México desde 0.4.0) no pierde nada.
   Parámetros: nombre, cargo, texto, foto, alt, enlace (texto del enlace), url, titulo, id.
 {%- endcomment -%}
 <section class="banda banda--plata" aria-labelledby="{{ include.id }}">
-  <div class="ancho">
+  <div class="ancho aparece">
     <article class="asoc">
       <img class="asoc__foto" src="{{ include.foto | relative_url }}" width="300" height="350" alt="{{ include.alt }}" loading="lazy" decoding="async">
       <div class="asoc__cuerpo">

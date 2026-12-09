@@ -4,7 +4,7 @@
   Parámetros: grande ({valor, texto}), items (lista {valor, texto}), titulo, id, fuente (opcional).
 {%- endcomment -%}
 <section class="banda banda--plata" aria-labelledby="{{ include.id }}">
-  <div class="ancho pila">
+  <div class="ancho pila aparece">
     <div class="cabeza"><h2 id="{{ include.id }}">{{ include.titulo }}</h2></div>
     <div class="cif__placa">
       <p class="cif__grande"><b>{{ include.grande.valor }}</b><span>{{ include.grande.texto }}</span></p>

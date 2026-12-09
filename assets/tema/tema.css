@@ -1,4 +1,4 @@
-/* Tema Since v0.3.0: compartido por Colombia, Ecuador y México.
+/* Tema Since v0.4.0: compartido por Colombia, Ecuador y México.
    VOICE  directo y con datos: una agencia que publica precios y muestra a su equipo
    IDEA   un cuaderno de obra en papel claro: cartas, placas negras con el dato y franjas plata que separan
    PICTURE páginas en blanco roto con franjas plata; el negro vive en la barra, las placas y el pie, nunca en una banda de ancho completo
@@ -229,6 +229,14 @@
   @media (min-width: 900px) {
     .pasos::before { bottom: auto; right: 28px; border-left: 0; border-top: 1.5px dashed var(--plata-d); }
   }
+  /* «Qué pasa después» (21st 19863): una columna a cualquier ancho; la línea une cada número con el siguiente y se corta en el último */
+  .pasos--despues { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 760px; }
+  .pasos--despues::before { display: none; }
+  .pasos--despues .paso { grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; row-gap: 6px; }
+  .pasos--despues .paso__num { grid-row: 1 / span 3; }
+  .pasos--despues .paso > :not(.paso__num) { grid-column: 2; }
+  .pasos--despues .chip { justify-self: start; }
+  .pasos--despues .paso:not(:last-child)::after { content: ""; position: absolute; left: 28px; top: 62px; bottom: -22px; border-left: 1.5px dashed var(--plata-d); }
 
   /* ---- FAQ en dos columnas ---- */
   .faq-rejilla { display: grid; gap: 28px 64px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
@@ -236,6 +244,18 @@
   .faq { display: grid; border-top: 1px solid var(--plata-d); }
   .faq__item { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--plata-d); }
   .faq__item p { color: var(--texto-2); max-width: 68ch; }
+  /* Variante acordeón (21st 26912 y 23530): <details name>, uno abierto a la vez. La altura se anima con ::details-content donde existe (Chrome y Safari) */
+  .faq__acc { border-bottom: 1px solid var(--plata-d); }
+  .faq__acc summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 12px; cursor: pointer; list-style: none; }
+  .faq__acc summary::-webkit-details-marker { display: none; }
+  .faq__acc summary::after { content: "+" / ""; flex: none; font-size: 26px; line-height: 1; }
+  .faq__acc[open] summary::after { rotate: 45deg; }
+  .faq__acc h3 { font-size: clamp(18px, 2vw, 21px); font-weight: 700; }
+  .faq__resp { padding-bottom: 18px; color: var(--texto-2); max-width: 68ch; }
+  @supports selector(::details-content) {
+    .faq__acc::details-content { overflow: clip; contain: layout; }
+    .faq__acc:not([open])::details-content { block-size: 0; }
+  }
   @media (max-width: 860px) { .faq-rejilla { grid-template-columns: minmax(0, 1fr); } .faq-rejilla__cabeza { position: static; } }
 
   /* ---- Paquetes ---- */
@@ -273,6 +293,12 @@
     .panel { grid-area: auto; visibility: visible; opacity: 1; translate: 0 0; }
   }
 
+  /* ---- Chips: etiquetas (.chip) y opciones radio o checkbox (.opcion dentro de .chips); el estado marcado no depende solo del color: lleva un ✓ ---- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 99px; background: var(--plata-l); box-shadow: 0 0 0 1px var(--plata) inset; font-size: 14px; font-weight: 700; }
+  .chips .opcion { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; }
+  .chips .opcion:has(input:checked)::before { content: "✓" / ""; margin-right: 8px; }
+
   /* ---- Tabla comparativa ---- */
   .scroll { overflow-x: auto; }
   .tabla { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--carta); border-radius: var(--radio-s); overflow: clip; }
@@ -296,11 +322,47 @@
   @media (max-width: 600px) { .asoc { grid-template-columns: minmax(0, 1fr); } .asoc__foto { max-width: 160px; } }
 
   /* ---- Formulario de cotización ---- */
-  .formulario { display: grid; gap: 16px; max-width: 560px; }
+  .formulario { display: grid; gap: 20px; max-width: 560px; }
+  .formulario[hidden], .formulario [hidden] { display: none; }
+  .formulario__grupo { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
+  .formulario__grupo legend { padding: 0; margin-bottom: 12px; font-size: var(--t-3); font-weight: 900; letter-spacing: -.01em; }
+  .formulario__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .formulario__atras::after { content: "←" / ""; }
+  .formulario__progreso { --p: .3333; position: relative; display: grid; gap: 8px; }
+  .formulario__progreso::before { content: ""; height: 6px; border-radius: 99px; background: var(--plata-l); box-shadow: 0 0 0 1px var(--plata) inset; }
+  .formulario__progreso::after { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 99px; background: var(--negro); transform-origin: left; scale: var(--p) 1; }
+  .formulario__paso { order: 1; font-size: var(--t-s); color: var(--texto-2); }
+  .formulario__exito { display: none; max-width: 560px; gap: 6px; padding: 24px; border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); scroll-margin-top: 120px; }
+  .formulario__exito:is(:target, .formulario__exito--ver) { display: grid; }
+  .formulario__exito b::before { content: "✓" / ""; margin-right: 8px; }
+  .formulario__exito p:last-child { color: var(--texto-2); }
+  .formulario:has(+ .formulario__exito:target) { display: none; }
   .campo { display: grid; gap: 6px; margin: 0; }
   .campo label { font-weight: 700; }
   .campo :is(input, select) { min-height: 48px; padding: 0 14px; border: 1px solid var(--plata-d); border-radius: 12px; background: var(--carta); color: var(--negro); font: inherit; }
-  .formulario .boton { justify-self: start; }
+
+  /* ---- Canales por motivo: reutilizan .cas__tarjeta; la rejilla se ajusta al número de canales ---- */
+  .canales { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .canales .cas__tarjeta { align-content: start; }
+
+  /* ---- Teléfono en CSS (21st 19068): marco, ranura y pantalla con piezas ilustrativas ---- */
+  .tel { width: min(300px, 100%); margin-inline: auto; }
+  .tel__marco { position: relative; padding: 10px; border-radius: 44px; background: var(--negro); box-shadow: 0 0 0 1px var(--plata-d), 0 24px 40px -24px color-mix(in srgb, var(--negro) 50%, transparent); }
+  .tel__ranura { position: absolute; top: 20px; left: 50%; z-index: 1; translate: -50% 0; width: 84px; height: 22px; border-radius: 99px; background: var(--negro-2); }
+  .tel__pantalla { display: grid; gap: 10px; align-content: start; min-height: 300px; padding: 52px 12px 16px; border-radius: 34px; background: var(--blanco); color: var(--negro); overflow: clip; }
+  .tel__cuenta { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 700; }
+  .tel__avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--plata); }
+  .tel__pieza { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--radio-s); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
+  .tel__pieza b { font-size: 15px; font-weight: 900; line-height: 1.25; }
+  .tel__pieza span { color: var(--texto-2); font-size: 13px; line-height: 1.35; }
+  .tel__pieza--oscura { background: var(--negro); color: var(--blanco-d); box-shadow: none; }
+  .tel__pieza--oscura span { color: var(--texto-d); }
+  @media (min-width: 900px) {
+    .tel__pantalla { min-height: 520px; }
+    .hero--tel > .ancho { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px clamp(32px, 6vw, 80px); align-items: center; }
+    .hero--tel .equipo { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899px) { .hero--tel .tel { margin-top: 32px; } }
 
   /* ---- Cierre y pie ---- */
   .cie__caja { display: grid; gap: 16px; justify-items: center; text-align: center; width: min(980px, 100%); margin-inline: auto; padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); border-radius: 30px; }
@@ -309,7 +371,8 @@
   .avatares { display: flex; margin: 0 0 6px; padding: 0; list-style: none; }
   .avatares li + li { margin-left: -14px; }
   .avatares img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 3px var(--negro); }
-  .pie { padding: 48px max(5vw, 16px); }
+  .pie { position: relative; padding: 48px max(5vw, 16px); }
+  .pie::before { content: ""; position: absolute; inset: 24px max(5vw, 16px) auto; height: 1px; background: var(--plata-d); transform-origin: left; }
   .pie__rejilla { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pie p, .pie a { color: var(--texto-d); font-size: 15px; }
   .pie__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; }
@@ -339,6 +402,35 @@
       .panel:not(:is(.paquetes:has(.opcion:nth-of-type(1) input:checked) .panel:nth-of-type(1), .paquetes:has(.opcion:nth-of-type(2) input:checked) .panel:nth-of-type(2), .paquetes:has(.opcion:nth-of-type(3) input:checked) .panel:nth-of-type(3), .paquetes:has(.opcion:nth-of-type(4) input:checked) .panel:nth-of-type(4))) .panel__lista li { opacity: 0; translate: 0 6px; transition-delay: 0s; }
     }
     @media (min-width: 900px) { .panel .panel__lista li { opacity: 1 !important; translate: 0 0 !important; } }
+
+    /* Entrada única al hacer scroll (.aparece): opacity y 14 px, solo en el primer tercio de la entrada. Sin soporte o con «reducir movimiento» queda en su sitio.
+       La línea del pie se dibuja de izquierda a derecha al entrar el pie */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .aparece { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+      .pie::before { animation: dibujar linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+    }
+
+    /* Formulario en pasos: el paso nuevo entra 16 px desde la derecha; la barra crece; el mensaje de éxito aparece */
+    .formulario--pasos .formulario__grupo, .formulario__exito { transition: opacity .26s var(--curva), translate .26s var(--curva), display .26s allow-discrete; }
+    .formulario__progreso::after { transition: scale .26s var(--curva); }
+    @starting-style {
+      .formulario--pasos .formulario__grupo { opacity: 0; translate: 16px 0; }
+      .formulario__exito { opacity: 0; translate: 0 8px; }
+    }
+
+    /* Teléfono del hero: entra una vez al cargar (translate y opacity, 0,5 s) y sus piezas lo siguen escalonadas */
+    .tel, .tel__pieza { transition: opacity .5s var(--curva), translate .5s var(--curva); }
+    .tel__pieza { transition-delay: calc(min(sibling-index(), 4) * 80ms); }
+    @starting-style {
+      .tel { opacity: 0; translate: 0 24px; }
+      .tel__pieza { opacity: 0; translate: 0 10px; }
+    }
+
+    /* Acordeón de la FAQ: la altura se anima donde existe ::details-content */
+    @supports selector(::details-content) {
+      .faq__acc::details-content { transition: block-size .22s var(--curva), content-visibility .22s allow-discrete; }
+      .faq__acc summary::after { transition: rotate .2s var(--curva); }
+    }
 
     @supports (animation-timeline: scroll()) {
       /* Menú: se oculta al bajar los primeros 160 px; vuelve si recibe el foco */
@@ -376,4 +468,6 @@
   @keyframes ocultar-menu { to { translate: 0 -100%; opacity: 0; } }
   @keyframes apilar { to { scale: .965; translate: 0 -10px; } }
   @keyframes oscurecer { to { opacity: .55; } }
+  @keyframes aparecer { from { opacity: 0; translate: 0 14px; } }
+  @keyframes dibujar { from { scale: 0 1; } }
 }

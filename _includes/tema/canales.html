@@ -1,0 +1,24 @@
+{%- comment -%}
+  Tarjetas de canal por motivo: cada una dice para qué sirve el canal y lleva toda la tarjeta como enlace. Reutiliza .cas__tarjeta del bento de casos.
+  Parámetros: items (lista {motivo, titulo, texto, detalle, enlace, url, ubicacion, externo}), titulo, intro, id.
+    motivo   etiqueta superior («Quiero cotizar», «Soy cliente»…); detalle: dato real de la ficha (horario, tiempo de respuesta), opcional.
+    url      destino; externo: true abre fuera del sitio (↗ en el texto de la ficha, rel noopener). ubicacion: data-location único.
+{%- endcomment -%}
+<section class="banda aparece" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
+  <div class="ancho pila">
+    <div class="cabeza"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
+    <div class="cas__rejilla canales">
+      {%- for c in include.items %}
+      <article class="cas__tarjeta">
+        <div class="cas__texto">
+          <span class="cas__etiqueta">{{ c.motivo }}</span>
+          <h3>{{ c.titulo }}</h3>
+          <p>{{ c.texto }}</p>
+          {%- if c.detalle %}<p class="nota">{{ c.detalle }}</p>{% endif %}
+          <a class="flecha cas__enlace" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener" target="_blank{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

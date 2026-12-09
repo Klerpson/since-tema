@@ -1,24 +1,27 @@
 {%- comment -%}
-  Pasos numerados con línea conectora (referencias 21st: How It Works Steps 26891 + Timeline 46669).
-  Parámetros: pasos (lista {titulo, texto}), titulo, intro, id; enlace, mensaje y ubicacion (opcional: enlace al CTA del sitio debajo).
+  Pasos numerados con línea conectora (referencias 21st: How It Works Steps 26891 + Timeline 46669 + 19863 «qué pasa después»).
+  Parámetros: pasos (lista {titulo, texto, cuando}), titulo, intro, id; enlace, mensaje y ubicacion (opcional: enlace al CTA del sitio debajo).
+  despues (true): variante «qué pasa después»: columna vertical a cualquier ancho, cabecera a la izquierda y, si el paso trae cuando
+  (plazo real de la ficha), una etiqueta bajo el texto. Cada paso entra solo, con .aparece.
 {%- endcomment -%}
 <section class="banda" aria-labelledby="{{ include.id }}">
   <div class="ancho pila">
-    <div class="cabeza cabeza--centro">
+    <div class="cabeza{% unless include.despues %} cabeza--centro{% endunless %} aparece">
       <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
       {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
     </div>
-    <ol class="pasos">
+    <ol class="pasos{% if include.despues %} pasos--despues{% endif %}">
       {%- for p in include.pasos %}
-      <li class="paso">
+      <li class="paso aparece">
         <span class="paso__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
         <h3>{{ p.titulo }}</h3>
         <p>{{ p.texto }}</p>
+        {%- if p.cuando %}<span class="chip">{{ p.cuando }}</span>{% endif %}
       </li>
       {%- endfor %}
     </ol>
     {%- if include.enlace %}
-    <p class="pasos__cta">{% include tema/boton-cta.html estilo="flecha" texto=include.enlace mensaje=include.mensaje ubicacion=include.ubicacion %}</p>
+    <p class="pasos__cta aparece">{% include tema/boton-cta.html estilo="flecha" texto=include.enlace mensaje=include.mensaje ubicacion=include.ubicacion %}</p>
     {%- endif %}
   </div>
 </section>

@@ -5,7 +5,7 @@
   comparador (solo en la grande, {id, etiqueta, escritorio, celular, alt_escritorio, alt_celular, frase}): comparador de capturas reales que sustituye a la placa del dato; ubicacion es el data-location del enlace del caso. url es opcional: sin ella la tarjeta no es un enlace.
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
-  <div class="ancho pila">
+  <div class="ancho pila aparece">
     <div class="cabeza"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
     <div class="cas__rejilla">
       {%- for c in include.items %}

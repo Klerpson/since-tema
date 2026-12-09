@@ -1,19 +1,41 @@
 {%- comment -%}
-  Formulario corto de cotización para los sitios sin WhatsApp (cta_modo: formulario). Campos: nombre, negocio, servicio, presupuesto, correo.
-  La acción la fija el sitio en _config.yml (formulario_accion); sin ella el formulario no envía. Parámetros: servicios (lista de textos), ubicacion (data-location del envío).
+  Formulario de cotización en pasos, para los sitios sin WhatsApp (cta_modo: formulario). Referencia 21st: Multi Step Form 47824, en nativo.
+  Un <fieldset> por paso (servicio, negocio y presupuesto, contacto). Sin JS se ve completo, en una sola página, y se envía igual.
+  Con JS (tema.js) se muestra un paso a la vez con barra de progreso, Siguiente y Atrás, y la validación nativa corre antes de pasar de paso.
+  La acción la fija el sitio en _config.yml (formulario_accion). Vacía, el formulario se construye igual (sin action) y el JS no intercepta el envío.
+  Con acción, el JS lo envía con fetch y muestra el mensaje de éxito; sin JS el navegador envía de forma normal y, si el destino vuelve a #enviado, se ve el mismo mensaje.
+  Parámetros: servicios (lista de textos), ubicacion (data-location del envío), exito y exito_texto (título y texto del mensaje de éxito, opcionales).
 {%- endcomment -%}
-<form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% endif %}>
-  <p class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></p>
-  <p class="campo"><label for="f-negocio">Nombre de tu negocio</label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" required></p>
-  <p class="campo"><label for="f-servicio">Servicio que te interesa</label>
-    <select id="f-servicio" name="servicio" required>
-      <option value="" selected disabled>Elige un servicio</option>
+<form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% endif %} data-location="{{ include.ubicacion }}">
+  <div class="formulario__progreso" role="progressbar" aria-label="Avance del formulario" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" hidden>
+    <p class="formulario__paso" aria-live="polite">Paso 1 de 3</p>
+  </div>
+  <fieldset class="formulario__grupo">
+    <legend>1. Qué servicio te interesa</legend>
+    <div class="chips">
       {%- for s in include.servicios %}
-      <option>{{ s }}</option>
+      <label class="opcion"><input type="radio" name="servicio" value="{{ s }}" required><span class="opcion__nombre">{{ s }}</span></label>
       {%- endfor %}
-    </select>
-  </p>
-  <p class="campo"><label for="f-presupuesto">Presupuesto mensual aproximado en {{ site.moneda }}</label><input id="f-presupuesto" name="presupuesto" type="text" inputmode="numeric" autocomplete="off" required></p>
-  <p class="campo"><label for="f-correo">Correo para responderte</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></p>
-  <button class="boton" type="submit" data-tracking="cotizar" data-location="{{ include.ubicacion }}"><span>Enviar y recibir propuesta</span></button>
+    </div>
+  </fieldset>
+  <fieldset class="formulario__grupo">
+    <legend>2. Tu negocio</legend>
+    <p class="campo"><label for="f-negocio">Nombre de tu negocio</label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" required></p>
+    <p class="campo"><label for="f-presupuesto">Presupuesto mensual aproximado en {{ site.moneda }}</label><input id="f-presupuesto" name="presupuesto" type="text" inputmode="numeric" autocomplete="off" required></p>
+  </fieldset>
+  <fieldset class="formulario__grupo">
+    <legend>3. A dónde te respondemos</legend>
+    <p class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></p>
+    <p class="campo"><label for="f-correo">Correo para responderte</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></p>
+  </fieldset>
+  <div class="formulario__acciones">
+    <button class="boton boton--contorno formulario__atras" type="button" hidden><span>Atrás</span></button>
+    <button class="boton boton--contorno formulario__siguiente" type="button" hidden><span>Siguiente</span></button>
+    <button class="boton formulario__enviar" type="submit" data-tracking="cotizar" data-location="{{ include.ubicacion }}"><span>Enviar y recibir propuesta</span></button>
+  </div>
 </form>
+<div class="formulario__exito" id="enviado" role="status" tabindex="-1">
+  <p><b>{{ include.exito | default: "Recibimos tu solicitud." }}</b></p>
+  <p>{{ include.exito_texto | default: "Since te responde con una propuesta al correo que dejaste." }}</p>
+</div>
+<script src="{{ '/assets/tema/tema.js' | relative_url }}" defer></script>
