@@ -1,12 +1,10 @@
 {%- comment -%}
   Pasos numerados con línea conectora (referencias 21st: How It Works Steps 26891 + Timeline 46669).
-  El círculo de cada paso se rellena de dorado al cruzar el centro de la pantalla.
-  Parámetros: pasos (lista {titulo, texto}), titulo, intro, id, antetitulo; enlace, mensaje y ubicacion (opcional: enlace a WhatsApp debajo).
+  Parámetros: pasos (lista {titulo, texto}), titulo, intro, id; enlace, mensaje y ubicacion (opcional: enlace al CTA del sitio debajo).
 {%- endcomment -%}
 <section class="banda" aria-labelledby="{{ include.id }}">
   <div class="ancho pila">
     <div class="cabeza cabeza--centro">
-      {%- if include.antetitulo %}<p class="antetitulo">{{ include.antetitulo }}</p>{% endif %}
       <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
       {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
     </div>
@@ -20,8 +18,7 @@
       {%- endfor %}
     </ol>
     {%- if include.enlace %}
-    {%- capture pasos_wa %}{% include tema/wa.html mensaje=include.mensaje %}{% endcapture %}
-    <p class="pasos__cta"><a class="flecha" href="{{ pasos_wa | strip }}" data-tracking="whatsapp" data-location="{{ include.ubicacion }}" target="_blank" rel="noopener"><span>{{ include.enlace }}</span></a></p>
+    <p class="pasos__cta">{% include tema/boton-cta.html estilo="flecha" texto=include.enlace mensaje=include.mensaje ubicacion=include.ubicacion %}</p>
     {%- endif %}
   </div>
 </section>

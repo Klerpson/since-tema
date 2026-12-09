@@ -1,0 +1,26 @@
+{%- comment -%}
+  Hero de conversión, claro: H1 con la keyword (y un marcador amarillo en la parte clave), una frase con el diferencial,
+  un solo botón sólido, una microgarantía y la foto real debajo del texto (referencias 21st: Product Hero with Demo Panel 26630 y Agency Hero 28280).
+  Parámetros: h1, h1_marca (parte del H1 con marcador), texto, boton, mensaje, ubicacion, garantia,
+  secundario (texto del botón de contorno), secundario_url, secundario_ubicacion (opcionales), centro (true para la home),
+  personas (lista {nombre, cargo, foto}), alt y pie_foto (opcionales: ver tema/equipo-fila.html).
+  El texto puede llevar enlaces; los datos del negocio los pone el sitio.
+{%- endcomment -%}
+<section class="hero{% if include.centro %} hero--centro{% endif %}" aria-labelledby="h1">
+  <div class="ancho">
+    <div class="hero__texto">
+      <h1 id="h1">{{ include.h1 }}{% if include.h1_marca %} <mark class="marca">{{ include.h1_marca }}</mark>{% endif %}</h1>
+      <p>{{ include.texto }}</p>
+      <div class="cta">
+        {% include tema/boton-cta.html texto=include.boton mensaje=include.mensaje ubicacion=include.ubicacion %}
+        {%- if include.secundario %}
+        <a class="boton boton--contorno" href="{{ include.secundario_url }}" data-location="{{ include.secundario_ubicacion }}"><span>{{ include.secundario }}</span></a>
+        {%- endif %}
+      </div>
+      <p class="cta__garantia">{{ include.garantia }}</p>
+    </div>
+    {%- if include.personas %}
+    {% include tema/equipo-fila.html personas=include.personas alt=include.alt titulo=include.pie_foto %}
+    {%- endif %}
+  </div>
+</section>

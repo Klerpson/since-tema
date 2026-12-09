@@ -1,0 +1,17 @@
+{%- comment -%}
+  Caja del asociado que gerencia la web y el SEO, con enlace a su sitio.
+  Parámetros: nombre, cargo, texto, foto, alt, enlace (texto del enlace), url, titulo, id.
+{%- endcomment -%}
+<section class="banda banda--plata" aria-labelledby="{{ include.id }}">
+  <div class="ancho">
+    <article class="asoc">
+      <img class="asoc__foto" src="{{ include.foto | relative_url }}" width="300" height="350" alt="{{ include.alt }}" loading="lazy" decoding="async">
+      <div class="asoc__cuerpo">
+        <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
+        <p class="asoc__cargo"><b>{{ include.nombre }}</b>, {{ include.cargo }}</p>
+        <p>{{ include.texto }}</p>
+        <a class="boton boton--contorno boton--externo" href="{{ include.url }}" rel="noopener" data-location="asociado"><span>{{ include.enlace }}</span></a>
+      </div>
+    </article>
+  </div>
+</section>

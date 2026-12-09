@@ -1,7 +1,7 @@
-<footer class="pie banda banda--oscura">
+<footer class="pie">
   <div class="ancho pie__rejilla">
     <div class="pila">
-      <img src="{{ '/img/since-logo.avif' | relative_url }}" width="135" height="44" alt="Since" loading="lazy">
+      <img src="{{ '/assets/tema/marca/logo-since-oscuro.svg' | relative_url }}" width="135" height="42" alt="{{ site.logo_alt | default: 'Since Marketing' }}" loading="lazy">
       <p>{{ site.pie_texto }}</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
@@ -17,7 +17,7 @@
     </nav>
   </div>
   <div class="ancho pie__base">
-    <nav class="selector" aria-label="Since en otros países">
+    <nav class="selector" aria-label="Sitios de Since en otros países">
       <p>Since en:</p>
       <ul>
         {%- for p in site.data.paises %}

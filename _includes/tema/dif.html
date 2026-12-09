@@ -1,0 +1,22 @@
+{%- comment -%}
+  Diferenciales en pila (referencia 21st: Sticky Services Stack 46692). Cada carta lleva número, texto y un dato real en una placa negra;
+  desde 821 px cada carta se queda fija arriba y la siguiente la cubre. El orden del HTML es el orden de lectura.
+  Parámetros: items (lista {titulo, texto, dato, dato_texto}), titulo, id.
+{%- endcomment -%}
+<section class="banda" aria-labelledby="{{ include.id }}">
+  <div class="ancho pila">
+    <div class="cabeza"><h2 id="{{ include.id }}">{{ include.titulo }}</h2></div>
+    <ol class="dif__lista">
+      {%- for d in include.items %}
+      <li class="dif__item"><article class="dif__carta">
+        <span class="dif__num" aria-hidden="true">{{ forloop.index }}</span>
+        <div class="dif__cuerpo">
+          <h3>{{ d.titulo }}</h3>
+          <p>{{ d.texto }}</p>
+        </div>
+        <p class="dif__dato"><b>{{ d.dato }}</b><span>{{ d.dato_texto }}</span></p>
+      </article></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

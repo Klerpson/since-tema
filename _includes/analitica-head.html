@@ -1,11 +1,12 @@
 {%- comment -%}
-  Por defecto del tema: GA4 solo si el sitio define ga4_id. Cada clic en un elemento con data-tracking="whatsapp"
-  envía el evento whatsapp_contact con ubicacion = data-location y la ruta de la página. Colombia y Ecuador reemplazan este archivo con su GTM.
+  Por defecto del tema: GA4 solo si el sitio define ga4_id. Cada clic en un elemento con data-tracking envía un evento con
+  ubicacion = data-location y la ruta de la página: whatsapp_contact si data-tracking es whatsapp y cotizar_click si es cotizar (CTA de formulario).
+  Colombia y Ecuador reemplazan este archivo con su GTM.
 {%- endcomment -%}
 {%- if site.ga4_id and site.ga4_id != "" %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4_id }}"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.ga4_id }}');
-document.addEventListener('click',function(e){var a=e.target.closest('[data-tracking="whatsapp"]');if(a)gtag('event','whatsapp_contact',{ubicacion:a.dataset.location,pagina:location.pathname})});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-tracking]');if(a)gtag('event',a.dataset.tracking==='whatsapp'?'whatsapp_contact':'cotizar_click',{ubicacion:a.dataset.location,pagina:location.pathname})});
 </script>
 {%- endif %}

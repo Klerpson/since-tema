@@ -1,22 +1,19 @@
 {%- comment -%}
-  Firma de la home: «cifras que se asientan» en un bento de tamaños mezclados (referencias 21st: Stats Bento 25311 + Statistic 2 30001).
-  Parámetros: items (lista {valor, texto, etiqueta, forma: grande|ancho|medio|chico}), titulo, intro, fuente, id, antetitulo.
+  Cifras en una placa negra (no una banda de ancho completo): una cifra grande y una fila de cifras con línea de corte
+  (referencia 21st: Bold Stats 18908). Los números reales están en el HTML.
+  Parámetros: grande ({valor, texto}), items (lista {valor, texto}), titulo, id, fuente (opcional).
 {%- endcomment -%}
-<section class="banda banda--oscura" aria-labelledby="{{ include.id }}">
+<section class="banda banda--plata" aria-labelledby="{{ include.id }}">
   <div class="ancho pila">
-    <div class="cabeza">
-      {%- if include.antetitulo %}<p class="antetitulo">{{ include.antetitulo }}</p>{% endif %}
-      <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
-      <p>{{ include.intro }}</p>
+    <div class="cabeza"><h2 id="{{ include.id }}">{{ include.titulo }}</h2></div>
+    <div class="cif__placa">
+      <p class="cif__grande"><b>{{ include.grande.valor }}</b><span>{{ include.grande.texto }}</span></p>
+      <ul class="cif__fila">
+        {%- for c in include.items %}
+        <li><b>{{ c.valor }}</b><span>{{ c.texto }}</span></li>
+        {%- endfor %}
+      </ul>
     </div>
-    <ul class="cifras__lista">
-      {%- for c in include.items %}
-      <li class="cifras__item{% if c.forma %} cifras__item--{{ c.forma }}{% endif %}">
-        {%- if c.etiqueta %}<span class="cifras__etiqueta">{{ c.etiqueta }}</span>{% endif %}
-        {% include tema/cifra.html valor=c.valor %}<span class="cifras__texto">{{ c.texto }}</span>
-      </li>
-      {%- endfor %}
-    </ul>
     {%- if include.fuente %}<p class="nota">{{ include.fuente }}</p>{% endif %}
   </div>
 </section>

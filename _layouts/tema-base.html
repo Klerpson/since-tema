@@ -9,9 +9,5 @@
     {{ content }}
   </main>
   {% include tema/pie.html %}
-  {%- if page.hero_luz %}
-  <script src="{{ '/assets/tema/tema.js' | relative_url }}" defer></script>
-  {%- endif %}
-  <div class="wa-flotante">{% include tema/boton-wa.html texto="WhatsApp" mensaje=page.wa_mensaje ubicacion="flotante" %}</div>
 </body>
 </html>

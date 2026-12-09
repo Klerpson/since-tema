@@ -1,0 +1,14 @@
+{%- comment -%}
+  Fila estática de logos de partners en una franja plata (referencia 21st: Logo Cloud Marquee 26922, sin el marquee).
+  Parámetros: items (lista {src, alt, ancho, alto}), rotulo.
+{%- endcomment -%}
+<section class="banda banda--plata" aria-label="{{ include.rotulo }}">
+  <div class="ancho">
+    <p class="logos__rotulo">{{ include.rotulo }}</p>
+    <ul class="logos">
+      {%- for l in include.items %}
+      <li><img src="{{ l.src | relative_url }}" width="{{ l.ancho | default: 120 }}" height="{{ l.alto | default: 34 }}" alt="{{ l.alt }}" loading="lazy" decoding="async"></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

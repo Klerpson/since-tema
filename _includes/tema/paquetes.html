@@ -2,7 +2,7 @@
   Paquetes con precio (referencia 21st: Pricing Interval 47823, adaptada a radios nativos + :has()).
   Todo el contenido está en el HTML. Desde 900 px se ven los cuatro paneles a la vez;
   en el celular se elige uno y el panel cruza con translate + opacity.
-  Parámetros: paquetes (lista {id, nombre, para, cop, pauta_cop, incluye[]}), unidad, nota, ubicacion, mensaje_base.
+  Parámetros: paquetes (lista {id, nombre, para, cop, pauta_cop, incluye[]}), unidad, nota, ubicacion, mensaje_base (solo WhatsApp).
 {%- endcomment -%}
 <div class="paquetes">
   <fieldset class="paquetes__elegir">
@@ -29,7 +29,9 @@
         {%- endfor %}
       </ul>
       {%- capture msg %}{{ include.mensaje_base }} {{ p.nombre }}{% endcapture %}
-      <a class="flecha" href="{% capture u %}{% include tema/wa.html mensaje=msg %}{% endcapture %}{{ u | strip }}" data-tracking="whatsapp" data-location="{{ include.ubicacion }}-{{ p.id }}" target="_blank" rel="noopener"><span>Cotizar {{ p.nombre }} por WhatsApp</span></a>
+      {%- capture cotizar %}Cotizar {{ p.nombre }}{% endcapture %}
+      {%- capture pq_ubic %}{{ include.ubicacion }}-{{ p.id }}{% endcapture %}
+      {% include tema/boton-cta.html estilo="flecha" texto=cotizar mensaje=msg ubicacion=pq_ubic %}
     </article>
     {%- endfor %}
   </div>

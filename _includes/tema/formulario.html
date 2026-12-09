@@ -1,0 +1,19 @@
+{%- comment -%}
+  Formulario corto de cotización para los sitios sin WhatsApp (cta_modo: formulario). Campos: nombre, negocio, servicio, presupuesto, correo.
+  La acción la fija el sitio en _config.yml (formulario_accion); sin ella el formulario no envía. Parámetros: servicios (lista de textos), ubicacion (data-location del envío).
+{%- endcomment -%}
+<form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% endif %}>
+  <p class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></p>
+  <p class="campo"><label for="f-negocio">Nombre de tu negocio</label><input id="f-negocio" name="negocio" type="text" autocomplete="organization" required></p>
+  <p class="campo"><label for="f-servicio">Servicio que te interesa</label>
+    <select id="f-servicio" name="servicio" required>
+      <option value="" selected disabled>Elige un servicio</option>
+      {%- for s in include.servicios %}
+      <option>{{ s }}</option>
+      {%- endfor %}
+    </select>
+  </p>
+  <p class="campo"><label for="f-presupuesto">Presupuesto mensual aproximado en {{ site.moneda }}</label><input id="f-presupuesto" name="presupuesto" type="text" inputmode="numeric" autocomplete="off" required></p>
+  <p class="campo"><label for="f-correo">Correo para responderte</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></p>
+  <button class="boton" type="submit" data-tracking="cotizar" data-location="{{ include.ubicacion }}"><span>Enviar y recibir propuesta</span></button>
+</form>

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Comparador escritorio y celular de un mismo sitio (patrón antes/después de interactividad-wow-seo 4.4, nivel 2, sin dependencias).
+  Las dos capturas y la frase que explica qué se compara están en el HTML; sin JS el control no se muestra y las dos vistas quedan a la vista (80 % celular).
+  Parámetros: escritorio, celular (rutas de las capturas reales), alt_escritorio, alt_celular, id, etiqueta (texto visible del control), frase, ubicacion.
+{%- endcomment -%}
+<figure class="comp" data-location="{{ include.ubicacion }}">
+  <p class="comp__etiqueta"><label for="{{ include.id }}">{{ include.etiqueta }}</label></p>
+  <div class="comp__marco">
+    <img class="comp__escritorio" src="{{ include.escritorio | relative_url }}" width="960" height="600" alt="{{ include.alt_escritorio }}" loading="lazy" decoding="async">
+    <img class="comp__celular" src="{{ include.celular | relative_url }}" width="390" height="844" alt="{{ include.alt_celular }}" loading="lazy" decoding="async">
+    <input class="comp__control" id="{{ include.id }}" type="range" min="0" max="100" value="80" step="1" aria-valuetext="celular" disabled>
+  </div>
+  <figcaption>{{ include.frase }}</figcaption>
+</figure>
+<script src="{{ '/assets/tema/tema.js' | relative_url }}" defer></script>

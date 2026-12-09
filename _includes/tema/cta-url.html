@@ -1,0 +1,10 @@
+{%- comment -%}
+  Destino de todos los CTA del tema. El modo lo fija el sitio en _config.yml:
+  cta_modo: whatsapp  -> wa.me con whatsapp_numero y el mensaje prellenado (parámetro mensaje, o wa_mensaje del sitio)
+  cta_modo: formulario (por defecto) -> cta_url del sitio, /contacto/ si no la define
+{%- endcomment -%}
+{%- if site.cta_modo == "whatsapp" -%}
+https://wa.me/{{ site.whatsapp_numero }}?text={{ include.mensaje | default: site.wa_mensaje | url_encode }}
+{%- else -%}
+{{ site.cta_url | default: "/contacto/" | relative_url }}
+{%- endif -%}
