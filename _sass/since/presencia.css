@@ -1,0 +1,49 @@
+/* Since en tres países y su asociado (tema/presencia.html). Se carga con «css: [portada, presencia]».
+   Usa las capas y los tokens de tema.css. Banda negra; países y asociado sin tarjetas (dirección editorial, 2026-12-10). */
+
+@layer componentes {
+  .presencia { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); }
+  .presencia :focus-visible { outline-color: var(--blanco-d); }
+  .presencia > .pila { gap: clamp(40px, 5vw, 72px); }
+  .presencia__cuerpo { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
+  .mapa { position: relative; aspect-ratio: 97.5 / 70.3; }
+  .mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .mapa__puntos { fill: none; stroke: color-mix(in srgb, var(--blanco-d) 22%, transparent); stroke-width: .62; stroke-linecap: round; }
+  .ruta { fill: none; stroke: var(--amarillo); stroke-width: .55; stroke-linecap: round; }
+  .pin { fill: var(--amarillo); }
+  .pin--sede { fill: var(--blanco-d); }
+  .etq { position: absolute; padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--negro) 85%, transparent); font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .etq small { display: block; color: var(--texto-d); font-size: 12px; font-weight: 400; text-align: center; }
+  .etq--bog { left: 70.3%; top: 56.6%; translate: 10px -50%; }
+  .etq--uio { left: 62.1%; top: 69%; translate: calc(-100% - 8px) -50%; }
+  .etq--gye { left: 59%; top: 74%; translate: -50% 8px; }
+  .etq--mex { left: 23.6%; top: 18.5%; translate: -50% 8px; }
+  .paises { display: grid; gap: clamp(28px, 3.5vw, 44px); }
+  .pais { display: grid; gap: 8px; justify-items: start; }
+  .pais h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--t-3); }
+  .pais__aqui { padding: 3px 10px; border-radius: 99px; background: var(--amarillo); color: var(--negro); font-size: 12px; font-weight: 700; }
+  .pais ul { display: grid; gap: 4px; margin: 0; padding: 0; color: var(--texto-2); list-style: none; }
+  .pais__enlace { color: inherit; font-weight: 700; }
+  .asociado { display: grid; gap: 12px; justify-items: start; max-width: 760px; }
+  .asociado__rotulo { color: var(--amarillo); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .asociado p:not(.asociado__rotulo) { color: var(--texto-2); }
+  @media (max-width: 860px) {
+    .presencia__cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .etq { font-size: 11px; }
+  }
+}
+
+@layer movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .mapa { view-timeline: --mapa block; }
+      .ruta { stroke-dasharray: 1; animation: dibujar-ruta linear both; animation-timeline: --mapa; animation-range: cover 12% cover 42%; }
+      .ruta--b { animation-range: cover 16% cover 46%; }
+      .ruta--c { animation-range: cover 20% cover 52%; }
+      .pin--llega { transform-box: fill-box; transform-origin: center; animation: brotar linear both; animation-timeline: --mapa; animation-range: cover 36% cover 46%; }
+      .pin--mex { animation-range: cover 46% cover 54%; }
+    }
+  }
+  @keyframes dibujar-ruta { from { stroke-dashoffset: 1; } }
+  @keyframes brotar { from { opacity: 0; scale: 0; } }
+}

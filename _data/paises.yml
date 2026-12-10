@@ -31,7 +31,7 @@ mx:
   url: https://sincemarketing.mx/            # [confirmar] dominio pendiente de compra
   dominio: sincemarketing.mx                 # [confirmar]
   lineas:
-    - WhatsApp [dato]
-    - Precios en pesos mexicanos, redes sociales desde $5,100/mes
+    - Precios en pesos mexicanos y contrato mes a mes
+    - Atención en remoto en todo México
     - Clienta en Nezahualcóyotl, Estado de México
   enlace: { texto: Ver el sitio de la clienta, url: "https://serviciosdentalespersonalizados.mx/" }
