@@ -1,0 +1,113 @@
+/* Portada de piezas y servicios en tarjetas (prototipo aprobado el 2026-12-10). Solo lo carga la página que pide css: portada
+   (tema/head.html). Usa las capas, los tokens y @keyframes aparecer de tema.css; tope propio: 3 KB con gzip. */
+
+@layer componentes {
+  /* Portada (plantilla Pixel Point Agency, rehecha en CSS): hero oscuro y una mesa con un grupo de piezas por servicio */
+  .portada__fija { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px clamp(32px, 6vw, 80px); padding: clamp(40px, 5vw, 72px) max(5vw, 16px, calc((100% - 1180px) / 2)) var(--esp); }
+  .portada__texto > p:not(.cta__garantia) { font-size: clamp(18px, 2vw, 21px); color: var(--texto-2); max-width: 46ch; }
+  :is(.portada .marca, .portada__marca) { background: none; color: var(--amarillo); }
+  .mesa { --z: 1; position: relative; display: grid; grid-template-columns: repeat(2, 160px); gap: 28px; padding: 44px 32px 32px; border: 2px solid; border-radius: 28px; color: var(--plata-d); }
+  .mesa::before { content: ""; position: absolute; left: 20px; top: 16px; width: 44px; height: 10px; background: radial-gradient(circle, currentColor 4px, #0000 4.5px) 0 0 / 15px 10px; }
+  .portada__frases { grid-column: 1 / -1; display: grid; gap: 8px; font-size: clamp(22px, 3vw, 40px); font-weight: 700; line-height: 1.15; }
+  .portada__frases p { max-width: 24ch; }
+  @media (max-width: 999px) { .portada__fija { grid-template-columns: minmax(0, 1fr); } .mesa { --z: .62; zoom: .62; justify-self: center; } }
+
+  /* Grupos de piezas: --c1 principal, --c2 secundario, --ac acento y --fondo para los huecos */
+  .grupo { --c1: var(--blanco-d); --c2: var(--plata-d); --ac: var(--amarillo); --fondo: var(--negro); position: relative; width: 160px; height: 160px; }
+  .grupo > i, .grupo > i::before, .grupo > i::after { position: absolute; display: block; }
+  .grupo > i::after { content: ""; }
+  .gp-nav { inset: 10px 4px 38px; border: 4px solid var(--c1); border-radius: 14px; background: radial-gradient(circle, var(--c1) 3px, #0000 3.5px) 8px 6px / 12px 12px repeat-x; }
+  .gp-bloque { left: 20px; top: 40px; width: 62px; height: 46px; border-radius: 8px; background: var(--ac); }
+  .gp-lineas, .gp-res { background: linear-gradient(var(--c1) 0 0) 0 0 / 100% 8px, linear-gradient(var(--c2) 0 0) 0 17px / 80% 8px, linear-gradient(var(--c2) 0 0) 0 34px / 60% 8px; background-repeat: no-repeat; }
+  .gp-lineas { left: 92px; top: 42px; width: 48px; height: 42px; }
+  .gp-res { --c1: var(--ac); left: 6px; top: 70px; width: 104px; height: 42px; }
+  .gp-codigo { inset: auto 0 0; font-size: 26px; font-weight: 900; line-height: 30px; text-align: center; color: var(--c2); }
+  .gp-codigo::after { position: static; content: "</>" / ""; }
+  .gp-tel { left: 14px; top: 8px; width: 76px; height: 128px; border: 4px solid var(--c1); border-radius: 18px; }
+  .gp-pub { left: 27px; top: 28px; width: 22px; height: 22px; border-radius: 5px; background: var(--c1); box-shadow: 28px 0 var(--c2), 0 28px var(--c2), 28px 28px var(--c1), 0 56px var(--c1), 28px 56px var(--c2); }
+  .gp-corazon { left: 110px; top: 30px; width: 26px; height: 26px; rotate: 45deg; background: var(--ac); }
+  .gp-corazon::before { content: ""; }
+  .gp-corazon::before, .gp-corazon::after { inset: 0; border-radius: 50%; background: inherit; translate: -50% 0; }
+  .gp-corazon::after { translate: 0 -50%; }
+  .gp-burbuja { left: 96px; top: 86px; width: 58px; height: 36px; border-radius: 18px 18px 18px 4px; background: var(--c1); }
+  .gp-burbuja::after { left: 14px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--fondo); box-shadow: 11px 0 var(--fondo), 22px 0 var(--fondo); }
+  .gp-b1, .gp-b2, .gp-b3 { bottom: 18px; width: 24px; border-radius: 6px 6px 2px 2px; background: var(--c2); }
+  .gp-b1 { left: 12px; height: 40px; } .gp-b2 { left: 44px; height: 66px; background: var(--c1); } .gp-b3 { left: 76px; height: 100px; background: var(--ac); }
+  .gp-diana { left: 108px; top: 12px; width: 46px; height: 46px; border-radius: 50%; border: 5px solid var(--c1); }
+  .gp-diana::after, .gp-pin::after { inset: 8px; border-radius: 50%; background: var(--ac); }
+  .gp-clic { left: 116px; top: 80px; width: 30px; height: 42px; background: var(--c1); clip-path: polygon(0 0, 0 78%, 24% 60%, 44% 100%, 60% 92%, 41% 54%, 78% 54%); }
+  .gp-busca { left: 6px; top: 14px; width: 148px; height: 36px; border-radius: 99px; background: var(--c1); }
+  .gp-busca::after { left: 13px; top: 10px; width: 11px; height: 11px; border: 3px solid var(--fondo); border-radius: 50%; }
+  .gp-pin { left: 122px; top: 76px; width: 30px; height: 30px; rotate: -45deg; border-radius: 50% 50% 50% 0; background: var(--c1); }
+  .gp-pin::after { background: var(--fondo); }
+  .gp-cruz { left: 14px; top: 18px; width: 58px; height: 58px; background: linear-gradient(var(--ac) 0 0) center / 100% 34% no-repeat, linear-gradient(var(--ac) 0 0) center / 34% 100% no-repeat; }
+  .gp-agenda { left: 80px; top: 34px; width: 70px; height: 70px; border: 4px solid var(--c1); border-radius: 12px; background: linear-gradient(var(--c1) 0 0) 0 0 / 100% 14px no-repeat, radial-gradient(circle, var(--c2) 3px, #0000 3.5px) 4px 18px / 14px 14px; }
+  .gp-visto { left: 26px; top: 96px; width: 44px; height: 44px; border-radius: 50%; background: var(--c1); }
+  .gp-visto::after { left: 14px; top: 10px; width: 10px; height: 18px; border: solid var(--fondo); border-width: 0 4px 4px 0; rotate: 45deg; }
+
+  /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
+  .banda--blanca { background: #fff; }
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .bento__t { grid-column: span 2; display: grid; gap: 24px; align-content: space-between; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); }
+  .bento__t:nth-child(-n+2) { grid-column: span 3; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .bento__t:nth-child(-n+2) .grupo { order: 1; }
+  .bento__t .grupo { justify-self: end; }
+  .bento__t:first-child { background: var(--amarillo); color: var(--negro); --texto-2: #3A3104; }
+  .bento__t:first-child .grupo { --c1: var(--negro); --c2: #6B5A12; --ac: #fff; --fondo: var(--amarillo); }
+  .bento__t:first-child :focus-visible { outline-color: var(--negro); }
+  .bento__txt { display: grid; gap: 8px; justify-items: start; }
+  .bento__txt p { color: var(--texto-2); }
+  .bento__txt .bento__precio { color: inherit; }
+  @media (max-width: 899px) { .bento { grid-template-columns: minmax(0, 1fr); } .bento__t:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); } .bento__t .grupo { order: 0; zoom: .8; } }
+
+}
+
+@layer movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Mesa de la portada: los acentos laten despacio */
+    .mesa :is(.gp-corazon, .gp-diana, .gp-pin, .gp-bloque) { animation: latir 2.8s var(--vaiven) infinite alternate; }
+    @supports (animation-timeline: view()) {
+      /* Portada: la mesa va al centro, los grupos se separan (el problema) y vuelven a juntarse (un solo equipo).
+         Desde 1000 px la mesa empieza a la derecha; en celular aparece al bajar. Todo el texto sigue en el HTML. */
+      .portada { --ox: min(23vw, 300px); --oy: 0px; --o0: 1; view-timeline: --portada block; view-timeline-inset: var(--barra) 0; height: 330vh; }
+      .portada__fija { position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); padding-block: 0; overflow: clip; }
+      .portada__texto { position: relative; z-index: 1; animation: salir linear both; animation-timeline: --portada; animation-range: contain 0% contain 14%; }
+      .mesa { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; animation: centrar linear both, marco linear both, bajar linear both; animation-timeline: --portada; animation-range: contain 4% contain 24%, contain 0% contain 100%, contain 76% contain 92%; }
+      .mesa .grupo { animation: separar linear both; animation-timeline: --portada; animation-range: contain 22% contain 92%; }
+      .mesa .grupo--redes { --dx: -34vw; --dy: -26svh; --r: -6deg; }
+      .mesa .grupo--pauta { --dx: 34vw; --dy: -26svh; --r: 5deg; }
+      .mesa .grupo--seo { --dx: -34vw; --dy: 26svh; --r: 4deg; }
+      .mesa .grupo--web { --dx: 34vw; --dy: 26svh; --r: -5deg; }
+      .portada__frases { position: absolute; inset: 0; place-content: center; justify-items: center; text-align: center; padding: 0 16px; pointer-events: none; }
+      .portada__frases p { grid-area: 1 / 1; animation: frase linear both; animation-timeline: --portada; animation-range: contain 30% contain 62%; }
+      .portada__frases p:last-child { grid-area: auto; position: absolute; inset: 9svh 16px auto; margin-inline: auto; animation-name: quedar; animation-range: contain 70% contain 88%; }
+      @media (max-width: 999px) {
+        .portada { --ox: 0px; --oy: 18svh; --o0: 0; }
+        .mesa .grupo--redes, .mesa .grupo--seo { --dx: -24vw; }
+        .mesa .grupo--pauta, .mesa .grupo--web { --dx: 24vw; }
+        .mesa .grupo--redes, .mesa .grupo--pauta { --dy: -31svh; }
+        .mesa .grupo--seo, .mesa .grupo--web { --dy: 29svh; }
+        .portada__frases p:last-child { top: 6svh; }
+        /* En celular la mesa aparece cuando el texto ya salió, para que nunca quede debajo de él */
+        .portada__texto { animation-range: contain 0% contain 10%; }
+        .mesa { animation-range: contain 14% contain 28%, contain 0% contain 100%, contain 76% contain 92%; }
+        .mesa .grupo { animation-range: contain 28% contain 92%; }
+      }
+      /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
+      .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      .bento .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+      .bento .grupo > i:nth-child(2) { animation-range: entry 45% cover 42%; }
+      .bento .grupo > i:nth-child(3) { animation-range: entry 60% cover 46%; }
+      .bento .grupo > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
+    }
+  }
+  @keyframes salir { to { opacity: 0; translate: 0 -32px; } }
+  @keyframes centrar { from { translate: calc(var(--ox) / var(--z)) calc(var(--oy) / var(--z)); opacity: var(--o0); animation-timing-function: var(--vaiven); } }
+  @keyframes bajar { 0% { animation-timing-function: var(--vaiven); } to { transform: translateY(12svh) scale(.8); } }
+  @keyframes marco { 0%, 22% { color: var(--plata-d); } 32%, 80% { color: #0000; } 92%, 100% { color: var(--amarillo); } }
+  @keyframes separar { 0%, 100% { translate: none; rotate: none; animation-timing-function: var(--vaiven); } 38%, 58% { translate: calc(var(--dx) / var(--z)) calc(var(--dy) / var(--z)); rotate: var(--r); animation-timing-function: var(--vaiven); } }
+  @keyframes frase { 0% { opacity: 0; translate: 0 16px; animation-timing-function: var(--curva); } 25%, 75% { opacity: 1; translate: none; animation-timing-function: var(--curva); } 100% { opacity: 0; translate: 0 -16px; } }
+  @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
+  @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }
+  @keyframes latir { to { scale: 1.08; } }
+}

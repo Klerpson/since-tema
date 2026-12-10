@@ -1,6 +1,7 @@
 {%- comment -%}
   Head del tema. Tres partes las pone el sitio, porque cada país tiene las suyas y al migrar no pueden cambiar:
   seo.html (title, description, canonical, robots, OG), schema.html (JSON-LD) y analitica-head.html / analitica-body.html.
+  Una página con css: portada en su front matter carga además assets/tema/portada.css.
   El tema trae una versión por defecto de cada una en _includes/; un archivo con el mismo nombre en el sitio la reemplaza.
 {%- endcomment -%}
 <head>
@@ -10,6 +11,9 @@
   <meta name="theme-color" content="#14161A">
   <link rel="preload" href="{{ '/assets/tema/fuentes/roboto-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/tema/tema.css' | relative_url }}">
+  {%- if page.css %}
+  <link rel="stylesheet" href="{{ '/assets/tema/' | append: page.css | append: '.css' | relative_url }}">
+  {%- endif %}
   {% include schema.html %}
   {% include analitica-head.html %}
 </head>

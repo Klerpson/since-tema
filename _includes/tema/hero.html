@@ -2,12 +2,12 @@
   Hero de conversión, claro: H1 con la keyword (y un marcador amarillo en la parte clave), una frase con el diferencial,
   un solo botón sólido, una microgarantía y la foto real debajo del texto (referencias 21st: Product Hero with Demo Panel 26630 y Agency Hero 28280).
   Parámetros: h1, h1_marca (parte del H1 con marcador), texto, boton, mensaje, ubicacion, garantia,
-  secundario (texto del botón de contorno), secundario_url, secundario_ubicacion (opcionales), centro (true para la home),
+  secundario (texto del botón de contorno), secundario_url, secundario_ubicacion (opcionales),
   personas (lista {nombre, cargo, foto}), alt y pie_foto (opcionales: ver tema/equipo-fila.html).
   tel (lista {oscuro}): pone un teléfono decorativo en CSS (tema/tel.html) a la derecha del texto desde 900 px y debajo en móvil.
   El texto puede llevar enlaces; los datos del negocio los pone el sitio.
 {%- endcomment -%}
-<section class="hero{% if include.centro %} hero--centro{% endif %}{% if include.tel %} hero--lado{% endif %}" aria-labelledby="h1">
+<section class="hero{% if include.tel %} hero--lado{% endif %}" aria-labelledby="h1">
   <div class="ancho">
     <div class="hero__texto">
       <h1 id="h1">{{ include.h1 }}{% if include.h1_marca %} <mark class="marca">{{ include.h1_marca }}</mark>{% endif %}</h1>

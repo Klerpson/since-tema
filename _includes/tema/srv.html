@@ -1,8 +1,6 @@
 {%- comment -%}
-  Servicios como lista con paneles <details name="srv"> (uno abierto a la vez) y, al lado, la placa negra del servicio abierto
-  (referencias 21st: Editorial service list 37530 y Services 02 19122). Todo el texto está en el HTML.
-  Parámetros: items (lista {titulo, texto, enlace, url, placa, desde_cop, unidad, precio_pendiente}), titulo, intro, id,
-  placas (true para mostrar las placas; cada item con su imagen en placa, el que no la tiene lleva su número).
+  Servicios como lista con paneles <details name="srv"> (uno abierto a la vez; referencia 21st: Editorial service list 37530).
+  Todo el texto está en el HTML. Parámetros: items (lista {titulo, texto, enlace, url, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
   Precio: desde_cop calcula el precio en la moneda del sitio; precio_pendiente: true lo deja como [dato].
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
@@ -26,16 +24,5 @@
         {%- endfor %}
       </div>
     </div>
-    {%- if include.placas %}
-    <div class="srv__placas" aria-hidden="true">
-      {%- for s in include.items %}
-      {%- if s.placa %}
-      <div class="srv__placa"><img src="{{ s.placa | relative_url }}" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
-      {%- else %}
-      <div class="srv__placa srv__placa--texto"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}<small>{{ s.titulo }}</small></span></div>
-      {%- endif %}
-      {%- endfor %}
-    </div>
-    {%- endif %}
   </div>
 </section>
