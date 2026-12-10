@@ -1,7 +1,7 @@
 {%- comment -%}
   Cifras de confianza en una sola pantalla oscura: cada tarjeta con su pieza animada, el número en amarillo y la frase pegada a él;
   debajo, el botón de cotizar con la microgarantía. Todo el texto está en el HTML; las piezas son decorativas (aria-hidden). Sin tarjetas: cada cifra va suelta (dirección editorial, 2026-12-10).
-  Parámetros: items (lista {valor, texto, pieza}), titulo, intro, id, fuente (nota bajo las tarjetas),
+  Parámetros: items (lista {valor, texto, pieza}), titulo, intro, id,
   boton, mensaje, ubicacion, garantia (opcionales: CTA del sitio debajo); url: enlace interno (p. ej. #cotizar) en vez de WhatsApp.
   pieza: matriz (cien puntos que se llenan), anios (ocho barras en escalera) o equipo (los cuatro grupos de servicios).
   El CSS de las piezas está en portada.css.
@@ -28,6 +28,5 @@
       {%- if include.garantia %}<p class="cta__garantia">{{ include.garantia }}</p>{% endif %}
     </div>
     {%- endif %}
-    {%- if include.fuente %}<p class="nota">{{ include.fuente }}</p>{% endif %}
   </div>
 </section>

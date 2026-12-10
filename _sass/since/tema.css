@@ -106,11 +106,11 @@
   .logos img { height: 44px; width: auto; filter: grayscale(1); mix-blend-mode: multiply; }
 
   /* Cartas en pila (21st 46692): desde 1000 px cada carta queda arriba y la siguiente la cubre */
-  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 48px clamp(24px, 4vw, 64px); margin: 0; padding: 0; list-style: none; }
-  .dif__item { display: grid; gap: 10px; align-content: start; }
+  .dif > .pila { gap: clamp(56px, 7vw, 96px); }
+  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 64px clamp(40px, 6vw, 96px); margin: 0; padding: 0; list-style: none; }
+  .dif__item { display: grid; gap: 18px; align-content: start; }
   .dif__num { font-size: clamp(56px, 7vw, 88px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--amarillo); }
-  .dif__item p { color: var(--texto-2); font-size: 18px; }
-  .dif .nota { text-align: center; }
+  .dif__item p { max-width: 30ch; color: var(--texto-2); font-size: 18px; }
 
   /* Servicios: lista editorial abierta, sin rayas (21st 37530) */
   .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px clamp(24px, 4vw, 56px); }

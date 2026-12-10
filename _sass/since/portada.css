@@ -100,11 +100,11 @@
   .mk-cel { right: 18px; top: 30px; width: 58px; height: 108px; border-radius: 11px; border: 3px solid var(--c1); background: linear-gradient(var(--c1) 0 0) 7px 14px / 70% 6px, linear-gradient(var(--c2) 0 0) 7px 26px / 50% 5px, linear-gradient(var(--ac) 0 0) 7px 40px / 60% 12px, linear-gradient(var(--suave) 0 0) 7px 62px / 80% 30px, var(--negro); background-repeat: no-repeat; }
 
   /* Piezas de las cifras (tema/dif.html): cien puntos, ocho barras en escalera y los cuatro grupos de servicios */
-  .dif__pieza { position: relative; min-height: 96px; }
+  .dif__pieza { position: relative; min-height: 96px; margin-bottom: 16px; }
   .dif__pieza > i { position: absolute; left: 0; bottom: 0; display: block; height: 96px; }
   .dif__pieza--matriz > i { width: 96px; background: radial-gradient(circle, var(--amarillo) 3px, #0000 3.5px) 0 0 / 9.6px 9.6px; }
   .dif__pieza--anios > i { width: 128px; transform-origin: bottom; background: repeating-linear-gradient(90deg, var(--amarillo) 0 10px, #0000 10px 16px); clip-path: polygon(0 100%, 0 87.5%, 12.5% 87.5%, 12.5% 75%, 25% 75%, 25% 62.5%, 37.5% 62.5%, 37.5% 50%, 50% 50%, 50% 37.5%, 62.5% 37.5%, 62.5% 25%, 75% 25%, 75% 12.5%, 87.5% 12.5%, 87.5% 0, 100% 0, 100% 100%); }
-  .dif__pieza--equipo { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .dif__pieza--equipo { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 4px 8px; }
   .dif__pieza--equipo .grupo { zoom: .4; }
 
   /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
