@@ -123,7 +123,6 @@
 
   /* Tarjetas (21st casestudy-5 2201): casos, canales y razones; con .cas__enlace toda la tarjeta es enlace */
   .cas__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .cas__rejilla--auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .cas__tarjeta { position: relative; display: grid; gap: 18px; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
   /* Caso con foto: sin caja; la foto ocupa el ancho y el texto se monta sobre su borde */
   .cas__tarjeta--foto { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; padding: 0; background: none; box-shadow: none; }

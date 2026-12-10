@@ -17,7 +17,7 @@
       <p>{{ include.texto }}</p>
       {%- if include.sello %}{% include tema/sello.html chispas=6 %}{% endif %}
       <div class="cta">
-        {%- if include.url %}<a class="boton" href="{{ include.url }}" data-location="{{ include.ubicacion }}"><span>{{ include.boton }}</span></a>
+        {%- if include.url %}{% assign cie_u = include.url %}{% assign cie_0 = cie_u | slice: 0 %}{% if cie_0 == "/" %}{% assign cie_u = cie_u | relative_url %}{% endif %}<a class="boton" href="{{ cie_u }}" data-location="{{ include.ubicacion }}"><span>{{ include.boton }}</span></a>
         {%- else %}{% include tema/boton-cta.html texto=include.boton mensaje=include.mensaje ubicacion=include.ubicacion %}{% endif %}
       </div>
       <p class="cta__garantia">{{ include.garantia }}</p>

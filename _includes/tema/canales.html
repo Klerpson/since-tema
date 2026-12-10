@@ -1,25 +1,19 @@
 {%- comment -%}
-  Tarjetas de canal por motivo (reutilizan .cas__tarjeta). Cada una dice para qué sirve el canal.
-  Parámetros: items (lista {motivo, titulo, texto, enlace, url, ubicacion, externo, pendiente}), titulo, intro, id, clase.
+  Canales por motivo, abiertos y numerados como la lista de servicios (.srv__lista), sin tarjetas. Cada uno dice para qué sirve el canal.
+  Parámetros: items (lista {titulo, texto, enlace, url, ubicacion, externo, pendiente}), titulo, intro, id, clase.
     url       destino; sin url (canal sin confirmar) no hay enlace y sale el texto de pendiente marcado como [dato].
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila aparece">
     <div class="cabeza"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
-    <div class="cas__rejilla cas__rejilla--auto">
+    <div class="srv__lista">
       {%- for c in include.items %}
-      <article class="cas__tarjeta">
-        <div class="cas__texto">
-          {%- if c.motivo %}<span class="cas__etiqueta">{{ c.motivo }}</span>{% endif %}
-          <h3>{{ c.titulo }}</h3>
-          <p>{{ c.texto }}</p>
-          {%- if c.url %}
-          <a class="boton boton--contorno{% if c.externo %} boton--externo{% endif %} cas__enlace" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener" target="_blank{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
-          {%- elsif c.pendiente %}
-          <p class="nota">{{ c.enlace }}: <span class="pendiente">{{ c.pendiente }}</span></p>
-          {%- endif %}
-        </div>
-      </article>
+      <div class="srv__item"><span class="srv__n">0{{ forloop.index }}</span><h3>{{ c.titulo }}</h3><div class="srv__panel"><p>{{ c.texto }}</p>
+        {%- if c.url %}
+        <a class="boton boton--contorno{% if c.externo %} boton--externo{% endif %}" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener" target="_blank{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
+        {%- elsif c.pendiente %}
+        <p class="nota">{{ c.enlace }}: <span class="pendiente">{{ c.pendiente }}</span></p>
+        {%- endif %}</div></div>
       {%- endfor %}
     </div>
   </div>
