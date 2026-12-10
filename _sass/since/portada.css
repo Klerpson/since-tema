@@ -83,6 +83,7 @@
   .mk-post::after { inset: 30px 0 auto; height: 74px; background: radial-gradient(circle at 72% 38%, var(--c1) 10px, #0000 11px), linear-gradient(160deg, var(--ac) 55%, var(--negro) 55%); }
   .mk-reac { left: 28px; top: 114px; width: 54px; height: 10px; background: radial-gradient(circle, var(--negro) 4px, #0000 4.5px) 0 0 / 18px 10px repeat-x; }
   .mk-video { right: 22px; top: 14px; width: 70px; height: 124px; border-radius: 12px; border: 3px solid var(--c1); background: linear-gradient(var(--c2) 0 0) 8px 92px / 60% 6px no-repeat, var(--negro); }
+  .mk-video { filter: drop-shadow(-2px -1px #25F4EE) drop-shadow(2px 1px #FE2C55); }
   .mk-video::before { left: 24px; top: 40px; width: 18px; height: 22px; background: var(--c1); clip-path: polygon(0 0, 100% 50%, 0 100%); }
   .mk-video::after { right: 5px; top: 34px; width: 9px; height: 46px; background: radial-gradient(circle, var(--ac) 4px, #0000 4.5px) 0 0 / 9px 16px; }
   .mk-busca { left: 16px; right: 16px; top: 14px; height: 22px; border-radius: 11px; background: var(--suave); }
