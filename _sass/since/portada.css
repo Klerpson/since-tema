@@ -1,5 +1,5 @@
 /* Portada de piezas y servicios en tarjetas (prototipo aprobado el 2026-12-10). Solo lo carga la página que pide css: portada
-   (tema/head.html). Usa las capas, los tokens y @keyframes aparecer de tema.css; tope propio: 4 KB con gzip. */
+   (tema/head.html). Usa las capas, los tokens y @keyframes aparecer de tema.css; tope propio: 5 KB con gzip. */
 
 @layer componentes {
   /* Portada (plantilla Pixel Point Agency, rehecha en CSS): hero oscuro y una mesa con un grupo de piezas por servicio */
@@ -54,17 +54,46 @@
   .gp-visto::after { left: 14px; top: 10px; width: 10px; height: 18px; border: solid var(--fondo); border-width: 0 4px 4px 0; rotate: 45deg; }
 
   /* Sello: el isotipo de Since en dos piezas sobre un disco negro, encima del marco de la mesa o de la caja del cierre */
-  .sello { position: absolute; left: 50%; top: -34px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: var(--negro); }
-  .sello > i { position: absolute; inset: 7px 9px; background: center / contain no-repeat; }
+  .sello { --t: 96px; position: absolute; left: 50%; top: calc(var(--t) / -2); width: var(--t); height: var(--t); margin-left: calc(var(--t) / -2); border-radius: 50%; background: var(--negro); box-shadow: 0 0 0 6px color-mix(in srgb, var(--amarillo) 35%, transparent); }
+  .sello > i { position: absolute; inset: 13% 16%; background: center / contain no-repeat; }
   .sello > .sello__a { background-image: url(marca/isotipo-pieza-a.svg); }
   .sello > .sello__b { background-image: url(marca/isotipo-pieza-b.svg); }
   .sello > .chispa { display: none; inset: 50% auto auto 50%; width: 10px; height: 10px; margin: -5px; background: var(--amarillo); }
   .chispa:nth-child(3n) { border-radius: 50%; background: var(--blanco-d); }
   .chispa:nth-child(3n+1) { clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--plata); }
-  .cie__caja:has(> .sello) { position: relative; margin-top: 24px; }
+  .cie__caja:has(> .sello) { position: relative; margin-top: 64px; padding-top: 88px; }
+  .cie__caja > .sello { --t: 128px; }
   /* Cursor que apunta al botón de cotizar debajo de los precios */
   .cta:has(> .cursor) { position: relative; }
   .cursor { position: absolute; left: 230px; top: 62%; width: 24px; height: 34px; background: var(--negro); clip-path: polygon(0 0, 0 78%, 24% 60%, 44% 100%, 60% 92%, 41% 54%, 78% 54%); pointer-events: none; }
+
+  /* Pantallas de ejemplo por servicio (tema/pantalla.html), junto al texto de cada fila: sin cifras, solo cómo se ve el servicio */
+  .filas__item:has(> .mk) { grid-template-columns: 240px minmax(0, 1fr); align-items: center; column-gap: 24px; }
+  @media (max-width: 560px) { .filas__item:has(> .mk) { grid-template-columns: minmax(0, 1fr); } }
+  .mk { --c1: var(--blanco-d); --c2: var(--plata-d); --ac: var(--amarillo); --suave: color-mix(in srgb, var(--blanco-d) 16%, transparent); position: relative; width: 240px; height: 150px; border-radius: 14px; background: var(--negro); overflow: hidden; }
+  .mk > i, .mk > i::before, .mk > i::after { position: absolute; display: block; }
+  .mk > i::before, .mk > i::after { content: ""; }
+  .mk-fila { left: 24px; right: 24px; top: 26px; height: 18px; background: linear-gradient(var(--c2) 0 0) 30px 5px / 55% 8px no-repeat; }
+  .mk-fila:nth-child(2) { top: 66px; } .mk-fila:nth-child(3) { top: 106px; }
+  .mk-fila::before { left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--ac); }
+  .mk-fila:nth-child(3)::before { background: none; box-shadow: inset 0 0 0 2px var(--c2); }
+  .mk-fila::after { right: 0; top: 0; width: 44px; height: 18px; border-radius: 9px; background: var(--suave); }
+  .mk-post { left: 20px; top: 16px; width: 112px; height: 150px; border-radius: 10px; background: linear-gradient(var(--c2) 0 0) 28px 11px / 46px 7px no-repeat, var(--c1); }
+  .mk-post::before { left: 8px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--ac); }
+  .mk-post::after { inset: 30px 0 auto; height: 74px; background: radial-gradient(circle at 72% 38%, var(--c1) 10px, #0000 11px), linear-gradient(160deg, var(--ac) 55%, var(--negro) 55%); }
+  .mk-reac { left: 28px; top: 114px; width: 54px; height: 10px; background: radial-gradient(circle, var(--negro) 4px, #0000 4.5px) 0 0 / 18px 10px repeat-x; }
+  .mk-video { right: 22px; top: 14px; width: 70px; height: 124px; border-radius: 12px; border: 3px solid var(--c1); background: linear-gradient(var(--c2) 0 0) 8px 92px / 60% 6px no-repeat, var(--negro); }
+  .mk-video::before { left: 24px; top: 40px; width: 18px; height: 22px; background: var(--c1); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .mk-video::after { right: 5px; top: 34px; width: 9px; height: 46px; background: radial-gradient(circle, var(--ac) 4px, #0000 4.5px) 0 0 / 9px 16px; }
+  .mk-busca { left: 16px; right: 16px; top: 14px; height: 22px; border-radius: 11px; background: var(--suave); }
+  .mk-anuncio { left: 16px; top: 46px; width: 132px; height: 90px; background: linear-gradient(var(--c2) 0 0) 0 0 / 34% 6px, linear-gradient(var(--ac) 0 0) 0 14px / 92% 9px, linear-gradient(var(--c2) 0 0) 0 30px / 50% 5px, linear-gradient(var(--suave) 0 0) 0 46px / 100% 6px, linear-gradient(var(--suave) 0 0) 0 58px / 80% 6px, linear-gradient(var(--suave) 0 0) 0 70px / 64% 6px; background-repeat: no-repeat; }
+  .mk-barras { right: 16px; bottom: 14px; width: 66px; height: 90px; background: linear-gradient(var(--c2) 0 0) 0 100% / 12px 35%, linear-gradient(var(--c2) 0 0) 18px 100% / 12px 55%, linear-gradient(var(--c1) 0 0) 36px 100% / 12px 72%, linear-gradient(var(--ac) 0 0) 54px 100% / 12px 100%; background-repeat: no-repeat; }
+  .mk-pestanas { left: 16px; right: 16px; top: 14px; height: 26px; background: linear-gradient(var(--ac) 0 0) 0 0 / 48% 100%, linear-gradient(var(--suave) 0 0) 100% 0 / 48% 100%; background-repeat: no-repeat; }
+  .mk-imp, .mk-clic { inset: 52px 16px 14px; transform-origin: left; }
+  .mk-imp { background: color-mix(in srgb, var(--blanco-d) 22%, transparent); clip-path: polygon(0 100%, 0 70%, 12% 64%, 25% 68%, 38% 52%, 50% 56%, 63% 40%, 75% 34%, 88% 22%, 100% 12%, 100% 100%); }
+  .mk-clic { background: var(--ac); clip-path: polygon(0 88%, 12% 84%, 25% 86%, 38% 74%, 50% 76%, 63% 60%, 75% 56%, 88% 44%, 100% 36%, 100% 40%, 88% 48%, 75% 60%, 63% 64%, 50% 80%, 38% 78%, 25% 90%, 12% 88%, 0 92%); }
+  .mk-web { left: 16px; top: 14px; width: 150px; height: 122px; border-radius: 8px; background: linear-gradient(var(--c2) 0 0) 0 0 / 100% 14px, linear-gradient(var(--negro) 0 0) 10px 26px / 62% 9px, linear-gradient(var(--c2) 0 0) 10px 42px / 48% 6px, linear-gradient(var(--ac) 0 0) 10px 56px / 44px 14px, linear-gradient(var(--c2) 0 0) 10px 82px / 40% 30px, linear-gradient(var(--c2) 0 0) 92% 82px / 40% 30px, var(--c1); background-repeat: no-repeat; }
+  .mk-cel { right: 18px; top: 30px; width: 58px; height: 108px; border-radius: 11px; border: 3px solid var(--c1); background: linear-gradient(var(--c1) 0 0) 7px 14px / 70% 6px, linear-gradient(var(--c2) 0 0) 7px 26px / 50% 5px, linear-gradient(var(--ac) 0 0) 7px 40px / 60% 12px, linear-gradient(var(--suave) 0 0) 7px 62px / 80% 30px, var(--negro); background-repeat: no-repeat; }
 
   /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
   .banda--blanca { background: #fff; }
@@ -113,6 +142,8 @@
       /* El isotipo se arma sobre el marco con las chispas que vuelan hacia él */
       .sello__a { animation: llegar-a linear both; animation-timeline: --portada; animation-range: contain 58% contain 86%; }
       .sello__b { animation: llegar-b linear both; animation-timeline: --portada; animation-range: contain 58% contain 86%; }
+      .sello { animation: encender linear both; animation-timeline: --portada; animation-range: contain 80% contain 90%; }
+      .cie__caja > .sello { animation-timeline: --cierre; animation-range: cover 40% cover 52%; }
       .sello > .chispa { display: block; animation: chispa linear both; animation-timeline: --portada; animation-range: contain 24% contain 86%; }
       .chispa:nth-child(3) { --cx: -38vw; --cy: 12svh; --cr: 60deg; }
       .chispa:nth-child(4) { --cx: 36vw; --cy: 20svh; --cr: -45deg; }
@@ -141,6 +172,11 @@
         .portada__texto { animation-range: contain 0% contain 10%; }
         .mesa { animation-range: contain 14% contain 28%, contain 0% contain 100%, contain 76% contain 92%; }
       }
+      /* Pantallas de ejemplo: las piezas se arman y la línea de clics se traza al entrar */
+      .mk > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+      .mk > i:nth-child(2) { animation-range: entry 35% cover 45%; }
+      .mk > i:nth-child(3) { animation-range: entry 50% cover 50%; }
+      .mk > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
       /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
       .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
       .bento .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
@@ -157,10 +193,12 @@
   @keyframes llegar-a { from { opacity: 0; transform: translate(calc(-30vw * var(--k, 1) / var(--z, 1)), calc(-14svh * var(--k, 1) / var(--z, 1))) rotate(-120deg); animation-timing-function: var(--vaiven); } }
   @keyframes llegar-b { from { opacity: 0; transform: translate(calc(30vw * var(--k, 1) / var(--z, 1)), calc(14svh * var(--k, 1) / var(--z, 1))) rotate(120deg); animation-timing-function: var(--vaiven); } }
   @keyframes chispa { 0% { opacity: 0; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) scale(0); } 15%, 60% { opacity: 1; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) rotate(var(--cr)); animation-timing-function: var(--vaiven); } 100% { opacity: 0; transform: scale(.3); } }
+  @keyframes encender { from { box-shadow: 0 0 0 0 #0000; } 60% { box-shadow: 0 0 0 18px color-mix(in srgb, var(--amarillo) 45%, transparent); } }
   @keyframes llamar { 50% { scale: 1.06; } }
   @keyframes apuntar { 0% { opacity: 0; transform: translate(90px, 70px) rotate(-14deg); animation-timing-function: var(--vaiven); } 70% { opacity: 1; transform: none; } 82% { scale: .82; } }
   @keyframes frase { 0% { opacity: 0; translate: 0 16px; animation-timing-function: var(--curva); } 25%, 75% { opacity: 1; translate: none; animation-timing-function: var(--curva); } 100% { opacity: 0; translate: 0 -16px; } }
   @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
   @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }
+  @keyframes trazar { from { scale: 0 1; } }
   @keyframes latir { to { scale: 1.08; } }
 }

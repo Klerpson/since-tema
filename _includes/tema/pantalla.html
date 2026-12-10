@@ -1,0 +1,14 @@
+{%- comment -%}
+  Pantalla de ejemplo de un servicio, dibujada en CSS: plan de trabajo, publicación y video de redes, anuncio en Google con barras
+  de alcance, gráfica tipo Search Console y sitio web con su versión de celular. Decorativa (aria-hidden) y sin cifras: muestra
+  cómo se ve el servicio, nunca resultados de un cliente. Su CSS está en portada.css. Parámetro: tipo (plan, redes, anuncios, seo, web).
+{%- endcomment -%}
+<div class="mk mk--{{ include.tipo }}" aria-hidden="true">
+  {%- case include.tipo -%}
+  {%- when "plan" %}<i class="mk-fila"></i><i class="mk-fila"></i><i class="mk-fila"></i>
+  {%- when "redes" %}<i class="mk-post"></i><i class="mk-reac"></i><i class="mk-video"></i>
+  {%- when "anuncios" %}<i class="mk-busca"></i><i class="mk-anuncio"></i><i class="mk-barras"></i>
+  {%- when "seo" %}<i class="mk-pestanas"></i><i class="mk-imp"></i><i class="mk-clic"></i>
+  {%- when "web" %}<i class="mk-web"></i><i class="mk-cel"></i>
+  {%- endcase %}
+</div>

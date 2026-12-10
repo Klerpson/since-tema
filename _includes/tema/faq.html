@@ -1,37 +1,27 @@
 {%- comment -%}
-  Preguntas frecuentes en dos columnas (cabecera fija a la izquierda, lista a la derecha). Todo el texto está en el HTML.
-  Referencias 21st: Centered Accordion FAQ 26912 y Accordion 23530, en nativo.
+  Preguntas frecuentes siempre visibles (nunca desplegables: regla de metodo-web, 04-direccion-diseno.md). Cabecera centrada y
+  tarjetas en dos columnas que se acomodan por altura; la primera pregunta va en la tarjeta negra. Todo el texto está en el HTML.
   Parámetros:
     items     lista {pregunta, respuesta}; si falta, usa page.faq del front matter. La respuesta puede llevar HTML (enlaces, .pendiente).
     titulo, intro, id   cabecera de la sección.
-    acordeon  true: <details name="faq-ID"> (uno abierto a la vez, altura animada con ::details-content; Firefox abre sin animar).
-              Por defecto: preguntas y respuestas siempre visibles.
-    abierta   true con acordeon: la primera pregunta empieza abierta.
     de, por   reemplazo en las respuestas (por ejemplo %ads% por un precio calculado con tema/precio.html).
     clase     clase extra de la banda.
     json      true: emite el JSON-LD de FAQPage con las mismas preguntas (texto plano). Solo si la página no tiene ya otro FAQPage.
 {%- endcomment -%}
 {%- assign faq_items = include.items | default: page.faq -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" aria-labelledby="{{ include.id }}">
-  <div class="ancho columnas aparece">
-    <div class="cabeza columnas__fija">
+  <div class="ancho pila">
+    <div class="cabeza cabeza--centro aparece">
       <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
       {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
     </div>
-    <div class="filas">
+    <div class="faq">
       {%- for q in faq_items %}
       {%- assign faq_r = q.respuesta %}{% if include.de %}{% assign faq_r = faq_r | replace: include.de, include.por %}{% endif %}
-      {%- if include.acordeon %}
-      <details class="faq__acc" name="faq-{{ include.id }}"{% if include.abierta and forloop.first %} open{% endif %}>
-        <summary><h3>{{ q.pregunta }}</h3></summary>
-        <div class="faq__resp"><p>{{ faq_r }}</p></div>
-      </details>
-      {%- else %}
-      <div class="filas__item">
+      <div class="faq__item aparece">
         <h3>{{ q.pregunta }}</h3>
         <p>{{ faq_r }}</p>
       </div>
-      {%- endif %}
       {%- endfor %}
     </div>
   </div>
