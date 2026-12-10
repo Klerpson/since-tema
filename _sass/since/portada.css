@@ -64,7 +64,7 @@
   .cie__caja:has(> .sello) { position: relative; margin-top: 64px; padding-top: 88px; }
   .cie__caja > .sello { --t: 128px; }
   /* Cursor que apunta al botón de cotizar debajo de los precios */
-  .cta:has(> .cursor) { position: relative; }
+  .cta:has(> .cursor) { position: relative; overflow-x: clip; overflow-clip-margin: 24px; }
   .cursor { position: absolute; left: 230px; top: 62%; width: 24px; height: 34px; background: var(--negro); clip-path: polygon(0 0, 0 78%, 24% 60%, 44% 100%, 60% 92%, 41% 54%, 78% 54%); pointer-events: none; }
 
   /* Pantallas de ejemplo por servicio (tema/pantalla.html), junto al texto de cada fila: sin cifras, solo cómo se ve el servicio */
@@ -95,6 +95,14 @@
   .mk-clic { background: var(--ac); clip-path: polygon(0 88%, 12% 84%, 25% 86%, 38% 74%, 50% 76%, 63% 60%, 75% 56%, 88% 44%, 100% 36%, 100% 40%, 88% 48%, 75% 60%, 63% 64%, 50% 80%, 38% 78%, 25% 90%, 12% 88%, 0 92%); }
   .mk-web { left: 16px; top: 14px; width: 150px; height: 122px; border-radius: 8px; background: linear-gradient(var(--c2) 0 0) 0 0 / 100% 14px, linear-gradient(var(--negro) 0 0) 10px 26px / 62% 9px, linear-gradient(var(--c2) 0 0) 10px 42px / 48% 6px, linear-gradient(var(--ac) 0 0) 10px 56px / 44px 14px, linear-gradient(var(--c2) 0 0) 10px 82px / 40% 30px, linear-gradient(var(--c2) 0 0) 92% 82px / 40% 30px, var(--c1); background-repeat: no-repeat; }
   .mk-cel { right: 18px; top: 30px; width: 58px; height: 108px; border-radius: 11px; border: 3px solid var(--c1); background: linear-gradient(var(--c1) 0 0) 7px 14px / 70% 6px, linear-gradient(var(--c2) 0 0) 7px 26px / 50% 5px, linear-gradient(var(--ac) 0 0) 7px 40px / 60% 12px, linear-gradient(var(--suave) 0 0) 7px 62px / 80% 30px, var(--negro); background-repeat: no-repeat; }
+
+  /* Piezas de las cifras (tema/dif.html): cien puntos, ocho barras en escalera y los cuatro grupos de servicios */
+  .dif__pieza { position: relative; min-height: 96px; }
+  .dif__pieza > i { position: absolute; left: 0; bottom: 0; display: block; height: 96px; }
+  .dif__pieza--matriz > i { width: 96px; background: radial-gradient(circle, var(--amarillo) 3px, #0000 3.5px) 0 0 / 9.6px 9.6px; }
+  .dif__pieza--anios > i { width: 128px; transform-origin: bottom; background: repeating-linear-gradient(90deg, var(--amarillo) 0 10px, #0000 10px 16px); clip-path: polygon(0 100%, 0 87.5%, 12.5% 87.5%, 12.5% 75%, 25% 75%, 25% 62.5%, 37.5% 62.5%, 37.5% 50%, 50% 50%, 50% 37.5%, 62.5% 37.5%, 62.5% 25%, 75% 25%, 75% 12.5%, 87.5% 12.5%, 87.5% 0, 100% 0, 100% 100%); }
+  .dif__pieza--equipo { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .dif__pieza--equipo .grupo { zoom: .4; }
 
   /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
   .banda--blanca { background: #fff; }
@@ -178,12 +186,15 @@
       .mk > i:nth-child(2) { animation-range: entry 35% cover 45%; }
       .mk > i:nth-child(3) { animation-range: entry 50% cover 50%; }
       .mk > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
+      /* Cifras: los puntos se llenan de abajo arriba y las barras crecen al entrar */
+      .dif__pieza--matriz > i { animation: llenar linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+      .dif__pieza--anios > i { animation: crecer linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
       /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
       .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-      .bento .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
-      .bento .grupo > i:nth-child(2) { animation-range: entry 45% cover 42%; }
-      .bento .grupo > i:nth-child(3) { animation-range: entry 60% cover 46%; }
-      .bento .grupo > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
+      :is(.bento, .dif) .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+      :is(.bento, .dif) .grupo > i:nth-child(2) { animation-range: entry 45% cover 42%; }
+      :is(.bento, .dif) .grupo > i:nth-child(3) { animation-range: entry 60% cover 46%; }
+      :is(.bento, .dif) .grupo > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
     }
   }
   @keyframes salir { to { opacity: 0; translate: 0 -32px; } }
@@ -200,6 +211,8 @@
   @keyframes frase { 0% { opacity: 0; translate: 0 16px; animation-timing-function: var(--curva); } 25%, 75% { opacity: 1; translate: none; animation-timing-function: var(--curva); } 100% { opacity: 0; translate: 0 -16px; } }
   @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
   @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }
+  @keyframes llenar { from { clip-path: inset(100% 0 0); } }
+  @keyframes crecer { from { scale: 1 0; } }
   @keyframes trazar { from { scale: 0 1; } }
   @keyframes latir { to { scale: 1.08; } }
 }

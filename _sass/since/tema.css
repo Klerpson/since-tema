@@ -47,8 +47,8 @@
   .cabeza p, .nota { color: var(--texto-2); }
   .nota { font-size: var(--t-s); }
   /* Superficie oscura: el texto secundario y las líneas cambian de valor dentro de ella */
-  :is(.cabecera__barra, .pie, .cie__caja, .cif__placa, .portada, .bento__t, .faq__item:first-child) { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); }
-  :is(.cabecera__barra, .pie, .cie__caja, .portada, .bento__t) :focus-visible { outline-color: var(--blanco-d); }
+  :is(.cabecera__barra, .pie, .cie__caja, .cif__placa, .portada, .bento__t, .faq__item:first-child, .dif) { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); }
+  :is(.cabecera__barra, .pie, .cie__caja, .portada, .bento__t, .dif) :focus-visible { outline-color: var(--blanco-d); }
   /* El único sólido de cada pantalla: amarillo con texto negro (11,3:1). La acción distinta va de contorno con flecha */
   .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 99px; background: var(--amarillo); color: var(--negro); font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
   .boton__icono { width: 20px; height: 20px; fill: currentColor; flex: none; }
@@ -106,20 +106,11 @@
   .logos img { height: 44px; width: auto; filter: grayscale(1); mix-blend-mode: multiply; }
 
   /* Cartas en pila (21st 46692): desde 1000 px cada carta queda arriba y la siguiente la cubre */
-  .dif__lista { --alto: 220px; --hueco: 16px; display: grid; gap: var(--hueco); margin: 0; padding: 0; list-style: none; }
-  .dif__carta { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px clamp(16px, 3vw, 40px); align-items: center; min-block-size: var(--alto); padding: clamp(20px, 3vw, 36px); border-radius: var(--radio); background: var(--carta); overflow: clip; transform-origin: 50% 0; box-shadow: 0 0 0 1px var(--plata); }
-  .dif__num { font-size: clamp(56px, 7vw, 96px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--plata); }
-  b.dif__num { color: var(--negro); }
-  .dif__cuerpo { display: grid; gap: 10px; }
-  .dif__cuerpo p { color: var(--texto-2); font-size: 18px; }
-  @media (min-width: 1000px) {
-    .dif__item { position: sticky; top: var(--barra); }
-    .dif__lista { timeline-scope: --e2, --e3, --e4; }
-    .dif__item:nth-child(2) { view-timeline: --e2 block; }
-    .dif__item:nth-child(3) { view-timeline: --e3 block; }
-    .dif__item:nth-child(4) { view-timeline: --e4 block; }
-  }
-  @media (max-width: 999px) { .dif__carta { grid-template-columns: minmax(0, 1fr); min-block-size: 0; } }
+  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .dif__item { display: grid; gap: 10px; align-content: start; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); background: var(--negro-2); }
+  .dif__num { font-size: clamp(56px, 7vw, 88px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--amarillo); }
+  .dif__item p { color: var(--texto-2); font-size: 18px; }
+  .dif .nota { text-align: center; }
 
   /* Servicios: paneles <details>, uno abierto a la vez (21st 37530) */
   .srv__lista { display: grid; border-top: 1px solid var(--plata-d); }
@@ -354,13 +345,6 @@
       /* Menú: se oculta al bajar los primeros 160 px; vuelve con el foco */
       .menu { animation: ocultar-menu linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
       .menu:focus-within { animation: none; }
-      @media (min-width: 1000px) {
-        /* Cartas en pila (21st 46692): la carta fija se achica y se oscurece mientras la siguiente la cubre */
-        .dif__item:nth-child(1) .dif__carta { animation-timeline: --e2; }
-        .dif__item:nth-child(2) .dif__carta { animation-timeline: --e3; }
-        .dif__item:nth-child(3) .dif__carta { animation-timeline: --e4; }
-        .dif__item:not(:last-child) .dif__carta { animation-name: apilar; animation-duration: 1ms; animation-fill-mode: both; animation-timing-function: linear; animation-range: cover calc(100vh - var(--barra) - var(--alto) - var(--hueco)) cover calc(100vh - var(--barra)); }
-      }
       @media (min-width: 900px) {
         /* Escena: cada pantalla se enciende mientras su paso cruza el centro */
         .escena__pantalla { animation: ver linear both; animation-range: cover 30% cover 70%; }
@@ -384,7 +368,6 @@
   }
 
   @keyframes ocultar-menu { to { translate: 0 -100%; opacity: 0; } }
-  @keyframes apilar { to { scale: .965; translate: 0 -10px; } }
   @keyframes aparecer { from { opacity: 0; translate: 0 14px; } }
   @keyframes dibujar { from { scale: 0 1; } }
   @keyframes llenar { from { background: var(--plata-l); color: var(--negro); } }

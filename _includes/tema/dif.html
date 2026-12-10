@@ -1,22 +1,33 @@
 {%- comment -%}
-  Cartas en pila (referencia 21st: Sticky Services Stack 46692): desde 1000 px cada carta se queda arriba y la siguiente la cubre.
-  Parámetros: items (lista {valor, titulo, texto}), titulo, intro, id, clase, fuente (nota bajo las cartas).
-  valor: cifra real que encabeza la carta (sin él, el número de orden decorativo). titulo es opcional.
+  Cifras de confianza en una sola pantalla oscura: cada tarjeta con su pieza animada, el número en amarillo y la frase pegada a él;
+  debajo, el botón de cotizar con la microgarantía. Todo el texto está en el HTML; las piezas son decorativas (aria-hidden).
+  Parámetros: items (lista {valor, texto, pieza}), titulo, intro, id, fuente (nota bajo las tarjetas),
+  boton, mensaje, ubicacion, garantia (opcionales: CTA del sitio debajo).
+  pieza: matriz (cien puntos que se llenan), anios (ocho barras en escalera) o equipo (los cuatro grupos de servicios).
+  El CSS de las piezas está en portada.css.
 {%- endcomment -%}
-<section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
+<section class="banda dif" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila">
-    <div class="cabeza aparece"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
+    <div class="cabeza cabeza--centro aparece"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
     <ol class="dif__lista">
       {%- for d in include.items %}
-      <li class="dif__item"><article class="dif__carta">
-        {%- if d.valor %}<b class="dif__num">{{ d.valor }}</b>{% else %}<span class="dif__num" aria-hidden="true">{{ forloop.index }}</span>{% endif %}
-        <div class="dif__cuerpo">
-          {%- if d.titulo %}<h3>{{ d.titulo }}</h3>{% endif %}
-          <p>{{ d.texto }}</p>
+      <li class="dif__item aparece">
+        {%- if d.pieza %}
+        <div class="dif__pieza dif__pieza--{{ d.pieza }}" aria-hidden="true">
+          {%- if d.pieza == "equipo" %}{% include tema/grupo.html tipo="redes" %}{% include tema/grupo.html tipo="pauta" %}{% include tema/grupo.html tipo="seo" %}{% include tema/grupo.html tipo="web" %}{% else %}<i></i>{% endif -%}
         </div>
-      </article></li>
+        {%- endif %}
+        <b class="dif__num">{{ d.valor }}</b>
+        <p>{{ d.texto }}</p>
+      </li>
       {%- endfor %}
     </ol>
+    {%- if include.boton %}
+    <div class="cabeza cabeza--centro aparece">
+      <div class="cta">{% include tema/boton-cta.html texto=include.boton mensaje=include.mensaje ubicacion=include.ubicacion %}</div>
+      {%- if include.garantia %}<p class="cta__garantia">{{ include.garantia }}</p>{% endif %}
+    </div>
+    {%- endif %}
     {%- if include.fuente %}<p class="nota">{{ include.fuente }}</p>{% endif %}
   </div>
 </section>
