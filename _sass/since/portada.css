@@ -61,8 +61,8 @@
   .sello > .chispa { display: none; inset: 50% auto auto 50%; width: 10px; height: 10px; margin: -5px; background: var(--amarillo); }
   .chispa:nth-child(3n) { border-radius: 50%; background: var(--blanco-d); }
   .chispa:nth-child(3n+1) { clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--plata); }
-  .cie__caja:has(> .sello) { position: relative; margin-top: 64px; padding-top: 88px; }
-  .cie__caja > .sello { --t: 128px; }
+  .cie__caja:has(> .sello) { position: relative; padding-top: 160px; }
+  .cie__caja > .sello { --t: 128px; top: 0; }
   /* Cursor que apunta al botón de cotizar debajo de los precios */
   .cta:has(> .cursor) { position: relative; overflow-x: clip; overflow-clip-margin: 24px; }
   .cursor { position: absolute; left: 230px; top: 62%; width: 24px; height: 34px; background: var(--negro); clip-path: polygon(0 0, 0 78%, 24% 60%, 44% 100%, 60% 92%, 41% 54%, 78% 54%); pointer-events: none; }
@@ -71,6 +71,9 @@
   .filas__item:has(> .mk) { grid-template-columns: 240px minmax(0, 1fr); align-items: center; column-gap: 24px; }
   @media (max-width: 560px) { .filas__item:has(> .mk) { grid-template-columns: minmax(0, 1fr); } }
   .mk { --c1: var(--blanco-d); --c2: var(--plata-d); --ac: var(--amarillo); --suave: color-mix(in srgb, var(--blanco-d) 16%, transparent); position: relative; width: 240px; height: 150px; border-radius: 14px; background: var(--negro); overflow: hidden; }
+  .hero__pantalla { justify-self: center; }
+  .hero__pantalla .mk { zoom: 1.4; }
+  @media (max-width: 400px) { .hero__pantalla .mk { zoom: 1.15; } }
   .mk > i, .mk > i::before, .mk > i::after { position: absolute; display: block; }
   .mk > i::before, .mk > i::after { content: ""; }
   .mk-fila { left: 24px; right: 24px; top: 26px; height: 18px; background: linear-gradient(var(--c2) 0 0) 30px 5px / 55% 8px no-repeat; }
@@ -106,10 +109,15 @@
 
   /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
   .banda--blanca { background: #fff; }
-  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-  .bento__t { grid-column: span 2; display: grid; gap: 24px; align-content: space-between; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); }
-  .bento__t:nth-child(-n+2) { grid-column: span 3; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .bento__t:nth-child(-n+2) .grupo { order: 1; }
+  /* Bento de verdad: diseño web grande y alto, redes ancho, anuncios y SEO pequeños, médicos a lo ancho */
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .bento__t { grid-column: span 3; display: grid; gap: 24px; align-content: space-between; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); }
+  .bento__t:first-child { grid-column: span 6; grid-row: span 2; }
+  .bento__t:first-child .grupo { zoom: 1.5; justify-self: start; }
+  .bento__t:first-child h3 { font-size: clamp(26px, 3vw, 38px); }
+  .bento__t:nth-child(2), .bento__t:last-child { grid-column: span 6; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .bento__t:last-child { grid-column: 1 / -1; }
+  :is(.bento__t:nth-child(2), .bento__t:last-child) .grupo { order: 1; }
   .bento__t .grupo { justify-self: end; }
   .bento__t:first-child { background: var(--amarillo); color: var(--negro); --texto-2: #3A3104; }
   .bento__t:first-child .grupo { --c1: var(--negro); --c2: #6B5A12; --ac: #fff; --fondo: var(--amarillo); }
@@ -125,6 +133,8 @@
   @media (prefers-reduced-motion: no-preference) {
     /* Mesa de la portada: los acentos laten despacio */
     .mesa :is(.gp-corazon, .gp-diana, .gp-pin, .gp-bloque) { animation: latir 2.8s var(--vaiven) infinite alternate; }
+    /* Hero de servicio: la pantalla se arma al cargar, pieza por pieza */
+    .hero__pantalla .mk > i { animation: armar .6s var(--curva) both; animation-delay: calc(sibling-index() * 120ms + 150ms); }
     @supports (animation-timeline: view()) {
       /* Portada: la mesa va al centro, los grupos se separan (el problema) y vuelven a juntarse (un solo equipo).
          Desde 1000 px la mesa empieza a la derecha; en celular aparece al bajar. Todo el texto sigue en el HTML. */

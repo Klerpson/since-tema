@@ -47,8 +47,8 @@
   .cabeza p, .nota { color: var(--texto-2); }
   .nota { font-size: var(--t-s); }
   /* Superficie oscura: el texto secundario y las líneas cambian de valor dentro de ella */
-  :is(.cabecera__barra, .pie, .cie__caja, .cif__placa, .portada, .bento__t, .faq__item:first-child, .dif) { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); }
-  :is(.cabecera__barra, .pie, .cie__caja, .portada, .bento__t, .dif) :focus-visible { outline-color: var(--blanco-d); }
+  :is(.cabecera__barra, .pie, .cie, .cif__placa, .portada, .bento__t, .dif) { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); }
+  :is(.cabecera__barra, .pie, .cie, .portada, .bento__t, .dif) :focus-visible { outline-color: var(--blanco-d); }
   /* El único sólido de cada pantalla: amarillo con texto negro (11,3:1). La acción distinta va de contorno con flecha */
   .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 99px; background: var(--amarillo); color: var(--negro); font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
   .boton__icono { width: 20px; height: 20px; fill: currentColor; flex: none; }
@@ -106,34 +106,34 @@
   .logos img { height: 44px; width: auto; filter: grayscale(1); mix-blend-mode: multiply; }
 
   /* Cartas en pila (21st 46692): desde 1000 px cada carta queda arriba y la siguiente la cubre */
-  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-  .dif__item { display: grid; gap: 10px; align-content: start; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); background: var(--negro-2); }
+  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 48px clamp(24px, 4vw, 64px); margin: 0; padding: 0; list-style: none; }
+  .dif__item { display: grid; gap: 10px; align-content: start; }
   .dif__num { font-size: clamp(56px, 7vw, 88px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--amarillo); }
   .dif__item p { color: var(--texto-2); font-size: 18px; }
   .dif .nota { text-align: center; }
 
-  /* Servicios: paneles <details>, uno abierto a la vez (21st 37530) */
-  .srv__lista { display: grid; border-top: 1px solid var(--plata-d); }
-  .srv__item { border-bottom: 1px solid var(--plata-d); }
-  .srv__item summary { display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; align-items: center; gap: 12px; min-height: 68px; padding-block: 10px; cursor: pointer; list-style: none; }
-  .srv__item summary::after { content: "+" / ""; font-size: 26px; line-height: 1; text-align: center; }
-  .srv__item[open] summary::after { rotate: 45deg; }
-  .srv__n { font-size: 13px; font-weight: 700; color: var(--texto-2); }
+  /* Servicios: lista editorial abierta, sin rayas (21st 37530) */
+  .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
+  .columnas .srv__lista { grid-template-columns: minmax(0, 1fr); }
+  .srv__item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 12px; align-content: start; }
+  .srv__n { padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--texto-2); }
   .srv__item h3 { font-size: clamp(19px, 2.2vw, 26px); font-weight: 900; }
-  .srv__panel { display: grid; gap: 6px; padding: 0 36px 20px 52px; color: var(--texto-2); justify-items: start; }
+  .srv__panel { grid-column: 2; display: grid; gap: 6px; color: var(--texto-2); justify-items: start; }
   .srv__precio { color: var(--negro); }
 
   /* Tarjetas (21st casestudy-5 2201): casos, canales y razones; con .cas__enlace toda la tarjeta es enlace */
   .cas__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .cas__rejilla--auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .cas__tarjeta { position: relative; display: grid; gap: 18px; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
-  .cas__tarjeta--foto { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+  /* Caso con foto: sin caja; la foto ocupa el ancho y el texto se monta sobre su borde */
+  .cas__tarjeta--foto { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; padding: 0; background: none; box-shadow: none; }
+  .cas__tarjeta--foto .cas__texto { position: relative; z-index: 1; margin-right: -96px; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 18px 40px -24px #0005; }
   .cas__etiqueta { justify-self: start; padding: 4px 12px; border-radius: 99px; background: var(--plata-l); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .cas__texto { display: grid; gap: 12px; align-content: start; justify-items: start; }
   .cas__texto p { color: var(--texto-2); }
   .cas__enlace::before { content: ""; position: absolute; inset: 0; }
   .cas__foto { border-radius: var(--radio-s); box-shadow: 0 0 0 1px var(--plata); }
-  @media (max-width: 820px) { .cas__rejilla, .cas__tarjeta--foto { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 820px) { .cas__rejilla, .cas__tarjeta--foto { grid-template-columns: minmax(0, 1fr); } .cas__tarjeta--foto .cas__texto { order: 1; margin: -48px 12px 0; } }
 
   /* Cifras en placa negra (21st 18908) */
   .cif__placa { display: grid; margin: 0; padding: clamp(20px, 4vw, 48px); border-radius: var(--radio); list-style: none; }
@@ -172,14 +172,12 @@
   .filas__item { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--plata-d); }
   .filas__item p { color: var(--texto-2); max-width: 68ch; }
   @media (max-width: 860px) { .columnas { grid-template-columns: minmax(0, 1fr); } .columnas__fija { position: static; } }
-  /* Acordeón (21st 26912 y 23530): <details name>, uno abierto a la vez */
   /* FAQ siempre visible: tarjetas en dos columnas que se acomodan por altura; la primera, negra */
-  .faq { columns: 2 340px; column-gap: 20px; }
-  .faq__item { display: grid; gap: 10px; break-inside: avoid; margin-bottom: 20px; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
-  .faq__item:first-child { background: var(--negro); box-shadow: none; }
+  .faq { display: grid; gap: 36px; }
+  .faq__item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px 16px; }
+  .faq__item::before { content: "?" / ""; grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--negro); color: var(--blanco-d); font-weight: 900; }
   .faq__item h3 { font-size: clamp(18px, 2vw, 21px); }
   .faq__item p { color: var(--texto-2); }
-  summary::-webkit-details-marker { display: none; }
 
   /* Paquetes (21st 47823): radios + :has() en el celular; desde 900 px, todos los paneles */
   .paquetes { display: grid; gap: 18px; }
@@ -293,7 +291,7 @@
   }
 
   /* Cierre y pie */
-  .cie__caja { display: grid; gap: 16px; justify-items: center; text-align: center; width: min(980px, 100%); margin-inline: auto; padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); border-radius: 30px; }
+  .cie__caja { display: grid; gap: 16px; justify-items: center; text-align: center; }
   .cie__caja h2 { font-size: clamp(30px, 4.4vw, 52px); max-width: 20ch; }
   .cie__caja > p:not(.cta__garantia) { color: var(--texto-d); font-size: 18px; max-width: 58ch; }
   .pie { padding: 48px max(5vw, 16px); }
@@ -317,8 +315,6 @@
     .boton--contorno::after, .flecha::after, .flecha span::after { transition: translate .2s var(--curva), opacity .2s var(--curva); }
     /* Panel de paquetes: cruce de 220 ms (21st 47823) */
     .panel { transition: opacity .22s var(--curva), translate .22s var(--curva), visibility .22s; }
-    /* Acordeón: la altura se anima donde existe ::details-content */
-    .srv__item summary::after { transition: rotate .2s var(--curva); }
     /* Formulario: el paso nuevo entra 16 px desde la derecha y la barra crece */
     .formulario--pasos .formulario__grupo { transition: opacity .26s var(--curva), translate .26s var(--curva), display .26s allow-discrete; }
     .formulario__progreso::after { transition: scale .26s var(--curva); }

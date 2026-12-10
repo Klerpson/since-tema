@@ -1,5 +1,5 @@
 {%- comment -%}
-  Servicios como lista con paneles <details name="srv"> (uno abierto a la vez; referencia 21st: Editorial service list 37530).
+  Servicios como lista editorial siempre visible: número, servicio, texto, precio y enlace en cada fila (referencia 21st: Editorial service list 37530).
   Todo el texto está en el HTML. Parámetros: items (lista {titulo, texto, enlace, url, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
   Precio: desde_cop calcula el precio en la moneda del sitio; precio_pendiente: true lo deja como [dato].
 {%- endcomment -%}
@@ -12,15 +12,15 @@
       </div>
       <div class="srv__lista">
         {%- for s in include.items %}
-        <details class="srv__item" name="srv-{{ include.id }}"{% if forloop.first %} open{% endif %}>
-          <summary><span class="srv__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{{ s.titulo }}</h3></summary>
+        <div class="srv__item">
+          <span class="srv__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{{ s.titulo }}</h3>
           <div class="srv__panel">
             <p>{{ s.texto }}</p>
             {%- if s.desde_cop %}<p class="srv__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
             {%- elsif s.precio_pendiente %}<p class="srv__precio">Desde <span class="pendiente">[dato]</span> {{ site.moneda }} {{ s.unidad }}</p>{% endif %}
             <a class="flecha" href="{{ s.url | relative_url }}"><span>{{ s.enlace }}</span></a>
           </div>
-        </details>
+        </div>
         {%- endfor %}
       </div>
     </div>

@@ -5,9 +5,11 @@
   secundario (texto del botón de contorno), secundario_url, secundario_ubicacion (opcionales),
   personas (lista {nombre, cargo, foto}), alt y pie_foto (opcionales: ver tema/equipo-fila.html).
   tel (lista {oscuro}): pone un teléfono decorativo en CSS (tema/tel.html) a la derecha del texto desde 900 px y debajo en móvil.
+  pantalla (plan, redes, anuncios, seo o web): en lugar del teléfono, la pantalla de ejemplo del servicio (tema/pantalla.html), que se arma al cargar.
+  Su CSS está en portada.css: la página lleva css: portada.
   El texto puede llevar enlaces; los datos del negocio los pone el sitio.
 {%- endcomment -%}
-<section class="hero{% if include.tel %} hero--lado{% endif %}" aria-labelledby="h1">
+<section class="hero{% if include.tel or include.pantalla %} hero--lado{% endif %}" aria-labelledby="h1">
   <div class="ancho">
     <div class="hero__texto">
       <h1 id="h1">{{ include.h1 }}{% if include.h1_marca %} <mark class="marca">{{ include.h1_marca }}</mark>{% endif %}</h1>
@@ -20,7 +22,9 @@
       </div>
       <p class="cta__garantia">{{ include.garantia }}</p>
     </div>
-    {%- if include.tel %}
+    {%- if include.pantalla %}
+    <div class="hero__pantalla">{% include tema/pantalla.html tipo=include.pantalla %}</div>
+    {%- elsif include.tel %}
     {% include tema/tel.html items=include.tel %}
     {%- endif %}
     {%- if include.personas %}

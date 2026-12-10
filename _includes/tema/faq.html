@@ -1,6 +1,6 @@
 {%- comment -%}
-  Preguntas frecuentes siempre visibles (nunca desplegables: regla de metodo-web, 04-direccion-diseno.md). Cabecera centrada y
-  tarjetas en dos columnas que se acomodan por altura; la primera pregunta va en la tarjeta negra. Todo el texto está en el HTML.
+  Preguntas frecuentes siempre visibles (nunca desplegables: regla de metodo-web, 04-direccion-diseno.md). Editorial, sin cajas ni rayas:
+  el título queda fijo a la izquierda (.columnas__fija) y las preguntas corren a la derecha, cada una con su signo en un círculo negro. Todo el texto está en el HTML.
   Parámetros:
     items     lista {pregunta, respuesta}; si falta, usa page.faq del front matter. La respuesta puede llevar HTML (enlaces, .pendiente).
     titulo, intro, id   cabecera de la sección.
@@ -10,8 +10,8 @@
 {%- endcomment -%}
 {%- assign faq_items = include.items | default: page.faq -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" aria-labelledby="{{ include.id }}">
-  <div class="ancho pila">
-    <div class="cabeza cabeza--centro aparece">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
       <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
       {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
     </div>
