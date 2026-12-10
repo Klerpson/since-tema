@@ -1,0 +1,8 @@
+{%- comment -%}
+  Sello de Since: el isotipo partido en sus dos piezas (assets/tema/marca/isotipo-pieza-a.svg y -b.svg), que se juntan al animarse,
+  y chispas sueltas que vuelan hacia él. Decorativo: aria-hidden. Lo usan la portada (sobre la mesa) y el cierre de la home.
+  Parámetro: chispas (cuántas, de 0 a 8).
+{%- endcomment -%}
+<div class="sello" aria-hidden="true"><i class="sello__a"></i><i class="sello__b"></i>
+  {%- if include.chispas > 0 %}{% for n in (1..include.chispas) %}<i class="chispa"></i>{% endfor %}{% endif -%}
+</div>

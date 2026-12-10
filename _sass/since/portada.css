@@ -1,5 +1,5 @@
 /* Portada de piezas y servicios en tarjetas (prototipo aprobado el 2026-12-10). Solo lo carga la página que pide css: portada
-   (tema/head.html). Usa las capas, los tokens y @keyframes aparecer de tema.css; tope propio: 3 KB con gzip. */
+   (tema/head.html). Usa las capas, los tokens y @keyframes aparecer de tema.css; tope propio: 4 KB con gzip. */
 
 @layer componentes {
   /* Portada (plantilla Pixel Point Agency, rehecha en CSS): hero oscuro y una mesa con un grupo de piezas por servicio */
@@ -18,19 +18,27 @@
   .grupo > i::after { content: ""; }
   .gp-nav { inset: 10px 4px 38px; border: 4px solid var(--c1); border-radius: 14px; background: radial-gradient(circle, var(--c1) 3px, #0000 3.5px) 8px 6px / 12px 12px repeat-x; }
   .gp-bloque { left: 20px; top: 40px; width: 62px; height: 46px; border-radius: 8px; background: var(--ac); }
-  .gp-lineas, .gp-res { background: linear-gradient(var(--c1) 0 0) 0 0 / 100% 8px, linear-gradient(var(--c2) 0 0) 0 17px / 80% 8px, linear-gradient(var(--c2) 0 0) 0 34px / 60% 8px; background-repeat: no-repeat; }
-  .gp-lineas { left: 92px; top: 42px; width: 48px; height: 42px; }
-  .gp-res { --c1: var(--ac); left: 6px; top: 70px; width: 104px; height: 42px; }
+  .gp-l1, .gp-l2, .gp-l3 { left: var(--lx); top: var(--ly); width: var(--lw); height: 8px; border-radius: 4px; background: var(--c2); }
+  .gp-l1 { background: var(--lc, var(--c1)); }
+  .gp-l2 { top: calc(var(--ly) + 17px); width: calc(var(--lw) * .8); }
+  .gp-l3 { top: calc(var(--ly) + 34px); width: calc(var(--lw) * .6); }
+  .grupo--web { --lx: 92px; --ly: 42px; --lw: 48px; }
+  .grupo--seo { --lx: 6px; --ly: 70px; --lw: 104px; --lc: var(--ac); }
   .gp-codigo { inset: auto 0 0; font-size: 26px; font-weight: 900; line-height: 30px; text-align: center; color: var(--c2); }
   .gp-codigo::after { position: static; content: "</>" / ""; }
   .gp-tel { left: 14px; top: 8px; width: 76px; height: 128px; border: 4px solid var(--c1); border-radius: 18px; }
-  .gp-pub { left: 27px; top: 28px; width: 22px; height: 22px; border-radius: 5px; background: var(--c1); box-shadow: 28px 0 var(--c2), 0 28px var(--c2), 28px 28px var(--c1), 0 56px var(--c1), 28px 56px var(--c2); }
+  .gp-teja { left: 27px; top: 28px; width: 22px; height: 22px; border-radius: 5px; background: var(--c1); }
+  .gp-teja:nth-child(odd) { background: var(--c2); }
+  .gp-teja:nth-child(3), .gp-teja:nth-child(5), .gp-teja:nth-child(7) { left: 55px; }
+  .gp-teja:nth-child(4), .gp-teja:nth-child(5) { top: 56px; }
+  .gp-teja:nth-child(6), .gp-teja:nth-child(7) { top: 84px; }
   .gp-corazon { left: 110px; top: 30px; width: 26px; height: 26px; rotate: 45deg; background: var(--ac); }
   .gp-corazon::before { content: ""; }
   .gp-corazon::before, .gp-corazon::after { inset: 0; border-radius: 50%; background: inherit; translate: -50% 0; }
   .gp-corazon::after { translate: 0 -50%; }
   .gp-burbuja { left: 96px; top: 86px; width: 58px; height: 36px; border-radius: 18px 18px 18px 4px; background: var(--c1); }
   .gp-burbuja::after { left: 14px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--fondo); box-shadow: 11px 0 var(--fondo), 22px 0 var(--fondo); }
+  .gp-eje { left: 4px; bottom: 12px; width: 104px; height: 4px; border-radius: 2px; background: var(--c2); }
   .gp-b1, .gp-b2, .gp-b3 { bottom: 18px; width: 24px; border-radius: 6px 6px 2px 2px; background: var(--c2); }
   .gp-b1 { left: 12px; height: 40px; } .gp-b2 { left: 44px; height: 66px; background: var(--c1); } .gp-b3 { left: 76px; height: 100px; background: var(--ac); }
   .gp-diana { left: 108px; top: 12px; width: 46px; height: 46px; border-radius: 50%; border: 5px solid var(--c1); }
@@ -44,6 +52,19 @@
   .gp-agenda { left: 80px; top: 34px; width: 70px; height: 70px; border: 4px solid var(--c1); border-radius: 12px; background: linear-gradient(var(--c1) 0 0) 0 0 / 100% 14px no-repeat, radial-gradient(circle, var(--c2) 3px, #0000 3.5px) 4px 18px / 14px 14px; }
   .gp-visto { left: 26px; top: 96px; width: 44px; height: 44px; border-radius: 50%; background: var(--c1); }
   .gp-visto::after { left: 14px; top: 10px; width: 10px; height: 18px; border: solid var(--fondo); border-width: 0 4px 4px 0; rotate: 45deg; }
+
+  /* Sello: el isotipo de Since en dos piezas sobre un disco negro, encima del marco de la mesa o de la caja del cierre */
+  .sello { position: absolute; left: 50%; top: -34px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: var(--negro); }
+  .sello > i { position: absolute; inset: 7px 9px; background: center / contain no-repeat; }
+  .sello > .sello__a { background-image: url(marca/isotipo-pieza-a.svg); }
+  .sello > .sello__b { background-image: url(marca/isotipo-pieza-b.svg); }
+  .sello > .chispa { display: none; inset: 50% auto auto 50%; width: 10px; height: 10px; margin: -5px; background: var(--amarillo); }
+  .chispa:nth-child(3n) { border-radius: 50%; background: var(--blanco-d); }
+  .chispa:nth-child(3n+1) { clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--plata); }
+  .cie__caja:has(> .sello) { position: relative; margin-top: 24px; }
+  /* Cursor que apunta al botón de cotizar debajo de los precios */
+  .cta:has(> .cursor) { position: relative; }
+  .cursor { position: absolute; left: 230px; top: 62%; width: 24px; height: 34px; background: var(--negro); clip-path: polygon(0 0, 0 78%, 24% 60%, 44% 100%, 60% 92%, 41% 54%, 78% 54%); pointer-events: none; }
 
   /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
   .banda--blanca { background: #fff; }
@@ -73,25 +94,52 @@
       .portada__fija { position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); padding-block: 0; overflow: clip; }
       .portada__texto { position: relative; z-index: 1; animation: salir linear both; animation-timeline: --portada; animation-range: contain 0% contain 14%; }
       .mesa { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; animation: centrar linear both, marco linear both, bajar linear both; animation-timeline: --portada; animation-range: contain 4% contain 24%, contain 0% contain 100%, contain 76% contain 92%; }
-      .mesa .grupo { animation: separar linear both; animation-timeline: --portada; animation-range: contain 22% contain 92%; }
-      .mesa .grupo--redes { --dx: -34vw; --dy: -26svh; --r: -6deg; }
-      .mesa .grupo--pauta { --dx: 34vw; --dy: -26svh; --r: 5deg; }
-      .mesa .grupo--seo { --dx: -34vw; --dy: 26svh; --r: 4deg; }
-      .mesa .grupo--web { --dx: 34vw; --dy: 26svh; --r: -5deg; }
+      /* Cada pieza se suelta por su cuenta: el lado de su grupo (--gx, --gy) más un desvío propio (--px, --py, --pr), en tres tandas */
+      .mesa .grupo > i { --e: 0%; animation: soltar linear both; animation-timeline: --portada; animation-range: contain calc(var(--a0) + var(--e)) contain calc(88% + var(--e)); }
+      .mesa .grupo > i:nth-child(3n+2) { --e: 3%; }
+      .mesa .grupo > i:nth-child(3n) { --e: 6%; }
+      .mesa .grupo { --a0: 20%; --j: 1; --gx: -26vw; --gy: -20svh; }
+      .mesa :is(.grupo--pauta, .grupo--web) { --gx: 26vw; }
+      .mesa :is(.grupo--seo, .grupo--web) { --gy: 20svh; }
+      .grupo > i:nth-child(1) { --px: -6vw; --py: -8svh; --pr: -20deg; }
+      .grupo > i:nth-child(2) { --px: 9vw; --py: -4svh; --pr: 25deg; }
+      .grupo > i:nth-child(3) { --px: -3vw; --py: 11svh; --pr: -35deg; }
+      .grupo > i:nth-child(4) { --px: 12vw; --py: 7svh; --pr: 15deg; }
+      .grupo > i:nth-child(5) { --px: -11vw; --py: 2svh; --pr: 40deg; }
+      .grupo > i:nth-child(6) { --px: 4vw; --py: -12svh; --pr: -15deg; }
+      .grupo > i:nth-child(7) { --px: -8vw; --py: 13svh; --pr: 30deg; }
+      .grupo > i:nth-child(8) { --px: 10vw; --py: -10svh; --pr: -40deg; }
+      .grupo > i:nth-child(9) { --px: 1vw; --py: 5svh; --pr: 20deg; }
+      /* El isotipo se arma sobre el marco con las chispas que vuelan hacia él */
+      .sello__a { animation: llegar-a linear both; animation-timeline: --portada; animation-range: contain 58% contain 86%; }
+      .sello__b { animation: llegar-b linear both; animation-timeline: --portada; animation-range: contain 58% contain 86%; }
+      .sello > .chispa { display: block; animation: chispa linear both; animation-timeline: --portada; animation-range: contain 24% contain 86%; }
+      .chispa:nth-child(3) { --cx: -38vw; --cy: 12svh; --cr: 60deg; }
+      .chispa:nth-child(4) { --cx: 36vw; --cy: 20svh; --cr: -45deg; }
+      .chispa:nth-child(5) { --cx: -20vw; --cy: 48svh; --cr: 90deg; }
+      .chispa:nth-child(6) { --cx: 24vw; --cy: 54svh; --cr: 30deg; }
+      .chispa:nth-child(7) { --cx: -42vw; --cy: 38svh; --cr: -70deg; }
+      .chispa:nth-child(8) { --cx: 12vw; --cy: 30svh; --cr: 120deg; }
+      .chispa:nth-child(9) { --cx: -8vw; --cy: 62svh; --cr: -30deg; }
+      .chispa:nth-child(10) { --cx: 40vw; --cy: 44svh; --cr: 75deg; }
+      /* Cierre: el isotipo se arma con sus chispas sobre la caja y el botón de cotizar responde una vez */
+      .cie__caja:has(> .sello) { --k: .45; view-timeline: --cierre block; }
+      .cie__caja > .sello :is(.sello__a, .sello__b, .chispa) { animation-timeline: --cierre; animation-range: entry 10% cover 48%; }
+      .cie__caja:has(> .sello) .boton { animation: llamar linear both; animation-timeline: --cierre; animation-range: cover 46% cover 58%; }
+      /* El cursor llega al botón de cotizar y hace clic */
+      .cursor { animation: apuntar linear both; animation-timeline: view(); animation-range: entry 60% cover 55%; }
       .portada__frases { position: absolute; inset: 0; place-content: center; justify-items: center; text-align: center; padding: 0 16px; pointer-events: none; }
       .portada__frases p { grid-area: 1 / 1; animation: frase linear both; animation-timeline: --portada; animation-range: contain 30% contain 62%; }
       .portada__frases p:last-child { grid-area: auto; position: absolute; inset: 9svh 16px auto; margin-inline: auto; animation-name: quedar; animation-range: contain 70% contain 88%; }
       @media (max-width: 999px) {
         .portada { --ox: 0px; --oy: 18svh; --o0: 0; }
-        .mesa .grupo--redes, .mesa .grupo--seo { --dx: -24vw; }
-        .mesa .grupo--pauta, .mesa .grupo--web { --dx: 24vw; }
-        .mesa .grupo--redes, .mesa .grupo--pauta { --dy: -31svh; }
-        .mesa .grupo--seo, .mesa .grupo--web { --dy: 29svh; }
+        .mesa .grupo { --a0: 28%; --j: .6; --gx: -20vw; --gy: -26svh; }
+        .mesa :is(.grupo--pauta, .grupo--web) { --gx: 20vw; }
+        .mesa :is(.grupo--seo, .grupo--web) { --gy: 24svh; }
         .portada__frases p:last-child { top: 6svh; }
         /* En celular la mesa aparece cuando el texto ya salió, para que nunca quede debajo de él */
         .portada__texto { animation-range: contain 0% contain 10%; }
         .mesa { animation-range: contain 14% contain 28%, contain 0% contain 100%, contain 76% contain 92%; }
-        .mesa .grupo { animation-range: contain 28% contain 92%; }
       }
       /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
       .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
@@ -105,7 +153,12 @@
   @keyframes centrar { from { translate: calc(var(--ox) / var(--z)) calc(var(--oy) / var(--z)); opacity: var(--o0); animation-timing-function: var(--vaiven); } }
   @keyframes bajar { 0% { animation-timing-function: var(--vaiven); } to { transform: translateY(12svh) scale(.8); } }
   @keyframes marco { 0%, 22% { color: var(--plata-d); } 32%, 80% { color: #0000; } 92%, 100% { color: var(--amarillo); } }
-  @keyframes separar { 0%, 100% { translate: none; rotate: none; animation-timing-function: var(--vaiven); } 38%, 58% { translate: calc(var(--dx) / var(--z)) calc(var(--dy) / var(--z)); rotate: var(--r); animation-timing-function: var(--vaiven); } }
+  @keyframes soltar { 0%, 100% { transform: none; animation-timing-function: var(--vaiven); } 40%, 56% { transform: translate(calc((var(--gx) + var(--px) * var(--j)) / var(--z)), calc((var(--gy) + var(--py) * var(--j)) / var(--z))) rotate(var(--pr)); animation-timing-function: var(--vaiven); } }
+  @keyframes llegar-a { from { opacity: 0; transform: translate(calc(-30vw * var(--k, 1) / var(--z, 1)), calc(-14svh * var(--k, 1) / var(--z, 1))) rotate(-120deg); animation-timing-function: var(--vaiven); } }
+  @keyframes llegar-b { from { opacity: 0; transform: translate(calc(30vw * var(--k, 1) / var(--z, 1)), calc(14svh * var(--k, 1) / var(--z, 1))) rotate(120deg); animation-timing-function: var(--vaiven); } }
+  @keyframes chispa { 0% { opacity: 0; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) scale(0); } 15%, 60% { opacity: 1; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) rotate(var(--cr)); animation-timing-function: var(--vaiven); } 100% { opacity: 0; transform: scale(.3); } }
+  @keyframes llamar { 50% { scale: 1.06; } }
+  @keyframes apuntar { 0% { opacity: 0; transform: translate(90px, 70px) rotate(-14deg); animation-timing-function: var(--vaiven); } 70% { opacity: 1; transform: none; } 82% { scale: .82; } }
   @keyframes frase { 0% { opacity: 0; translate: 0 16px; animation-timing-function: var(--curva); } 25%, 75% { opacity: 1; translate: none; animation-timing-function: var(--curva); } 100% { opacity: 0; translate: 0 -16px; } }
   @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
   @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }

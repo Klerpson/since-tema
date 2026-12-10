@@ -1,7 +1,8 @@
 {%- comment -%}
   Portada con escena de piezas (prototipo aprobado el 2026-12-10; referencia: plantilla Pixel Point Agency de 21st, rehecha en CSS sin Rive ni canvas).
   El hero convierte como tema/hero.html (H1 con la keyword y marcador, diferencial, un solo sólido y microgarantía). A la derecha, una mesa con
-  cuatro grupos de piezas, uno por servicio. Al bajar, los grupos se separan (frase_1: el problema) y vuelven a juntarse (frase_2: un solo equipo).
+  cuatro grupos de piezas, uno por servicio. Al bajar, cada pieza se suelta por la pantalla (frase_1: el problema) y todas vuelven a formar
+  las figuras mientras el isotipo de Since se arma sobre el marco (frase_2: un solo equipo).
   Todo el texto está en el HTML. Sin soporte de animation-timeline o con «reducir movimiento», es un hero quieto y las frases van debajo.
   Parámetros: h1, h1_marca, texto, boton, mensaje, ubicacion, garantia, frase_1, frase_2, frase_2_marca, secundario, secundario_url, secundario_ubicacion.
 {%- endcomment -%}
@@ -23,6 +24,7 @@
       {% include tema/grupo.html tipo="pauta" %}
       {% include tema/grupo.html tipo="seo" %}
       {% include tema/grupo.html tipo="web" %}
+      {% include tema/sello.html chispas=8 %}
     </div>
     <div class="portada__frases">
       <p>{{ include.frase_1 }}</p>
