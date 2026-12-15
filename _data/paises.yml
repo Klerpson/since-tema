@@ -1,6 +1,7 @@
 # Datos de la sección «presencia internacional» y del selector de país del pie.
 # Son los mismos en los tres sitios; cada sitio marca el suyo con `pais:` en _config.yml.
-# Fuente de cada dato: el sitio publicado de ese país (revisado el 2026-12-02; Ecuador, «desde» de redes a $250 por la ficha del 2026-12-12).
+# Fuente de cada dato: el sitio publicado de ese país (revisado el 2026-12-02; Ecuador, «desde» de redes a $250 por la ficha del 2026-12-12;
+# Colombia, sin «desde» de redes porque la home de 2026-12-15 lo pone «a cotizar según el alcance»).
 # El precio de México sale de since-mexico/_data/precios.yml: si cambia allí, se cambia aquí.
 
 co:
@@ -10,7 +11,7 @@ co:
   dominio: agenciasincemarketing.com
   lineas:
     - WhatsApp +57 316 052 0942
-    - Precios en pesos colombianos, redes sociales desde $750.000/mes
+    - Precios en pesos colombianos y pago mes a mes
     - "Sede en Bogotá: Cra. 59 #152-52, piso 4"
   enlace: { texto: Casos de éxito, url: "https://agenciasincemarketing.com/casos-exito-latinoamerica/" }
 
