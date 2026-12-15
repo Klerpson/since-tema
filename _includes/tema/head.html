@@ -11,9 +11,10 @@
   {% include seo.html %}
   <meta name="theme-color" content="#14161A">
   <link rel="preload" href="{{ '/assets/tema/fuentes/roboto-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/tema/tema.css' | relative_url }}">
+  {%- assign tema_v = site.time | date: '%Y%m%d%H%M' %}
+  <link rel="stylesheet" href="{{ '/assets/tema/tema.css' | relative_url }}?v={{ tema_v }}">
   {%- for hoja in page.css %}
-  <link rel="stylesheet" href="{{ '/assets/tema/' | append: hoja | append: '.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/tema/' | append: hoja | append: '.css' | relative_url }}?v={{ tema_v }}">
   {%- endfor %}
   {%- include head-extra.html %}
   {% include schema.html %}

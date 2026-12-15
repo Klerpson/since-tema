@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name     = "since-tema"
-  spec.version  = "0.7.1"
+  spec.version  = "0.7.2"
   spec.authors  = ["Since Marketing"]
   spec.summary  = "Tema de Jekyll compartido por los sitios de Since en Colombia, Ecuador y México."
   spec.license  = "Nonstandard"
