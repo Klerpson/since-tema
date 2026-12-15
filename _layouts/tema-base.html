@@ -13,8 +13,9 @@
     {{ content }}
   </main>
   {% include tema/pie.html %}
-  <script src="{{ '/assets/tema/menu.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/tema/movimiento.js' | relative_url }}" defer></script>
+  {%- assign tema_v = site.time | date: '%Y%m%d%H%M' %}
+  <script src="{{ '/assets/tema/menu.js' | relative_url }}?v={{ tema_v }}" defer></script>
+  <script src="{{ '/assets/tema/movimiento.js' | relative_url }}?v={{ tema_v }}" defer></script>
   {%- include cierre-body.html %}
 </body>
 </html>
