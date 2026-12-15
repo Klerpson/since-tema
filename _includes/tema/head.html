@@ -3,6 +3,7 @@
   seo.html (title, description, canonical, robots, OG), schema.html (JSON-LD) y analitica-head.html / analitica-body.html.
   css: en el front matter carga hojas extra de assets/tema/: «css: portada» o una lista, «css: [portada, presencia]».
   El tema trae una versión por defecto de cada una en _includes/; un archivo con el mismo nombre en el sitio la reemplaza.
+  head-extra.html (vacío en el tema) va después de tema.css: allí el sitio carga la capa compat y sus hojas propias.
 {%- endcomment -%}
 <head>
   <meta charset="utf-8">
@@ -14,6 +15,7 @@
   {%- for hoja in page.css %}
   <link rel="stylesheet" href="{{ '/assets/tema/' | append: hoja | append: '.css' | relative_url }}">
   {%- endfor %}
+  {%- include head-extra.html %}
   {% include schema.html %}
   {% include analitica-head.html %}
 </head>

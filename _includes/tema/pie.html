@@ -1,21 +1,43 @@
-<footer class="pie">
+{%- comment -%}
+  Pie negro. Columnas: la marca (texto, correo y redes de site.social), un grupo por cada elemento del menú con hijos
+  y una lista con el resto del menú y las páginas legales. pie-extra.html (vacío en el tema) añade lo propio del sitio.
+{%- endcomment -%}
+<footer class="pie" data-pagefind-ignore>
   <div class="ancho pie__rejilla">
     <div class="pila">
       <img src="{{ '/assets/tema/marca/logo-since-oscuro.svg' | relative_url }}" width="135" height="42" alt="{{ site.logo_alt | default: 'Since Marketing' }}" loading="lazy">
       <p>{{ site.pie_texto }}</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      {%- if site.social %}
+      <ul class="pie__lista">
+        {%- for red in site.social %}{% if red[1] and red[1] != "" %}
+        <li><a href="{{ red[1] }}" rel="nofollow noreferrer noopener" target="_blank" title="{{ site.logo_alt | default: 'Since Marketing' }} en {{ red[0] | capitalize }}">{{ red[0] | capitalize | replace: 'Linkedin', 'LinkedIn' | replace: 'Tiktok', 'TikTok' | replace: 'Youtube', 'YouTube' }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- endif %}
     </div>
+    {%- for item in site.data.menu %}{% if item.hijos %}
+    <nav aria-label="{{ item.texto }}">
+      <p class="pie__titulo"><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></p>
+      <ul class="pie__lista">
+        {%- for h in item.hijos %}
+        <li><a href="{{ h.url | relative_url }}"{% if h.title %} title="{{ h.title }}"{% endif %}>{{ h.texto }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}{% endfor %}
     <nav aria-label="Pie">
       <ul class="pie__lista">
-        {%- for item in site.data.menu %}
+        {%- for item in site.data.menu %}{% unless item.hijos %}
         <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
-        {%- endfor %}
+        {%- endunless %}{% endfor %}
         {%- for item in site.data.legales %}
         <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
   </div>
+  {%- include pie-extra.html %}
   <div class="ancho pie__base">
     <nav class="selector" aria-label="Sitios de Since en otros países">
       <p>Since en:</p>

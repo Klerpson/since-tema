@@ -1,7 +1,7 @@
 {%- comment -%}
   Servicios en tarjetas con su grupo de piezas (prototipo aprobado el 2026-12-10): fondo blanco, tarjetas negras y la primera en amarillo.
   Las dos primeras van anchas y el resto en tres columnas. Cada grupo se arma pieza por pieza al entrar; el texto está completo en el HTML.
-  Parámetros: items (lista {titulo, texto, enlace, url, title, grupo, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
+  Parámetros: items (lista {titulo, texto, enlace, url, title, grupo, desde, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
 {%- endcomment -%}
 <section class="banda banda--blanca" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila">
@@ -16,7 +16,8 @@
         <div class="bento__txt">
           <h3>{{ s.titulo }}</h3>
           <p>{{ s.texto }}</p>
-          {%- if s.desde_cop %}<p class="bento__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
+          {%- if s.desde %}<p class="bento__precio">Desde <b>${{ s.desde }}</b> {{ site.moneda }} {{ s.unidad }}</p>
+          {%- elsif s.desde_cop %}<p class="bento__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
           {%- elsif s.precio_pendiente %}<p class="bento__precio">Desde <span class="pendiente">[dato]</span> {{ site.moneda }} {{ s.unidad }}</p>{% endif %}
           <a class="flecha" href="{{ s.url | relative_url }}"{% if s.title %} title="{{ s.title }}"{% endif %}><span>{{ s.enlace }}</span></a>
         </div>

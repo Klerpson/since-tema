@@ -1,6 +1,6 @@
 # Datos de la sección «presencia internacional» y del selector de país del pie.
 # Son los mismos en los tres sitios; cada sitio marca el suyo con `pais:` en _config.yml.
-# Fuente de cada dato: el sitio publicado de ese país (revisado el 2026-12-02).
+# Fuente de cada dato: el sitio publicado de ese país (revisado el 2026-12-02; Ecuador, «desde» de redes a $250 por la ficha del 2026-12-12).
 # El precio de México sale de since-mexico/_data/precios.yml: si cambia allí, se cambia aquí.
 
 co:
@@ -21,7 +21,7 @@ ec:
   dominio: agenciamarketingecuador.com
   lineas:
     - WhatsApp +593 99 517 1362
-    - Precios en dólares, planes desde $180/mes
+    - Precios en dólares, planes desde $250/mes
     - Quito, Guayaquil, Cuenca, Ambato, Loja y Manta
   enlace: { texto: Caso Holographic Ecuador, url: "https://agenciamarketingecuador.com/casos-exito/#holographic-ecuador" }
 

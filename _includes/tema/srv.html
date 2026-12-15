@@ -1,7 +1,7 @@
 {%- comment -%}
   Servicios como lista editorial siempre visible: número, servicio, texto, precio y enlace en cada fila (referencia 21st: Editorial service list 37530).
-  Todo el texto está en el HTML. Parámetros: items (lista {titulo, texto, enlace, url, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
-  Precio: desde_cop calcula el precio en la moneda del sitio; precio_pendiente: true lo deja como [dato].
+  Todo el texto está en el HTML. Parámetros: items (lista {titulo, texto, enlace, url, desde, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
+  Precio: desde es el precio ya en la moneda del sitio (Ecuador, USD); desde_cop calcula el precio en la moneda del sitio; precio_pendiente: true lo deja como [dato].
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho srv__rejilla aparece">
@@ -16,7 +16,8 @@
           <span class="srv__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{{ s.titulo }}</h3>
           <div class="srv__panel">
             <p>{{ s.texto }}</p>
-            {%- if s.desde_cop %}<p class="srv__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
+            {%- if s.desde %}<p class="srv__precio">Desde <b>${{ s.desde }}</b> {{ site.moneda }} {{ s.unidad }}</p>
+          {%- elsif s.desde_cop %}<p class="srv__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
             {%- elsif s.precio_pendiente %}<p class="srv__precio">Desde <span class="pendiente">[dato]</span> {{ site.moneda }} {{ s.unidad }}</p>{% endif %}
             <a class="flecha" href="{{ s.url | relative_url }}"><span>{{ s.enlace }}</span></a>
           </div>

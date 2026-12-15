@@ -1,0 +1,72 @@
+/* Capa compat del tema Since: la piel nueva sobre el HTML de antes de Colombia y Ecuador (decisión D1 del 2-dic).
+   El sitio carga su CSS viejo dentro de @layer compat.viejo; esta hoja va en compat.tema, que gana sobre él.
+   compat queda entre base y primitivas (orden en tema.css): los componentes del tema (cabecera, pie, hero) ganan siempre.
+   Primero se traducen las variables viejas a los tokens nuevos; después, las clases que más se ven. */
+
+@layer compat.viejo, compat.tema;
+
+@layer compat.tema {
+  :root {
+    --color-primary: var(--negro); --color-secondary: var(--texto-2); --color-dark: var(--blanco);
+    --bg-main: var(--plata-xl); --bg-grey: var(--carta); --bg-content: var(--blanco-d);
+    --text-primary: var(--negro); --text-grey: var(--texto-2); --text-grey-dark: var(--texto-2); --text-black: var(--negro);
+    --color-white: var(--blanco); --grey-1: var(--plata-xl); --gris2: var(--plata);
+    --shadow-card: 0 0 0 1px var(--plata); --shadow-card-hover: 0 18px 40px -24px #0005; --shadow-hover: 0 18px 40px -24px #0005;
+    --radius-sm: var(--radio-s); --radius-cards: var(--radio); --font: "Roboto", system-ui, sans-serif;
+  }
+  html { scroll-padding-top: 112px; }
+  body { background: var(--blanco); color: var(--negro); font: 17px/1.6 "Roboto", system-ui, sans-serif; width: auto; }
+  main :is(h1, h2, h3, h4, .h3, .h4) { color: var(--negro); font-weight: 900; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+  main :is(h3, .h3) { font-weight: 700; }
+  main a:not([class]) { color: var(--negro); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  /* Hero de página (tema/hero-pagina.html): texto arriba, foto debajo con el radio del tema */
+  .hero--pagina { padding-bottom: clamp(24px, 4vw, 48px); min-height: auto; overflow: visible; }
+  .hero--pagina::before, .hero--pagina::after { content: none; }
+  .hero--pagina :is(h1, p) { text-shadow: none; text-align: start; }
+  .hero--pagina h1 { margin: 0 0 20px; }
+  main :is(p, li) { letter-spacing: normal; }
+  .u-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Bandas oscuras viejas (parallax, espacio, fotos de fondo): superficie negra del tema, sin imagen y con textos claros */
+  :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog) { background: var(--negro); min-height: auto; padding-block: clamp(48px, 7vw, 96px); color: var(--blanco-d); --text-primary: var(--blanco-d); --text-grey: var(--texto-d); --text-grey-dark: var(--texto-d); --color-primary: var(--blanco-d); --text-black: var(--blanco-d); }
+  :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog)::before, :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog)::after { content: none; }
+  main :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog) :is(h1, h2, h3, h4, .h3, .h4, p, li, a:not([class])) { color: inherit; }
+  :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog) :is(.hover, .highlight-card, .cta-option, .service-individual-content) { --text-primary: var(--negro); --text-grey: var(--texto-2); color: var(--negro); }
+  main :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog) :is(.hover, .highlight-card, .cta-option, .service-individual-content) :is(h2, h3, h4, p, li) { color: var(--negro); }
+  :is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog) :is(.btn-secondary, .btn-primary:not([data-whatsapp-link], [href*="wa.me"], [href*="/contacto"])) { color: var(--blanco-d); }
+  .two_columns { min-height: auto; }
+  .blog-stats { border-radius: var(--radio); padding: clamp(24px, 4vw, 40px); }
+  /* Etiquetas y pestañas que antes iban en dorado con texto negro: negro del tema con texto claro */
+  :is(.valor span, .post-category, .popular-badge, .close-btn, .slider-nav, .blog-filter-btn:is(:hover, .active), .category-tab:is(:hover, .active)) { background: var(--negro); color: var(--blanco-d); border-color: var(--negro); }
+  .blog-card-category { color: var(--negro); }
+  main picture img { border-radius: var(--radio-s); }
+  .hero--pagina .hero__texto { max-width: 900px; }
+  .hero--pagina .hero__texto > :is(p, small) { color: var(--texto-2); }
+  .hero__foto { margin-top: clamp(24px, 4vw, 40px); }
+  .hero__foto img { position: static; width: 100%; height: auto; max-height: 520px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio); opacity: 1; filter: none; }
+
+  /* Botones viejos: el sólido de conversión toma el amarillo del tema; el secundario, contorno */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 99px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .btn-primary, .cta-btn.primary { background: var(--amarillo); color: var(--negro); box-shadow: none; }
+  .btn-secondary, .cta-btn.secondary { background: transparent; color: var(--negro); box-shadow: 0 0 0 1.5px currentColor inset; }
+  /* Un solo sólido por pantalla: el amarillo queda para WhatsApp y contacto; los botones que solo navegan pasan a contorno */
+  :is(.btn-primary, .cta-btn.primary):not([data-whatsapp-link], [href*="wa.me"], [href*="/contacto"]) { background: transparent; box-shadow: 0 0 0 1.5px currentColor inset; }
+  .btn :is(.text-decoration, .decoration) { display: none; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* Contenedores y bloques que más se repiten */
+  .wrapper { width: min(1180px, 100% - 2 * max(5vw, 16px)); margin-inline: auto; }
+  :is(.hover, .highlight-card, .blog-post-card, .cta-option, .service-individual-content) { background: var(--carta); color: var(--negro); border: 0; border-radius: var(--radio); box-shadow: 0 0 0 1px var(--plata); }
+  :is(.hover, .cta-option, .service-individual-content) { padding: clamp(20px, 3vw, 32px); }
+  .highlight-card { margin-block: clamp(32px, 5vw, 56px); }
+  .highlight-card .card-content { padding: clamp(20px, 4vw, 40px); }
+  @media (width < 600px) { .post_content { padding-inline: 16px; } }
+  :is(.hover, .highlight-card, .cta-option, .service-individual-content) :is(p, li) { color: var(--texto-2); font-weight: 400; }
+  .breadcrumbs, .breadcrumbs a { color: var(--texto-2); font-size: var(--t-s); }
+  table { color: var(--negro); }
+  :is(th, td) { border-color: var(--linea); }
+  th { background: var(--plata-xl); }
+  hr { border: 0; border-top: 1px solid var(--plata); }
+  .scroll-to-top { background: var(--negro); color: var(--blanco-d); }
+}

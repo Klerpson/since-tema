@@ -1,0 +1,21 @@
+{%- comment -%}
+  Hero de las páginas que conservan su cuerpo de antes (posts, ciudades, sectores, categorías, blog y legales).
+  Mismo H1 y mismo texto que el hero viejo, con la piel del tema; la foto va debajo del texto.
+  Parámetros: h1, texto (opcional), antes (HTML sobre el H1: migas), despues (HTML bajo el texto: fecha, botón) y foto (HTML del <picture>).
+  Su CSS está en compat.css (la página la carga con el resto de la capa compat).
+{%- endcomment -%}
+<section class="hero hero--pagina" aria-labelledby="h1">
+  <div class="ancho">
+    <div class="hero__texto">
+      {{- include.antes }}
+      <h1 id="h1">{{ include.h1 }}</h1>
+      {%- if include.texto and include.texto != "" %}
+      <p>{{ include.texto }}</p>
+      {%- endif %}
+      {{- include.despues }}
+    </div>
+    {%- if include.foto %}
+    <div class="hero__foto">{{ include.foto }}</div>
+    {%- endif %}
+  </div>
+</section>

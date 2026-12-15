@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ site.html_lang | default: site.lang | default: 'es' }}">
 {% include tema/head.html %}
-<body>
+{%- comment -%}
+  Enganches del sitio, vacíos en el tema: cuerpo-atributos.html (atributos del <body>, como data-wa-* o Pagefind)
+  y cierre-body.html (scripts, aviso de cookies y buscador del sitio). El sitio los reemplaza con un include del mismo nombre.
+{%- endcomment %}
+<body{% include cuerpo-atributos.html %}>
   {%- include analitica-body.html %}
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   {% include tema/cabecera.html %}
@@ -10,5 +14,6 @@
   </main>
   {% include tema/pie.html %}
   <script src="{{ '/assets/tema/menu.js' | relative_url }}" defer></script>
+  {%- include cierre-body.html %}
 </body>
 </html>

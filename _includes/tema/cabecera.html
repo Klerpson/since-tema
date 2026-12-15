@@ -1,8 +1,11 @@
 {%- comment -%}
   Barra fija en negro roto con el logo (SVG para fondo oscuro) y un solo CTA compacto. Debajo, el menú en blanco roto, que se oculta al bajar (CSS con scroll()).
   El menú sale de _data/menu.yml del sitio y el alt del logo de logo_alt en _config.yml.
+  Un elemento con hijos (lista {texto, url, title}) muestra aquí solo su enlace al índice de la sección; los hijos van en el pie.
+  Marca la sección con aria-current="true" cuando la página es uno de sus hijos o empieza por su prefijo (opcional).
+  menu-extra.html (vacío en el tema) añade un último elemento a la lista, como el botón del buscador.
 {%- endcomment -%}
-<header class="cabecera">
+<header class="cabecera" data-pagefind-ignore>
   <div class="cabecera__barra">
     <a class="cabecera__logo" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/tema/marca/logo-since-oscuro.svg' | relative_url }}" width="108" height="34" alt="{{ site.logo_alt | default: 'Since Marketing' }}" fetchpriority="high">
@@ -12,8 +15,12 @@
   <nav class="menu" aria-label="Principal">
     <ul class="menu__lista">
       {%- for item in site.data.menu %}
-      <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.texto }}</a></li>
+      {%- assign mn_seccion = false -%}
+      {%- for h in item.hijos %}{% if h.url == page.url %}{% assign mn_seccion = true %}{% endif %}{% endfor -%}
+      {%- if item.prefijo and page.url contains item.prefijo %}{% assign mn_seccion = true %}{% endif %}
+      <li><a href="{{ item.url | relative_url }}"{% if item.title %} title="{{ item.title }}"{% endif %}{% if page.url == item.url %} aria-current="page"{% elsif mn_seccion %} aria-current="true"{% endif %}>{{ item.texto }}</a></li>
       {%- endfor %}
+      {%- include menu-extra.html %}
     </ul>
   </nav>
 </header>
