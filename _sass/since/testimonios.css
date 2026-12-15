@@ -1,0 +1,18 @@
+/* Testimonios de clientes (tema/testimonios.html): vídeo vertical con su cita al lado y citas de texto, en tarjetas como las de casos.
+   Se carga con «css: [portada, testimonios]». Usa las capas y los tokens de tema.css. Rejilla y tarjeta intrínsecas, sin media queries. Tope: 1 KB con gzip. */
+
+@layer componentes {
+  .tes__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 20px; }
+  .tes { display: grid; gap: 16px; align-content: start; margin: 0; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
+  .tes--video { display: flex; flex-wrap: wrap; align-items: start; grid-column: span 1; }
+  .tes video { flex: 0 0 150px; width: 150px; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radio-s); background: var(--negro); object-fit: cover; }
+  .tes__texto { display: grid; gap: 14px; flex: 1 1 16ch; }
+  .tes blockquote { margin: 0; }
+  .tes blockquote p { font-size: 17px; line-height: 1.5; }
+  .tes blockquote p::before { content: "“"; display: block; height: .5em; color: var(--amarillo); font-size: 56px; font-weight: 700; line-height: .9; }
+  .tes figcaption { display: grid; gap: 2px; }
+  .tes figcaption span { color: var(--texto-2); font-size: var(--t-s); }
+  .tes__transcripcion { font-size: var(--t-s); color: var(--texto-2); }
+  .tes__transcripcion summary { cursor: pointer; color: var(--negro); font-weight: 700; }
+  .tes__transcripcion p { margin-top: 8px; }
+}

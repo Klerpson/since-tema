@@ -9,6 +9,8 @@
   .mesa { --z: 1; position: relative; display: grid; grid-template-columns: repeat(2, 160px); gap: 28px; padding: 44px 32px 32px; border: 2px solid; border-radius: 28px; color: var(--plata-d); }
   .mesa::before { content: ""; position: absolute; left: 20px; top: 16px; width: 44px; height: 10px; background: radial-gradient(circle, currentColor 4px, #0000 4.5px) 0 0 / 15px 10px; }
   @media (max-width: 999px) { .portada__hero { grid-template-columns: minmax(0, 1fr); } .mesa { --z: .62; zoom: .62; justify-self: center; } }
+  /* Por debajo de 1000 px la mesa del hero ya muestra los cuatro grupos: las frases van solo con su texto, así la figura sale una vez. */
+  @media (max-width: 999px) { .portada .frase .frase__piezas { display: none; } .portada__frases { gap: 12px; } }
   /* Frases debajo del hero: cada una en su columna junto a su gráfico, así el texto nunca comparte espacio con las piezas */
   .portada { overflow-x: clip; }
   .portada__frases { display: grid; gap: var(--esp); padding: 0 max(5vw, 16px, calc((100% - 1180px) / 2)) var(--esp); }

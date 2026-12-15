@@ -1,0 +1,67 @@
+{%- comment -%}
+  Testimonios de clientes: vídeos verticales (de _data/testimonios_video.yml del sitio) y citas de texto, en tarjetas como las de casos.
+  El vídeo no se descarga hasta que la persona pulsa play (preload="none" con póster); la transcripción queda en el HTML dentro de <details>.
+  Solo clientes y citas que el sitio tiene documentados. 0 bytes de JS; carga testimonios.css («css: [portada, testimonios]»).
+  Parámetros: id, titulo, intro, videos (true: los vídeos de site.data.testimonios_video), items (lista {cita, nombre, rol}), pie (HTML bajo las tarjetas).
+{%- endcomment -%}
+<section class="banda" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
+  <div class="ancho pila">
+    <div class="cabeza aparece">
+      <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
+      {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
+    </div>
+    <div class="tes__rejilla">
+      {%- if include.videos %}
+      {%- for v in site.data.testimonios_video %}
+      <figure class="tes tes--video aparece">
+        <video controls preload="none" playsinline width="720" height="1280" poster="{{ v.poster_480 | default: v.poster | relative_url }}" title="{{ v.titulo }}" aria-label="Testimonio en vídeo de {{ v.nombre }} ({{ v.duracion_texto }})">
+          <source src="{{ v.video | relative_url }}" type="video/mp4">
+          <a href="{{ v.video | relative_url }}" title="{{ v.titulo }}">Ver el testimonio de {{ v.nombre }}</a>
+        </video>
+        <div class="tes__texto">
+          <blockquote><p>{{ v.cita }}</p></blockquote>
+          <figcaption><strong>{{ v.nombre }}</strong> <span>{{ v.rol }}</span></figcaption>
+          {%- if v.transcripcion %}
+          <details class="tes__transcripcion">
+            <summary>Leer la transcripción</summary>
+            {%- for linea in v.transcripcion %}
+            <p>{% if linea.quien %}<strong>{{ linea.quien }}:</strong> {% endif %}{{ linea.texto }}</p>
+            {%- endfor %}
+          </details>
+          {%- endif %}
+        </div>
+      </figure>
+      {%- endfor %}
+      {%- endif %}
+      {%- for t in include.items %}
+      <figure class="tes aparece">
+        <blockquote><p>{{ t.cita }}</p></blockquote>
+        <figcaption><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- if include.pie %}
+    <p class="nota aparece">{{ include.pie }}</p>
+    {%- endif %}
+  </div>
+</section>
+{%- if include.videos %}
+{%- for v in site.data.testimonios_video %}
+{%- capture tes_transcripcion %}{% for linea in v.transcripcion %}{{ linea.texto }} {% endfor %}{% endcapture %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ v.titulo | jsonify }},
+  "description": {{ v.descripcion | jsonify }},
+  "thumbnailUrl": [{{ v.poster_jpg | default: v.poster | absolute_url | jsonify }}],
+  "uploadDate": {{ v.fecha | jsonify }},
+  "duration": {{ v.duracion | jsonify }},
+  "contentUrl": {{ v.video | absolute_url | jsonify }},
+  "inLanguage": "es",
+  "transcript": {{ tes_transcripcion | strip | jsonify }},
+  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ site.url | jsonify }}{% if site.logo %}, "logo": { "@type": "ImageObject", "url": {{ site.logo | absolute_url | jsonify }} }{% endif %} }
+}
+</script>
+{%- endfor %}
+{%- endif %}
