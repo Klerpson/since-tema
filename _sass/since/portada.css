@@ -199,12 +199,12 @@
       /* Cifras: los puntos se llenan de abajo arriba y las barras crecen al entrar */
       .dif__pieza--matriz > i { animation: llenar linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
       .dif__pieza--anios > i { animation: crecer linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
-      /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
+      /* Grupos fuera de la portada (tarjetas, cifras, secciones largas): se arman pieza por pieza al entrar */
       .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-      :is(.bento, .dif) .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
-      :is(.bento, .dif) .grupo > i:nth-child(2) { animation-range: entry 45% cover 42%; }
-      :is(.bento, .dif) .grupo > i:nth-child(3) { animation-range: entry 60% cover 46%; }
-      :is(.bento, .dif) .grupo > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
+      .grupo:not(.mesa *) > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+      .grupo:not(.mesa *) > i:nth-child(2) { animation-range: entry 45% cover 42%; }
+      .grupo:not(.mesa *) > i:nth-child(3) { animation-range: entry 60% cover 46%; }
+      .grupo:not(.mesa *) > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
     }
   }
   @keyframes salir { to { opacity: 0; translate: 0 -32px; } }

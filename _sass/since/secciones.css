@@ -1,0 +1,26 @@
+/* Piezas que acompañan las secciones largas de servicios, home y páginas internas (pedido de Juli del 2026-12-15: menos bloques de solo texto).
+   Lo pide la página con css: [portada, secciones]. Usa las piezas de portada.css; tope propio: 1 KB con gzip. */
+
+@layer componentes {
+  /* En fondo claro las piezas van en negro */
+  :is(.columnas__fija, .cabeza) > .grupo { --c1: var(--negro); --fondo: var(--blanco); }
+  .columnas__fija > :is(.grupo, .mk) { margin-top: 24px; }
+  /* Título con pieza al lado: el texto a la izquierda y la pieza centrada a la derecha */
+  @media (min-width: 900px) {
+    .cabeza:not(.columnas__fija):has(> :is(.grupo, .mk)) { max-width: none; grid-template-columns: minmax(0, 760px) auto; justify-content: space-between; column-gap: 48px; }
+    .cabeza:not(.columnas__fija):has(> :is(.grupo, .mk)) > * { grid-column: 1; }
+    .cabeza:not(.columnas__fija) > :is(.grupo, .mk) { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
+  }
+  .cabeza--centro > :is(.grupo, .mk) { justify-self: center; }
+  /* Agente de IA: mensaje, respuesta y chispa */
+  .gp-chat { left: 4px; top: 12px; width: 100px; height: 54px; border-radius: 22px 22px 22px 4px; background: var(--c1); }
+  .gp-chat::after { left: 22px; top: 24px; width: 7px; height: 7px; border-radius: 50%; background: var(--fondo); box-shadow: 14px 0 var(--fondo), 28px 0 var(--fondo); }
+  .gp-resp { right: 4px; top: 78px; width: 88px; height: 46px; border-radius: 22px 22px 4px 22px; background: var(--ac); }
+  .gp-chispa { left: 18px; top: 92px; width: 44px; height: 44px; background: var(--c2); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  /* Marca: logotipo y tres tintas de la paleta */
+  .gp-logo { left: 26px; top: 6px; width: 108px; height: 74px; border: 4px solid var(--c1); border-radius: 14px; }
+  .gp-logo::after { inset: 14px 38px; background: var(--ac); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .gp-tinta { top: 96px; left: 8px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--fondo); background: var(--c1); }
+  .gp-tinta:nth-child(3) { left: 54px; background: var(--c2); }
+  .gp-tinta:nth-child(4) { left: 100px; background: var(--ac); }
+}
