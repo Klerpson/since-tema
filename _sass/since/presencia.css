@@ -35,14 +35,12 @@
 
 @layer movimiento {
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .mapa { view-timeline: --mapa block; }
-      .ruta { stroke-dasharray: 1; animation: dibujar-ruta linear both; animation-timeline: --mapa; animation-range: cover 12% cover 42%; }
-      .ruta--b { animation-range: cover 16% cover 46%; }
-      .ruta--c { animation-range: cover 20% cover 52%; }
-      .pin--llega { transform-box: fill-box; transform-origin: center; animation: brotar linear both; animation-timeline: --mapa; animation-range: cover 36% cover 46%; }
-      .pin--mex { animation-range: cover 46% cover 54%; }
-    }
+    /* Las rutas se dibujan y los pines brotan una vez cuando el mapa entra en pantalla (movimiento.js), sin atarse al scroll */
+    .mapa:is(.espera, .visto) .ruta { stroke-dasharray: 1; animation: dibujar-ruta 1s var(--curva) .2s both; }
+    .mapa:is(.espera, .visto) .ruta--b { animation-delay: .35s; }
+    .mapa:is(.espera, .visto) .ruta--c { animation-delay: .5s; animation-duration: 1.3s; }
+    .mapa:is(.espera, .visto) .pin--llega { transform-box: fill-box; transform-origin: center; animation: brotar .4s var(--curva) 1.1s both; }
+    .mapa:is(.espera, .visto) .pin--mex { animation-delay: 1.7s; }
   }
   @keyframes dibujar-ruta { from { stroke-dashoffset: 1; } }
   @keyframes brotar { from { opacity: 0; scale: 0; } }

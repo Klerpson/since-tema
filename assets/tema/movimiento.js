@@ -4,7 +4,7 @@
    Sin este archivo, sin IntersectionObserver o con «reducir movimiento», todo queda visible y quieto. Un .aparece dentro de otro no se anima dos veces. */
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const sel = '.aparece, .mapa-pais, .grupo, .mk, .dif__pieza, .paso, .cursor, .cie__caja, .bento__t, .frase';
+  const sel = '.aparece, .mapa-pais, .mapa, .grupo, .mk, .dif__pieza, .paso, .cursor, .cie__caja, .bento__t, .frase';
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.replace('espera', 'visto');
