@@ -1,0 +1,28 @@
+{%- comment -%}
+  Equipo en retratos duotono (21st 38219, Team Section with Duotone Portraits, rehecho sin React): el título va sobre un campo amarillo
+  y al lado todo el equipo a la vista, sin carrusel. Cada retrato es negro y amarillo y pasa a color con :hover o :focus-visible; en
+  celular pasa a color cuando cruza el centro de la pantalla. Al bajar, las columnas pares e impares derivan en sentidos opuestos.
+  Su CSS está en equipo.css: la página lo pide con «css: [portada, equipo]».
+  Parámetros: personas (lista {nombre, cargo, foto, alt, title}), titulo, intro, id, etiqueta, despues (HTML bajo la rejilla, opcional).
+{%- endcomment -%}
+<section class="banda muro"{% if include.id %} id="{{ include.id }}"{% endif %} aria-labelledby="{{ include.id | default: 'equipo' }}-t">
+  <div class="ancho muro__rejilla">
+    <div class="muro__campo aparece">
+      <h2 id="{{ include.id | default: 'equipo' }}-t">{{ include.titulo }}</h2>
+      {%- if include.intro %}
+      <p>{{ include.intro }}</p>
+      {%- endif %}
+    </div>
+    <ul class="muro__lista" aria-label="{{ include.etiqueta | default: 'Equipo de Since' }}">
+      {%- for p in include.personas %}
+      <li class="retrato" tabindex="0">
+        <div class="retrato__foto"><img src="{{ p.foto | relative_url }}" width="300" height="350" alt="{% if p.alt %}{{ p.alt }}{% else %}Foto de {{ p.nombre }}{% endif %}"{% if p.title %} title="{{ p.title }}"{% endif %} loading="lazy" decoding="async"></div>
+        <p><b>{{ p.nombre }}</b> {{ p.cargo }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- if include.despues %}
+  <div class="ancho">{{ include.despues }}</div>
+  {%- endif %}
+</section>
