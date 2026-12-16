@@ -168,7 +168,7 @@
   .banda--blanca { background: #fff; }
   /* Bento de verdad: diseño web grande y alto, redes ancho, anuncios y SEO pequeños, médicos a lo ancho */
   .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-  .bento__t { grid-column: span 3; display: grid; gap: 24px; align-content: space-between; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); }
+  .bento__t { grid-column: span 3; display: grid; gap: 24px; align-content: space-between; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); }
   .bento__t:first-child { grid-column: span 6; grid-row: span 2; }
   .bento__t:first-child > .grupo { zoom: 1.5; justify-self: start; }
   .bento__t:first-child h3 { font-size: clamp(26px, 3vw, 38px); }

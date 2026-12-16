@@ -1,4 +1,4 @@
-/* Tema Since v0.11.0 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.11.1 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -14,7 +14,7 @@
     --radio: 24px; --radio-s: 14px;
     --t-1: clamp(40px, 1.8rem + 2.2vw, 64px); --t-2: clamp(30px, 1.6rem + 1.2vw, 44px); --t-3: 22px; --t-s: 14px;
     --curva: cubic-bezier(.23, 1, .32, 1); --vaiven: cubic-bezier(.65, 0, .35, 1);
-    --esp: clamp(2rem, 1.25rem + 2.2vw, 3rem);
+    --esp: clamp(2rem, 1.25rem + 2.2vw, 3rem); --pila: clamp(20px, 3vw, 32px);
     --barra: 72px;
     interpolate-size: allow-keywords;
   }
@@ -42,7 +42,11 @@
   .ancho { width: min(1180px, 100%); margin-inline: auto; }
   .banda { padding: var(--esp) max(5vw, 16px); }
   .banda--plata { background: var(--plata-xl); }
-  .pila { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .pila { display: grid; gap: var(--pila); }
+  /* Texto corrido: el título se agrupa con su texto (12 px, como .cabeza) y los párrafos van a 16 px; las listas no suman margen al gap */
+  .pila > :is(h2, h3) + * { margin-top: calc(12px - var(--pila)); }
+  .pila > p + p { margin-top: calc(16px - var(--pila)); }
+  :where(.pila, .cas__tarjeta, .cas__texto) > :is(ul, ol) { margin-block: 0; }
   .cabeza { display: grid; gap: 12px; max-width: 760px; }
   .cabeza--centro { margin-inline: auto; justify-items: center; text-align: center; }
   .cabeza p, .nota { color: var(--texto-2); }
@@ -109,14 +113,14 @@
   .logos img { height: 44px; width: auto; filter: grayscale(1); mix-blend-mode: multiply; }
 
   /* Cartas en pila (21st 46692): desde 1000 px cada carta queda arriba y la siguiente la cubre */
-  .dif > .pila { gap: clamp(56px, 7vw, 96px); }
-  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 64px clamp(40px, 6vw, 96px); margin: 0; padding: 0; list-style: none; }
+  .dif > .pila { gap: var(--esp); }
+  .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--esp) clamp(40px, 6vw, 96px); margin: 0; padding: 0; list-style: none; }
   .dif__item { display: grid; gap: 18px; align-content: start; }
   .dif__num { white-space: nowrap; font-size: clamp(56px, 7vw, 88px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--amarillo); }
   .dif__item p { max-width: 30ch; color: var(--texto-2); font-size: 18px; }
 
   /* Servicios: lista editorial abierta, sin rayas (21st 37530) */
-  .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
+  .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--pila) clamp(24px, 4vw, 56px); }
   .columnas .srv__lista { grid-template-columns: minmax(0, 1fr); }
   .srv__item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 12px; align-content: start; }
   .srv__n { padding-top: 2px; font-size: 20px; font-weight: 900; letter-spacing: -.02em; color: var(--plata-d); }
@@ -165,7 +169,7 @@
   .cas__tarjeta--arte { grid-template-rows: auto 1fr; gap: 0; padding: 0; overflow: clip; }
   .cas__arte { display: grid; place-items: center; height: 200px; background: var(--negro); }
   .cas__tarjeta--arte .cas__etiqueta { position: absolute; top: 16px; left: 16px; background: var(--blanco-d); }
-  .cas__tarjeta--arte .cas__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(20px, 2.4vw, 28px); }
+  .cas__tarjeta--arte .cas__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(20px, 2.6vw, 32px); }
   .cas__tarjeta--arte .cas__enlace { margin-top: auto; }
   @media (max-width: 820px) { .cas__rejilla, .cas__tarjeta--foto { grid-template-columns: minmax(0, 1fr); } .cas__tarjeta--foto .cas__texto { order: 1; margin: -48px 12px 0; } .cas__arte { height: 168px; } }
 
@@ -180,7 +184,7 @@
   }
 
   /* Pasos con línea conectora (21st 26891 y 46669); --despues: columna vertical (21st 19863) */
-  .pasos { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .pasos { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pila); margin: 0; padding: 0; list-style: none; }
   .paso { position: relative; display: grid; gap: 10px; align-content: start; }
   .paso p { color: var(--texto-2); }
   .paso__num { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--negro); color: var(--blanco-d); font-weight: 900; }
@@ -200,14 +204,14 @@
   }
 
   /* Dos columnas con la cabecera fija a la izquierda; filas separadas por línea */
-  .columnas { display: grid; gap: 28px 64px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
+  .columnas { display: grid; gap: var(--pila) 64px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
   .columnas__fija { position: sticky; top: 140px; }
   .filas { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--plata-d); }
   .filas__item { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--plata-d); }
   .filas__item p { color: var(--texto-2); max-width: 68ch; }
   @media (max-width: 860px) { .columnas { grid-template-columns: minmax(0, 1fr); } .columnas__fija { position: static; } }
   /* FAQ siempre visible: tarjetas en dos columnas que se acomodan por altura; la primera, negra */
-  .faq { display: grid; gap: 36px; }
+  .faq { display: grid; gap: var(--pila); }
   .faq__item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px 16px; }
   .faq__item::before { content: "?" / ""; grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--negro); color: var(--blanco-d); font-weight: 900; }
   .faq__item h3 { font-size: clamp(18px, 2vw, 21px); }
@@ -225,7 +229,7 @@
   .opcion:has(input:focus-visible) { outline: 3px solid var(--negro); outline-offset: 3px; }
   .opcion:has(input:checked) .pendiente { background: var(--negro-2); color: inherit; }
   .paquetes__paneles { display: grid; }
-  .panel { grid-area: 1 / 1; display: grid; gap: 12px; align-content: start; justify-items: start; padding: 26px; border-radius: var(--radio); background: var(--carta); border: 1px solid var(--plata); visibility: hidden; opacity: 0; translate: 0 10px; }
+  .panel { grid-area: 1 / 1; display: grid; gap: 12px; align-content: start; justify-items: start; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); border: 1px solid var(--plata); visibility: hidden; opacity: 0; translate: 0 10px; }
   .panel__para { color: var(--texto-2); }
   .panel__precio b { font-size: clamp(32px, 4vw, 44px); font-weight: 900; }
   .panel__lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }

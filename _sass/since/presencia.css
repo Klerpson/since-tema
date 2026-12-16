@@ -4,7 +4,7 @@
 @layer componentes {
   .presencia { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); }
   .presencia :focus-visible { outline-color: var(--blanco-d); }
-  .presencia > .pila { gap: clamp(40px, 5vw, 72px); }
+  .presencia > .pila { gap: var(--esp); }
   .presencia__cuerpo { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
   .mapa { position: relative; aspect-ratio: 97.5 / 70.3; }
   .mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -17,7 +17,7 @@
   .etq--bog { left: 70.3%; top: 56.6%; translate: 10px -50%; }
   .etq--uio { left: 62.1%; top: 69%; translate: calc(-100% - 8px) -50%; }
   .etq--mex { left: 23.6%; top: 18.5%; translate: -50% 8px; }
-  .paises { display: grid; gap: clamp(28px, 3.5vw, 44px); }
+  .paises { display: grid; gap: var(--pila); }
   .pais { display: grid; gap: 8px; justify-items: start; }
   .pais h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--t-3); }
   .pais__aqui { padding: 3px 10px; border-radius: 99px; background: var(--amarillo); color: var(--negro); font-size: 12px; font-weight: 700; }

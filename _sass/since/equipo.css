@@ -2,6 +2,7 @@
 
 @layer componentes {
   .muro__rejilla { display: grid; gap: clamp(28px, 4vw, 48px); grid-template-columns: minmax(0, 1fr); }
+  .muro__rejilla + .ancho { margin-top: var(--esp); }
   .muro__campo { display: grid; gap: 14px; align-content: end; padding: clamp(24px, 4vw, 44px); border-radius: var(--radio); background: var(--amarillo); color: var(--negro); --texto-2: var(--negro); }
   .muro__campo h2 { font-size: clamp(28px, 1rem + 2vw, 40px); }
   .muro__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(calc(33.3% - 8px), 10.5rem), 1fr)); gap: 32px 10px; margin: 0; padding: 0; list-style: none; }
