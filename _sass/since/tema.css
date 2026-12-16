@@ -1,4 +1,4 @@
-/* Tema Since v0.9.3 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.9.4 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -119,7 +119,30 @@
   .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
   .columnas .srv__lista { grid-template-columns: minmax(0, 1fr); }
   .srv__item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 12px; align-content: start; }
-  .srv__n { padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--texto-2); }
+  .srv__n { padding-top: 2px; font-size: 20px; font-weight: 900; letter-spacing: -.02em; color: var(--plata-d); }
+  /* Tarjetas de servicios o guías (tema/srv.html): la última fila se reparte para no quedar coja */
+  .srv__tarjetas { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .srv__tarjeta h3 { font-size: clamp(19px, 1.7vw, 22px); }
+  .srv__tarjeta .srv__n { padding: 0; font-size: 40px; line-height: 1; letter-spacing: -.05em; color: var(--plata); }
+  .srv__tarjeta.cas__tarjeta--arte .srv__n { position: absolute; top: 14px; left: 18px; font-size: 32px; color: color-mix(in srgb, var(--blanco-d) 35%, transparent); }
+  .srv__tarjeta .srv__precio b { font-size: 20px; }
+  .srv__tarjeta:not(.cas__tarjeta--arte) .cas__texto { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+  .srv__tarjeta .cas__enlace { margin-top: auto; }
+  @media (min-width: 700px) {
+    .srv__tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .srv__tarjetas > * { grid-column: span 2; }
+    .srv__tarjetas > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .srv__tarjetas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .srv__tarjetas > :nth-child(n) { grid-column: span 2; }
+    .srv__tarjetas > :nth-last-child(2):nth-child(3n+1), .srv__tarjetas > :last-child:nth-child(3n+2) { grid-column: span 3; }
+    .srv__tarjetas > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 700px) {
+    .srv__tarjetas > .cas__tarjeta--arte:last-child:nth-child(3n+1) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; }
+    .srv__tarjetas > .cas__tarjeta--arte:last-child:nth-child(3n+1) .cas__arte { height: auto; min-height: 200px; }
+  }
   .srv__item h3 { font-size: clamp(19px, 2.2vw, 26px); font-weight: 900; }
   .srv__panel { grid-column: 2; display: grid; gap: 6px; color: var(--texto-2); justify-items: start; }
   .srv__precio { color: var(--negro); }

@@ -10,6 +10,7 @@
   .filas__item > .grupo { zoom: .7; }
   .filas__item:has(> .grupo) > div { display: grid; gap: 8px; }
   @media (max-width: 560px) { .filas__item > .grupo { zoom: .5; } }
+  .filas:has(> li > .grupo) .filas__item > .mk { zoom: .55; }
   .columnas__fija > :is(.grupo, .mk) { margin-top: 24px; }
   /* Título con pieza al lado: el texto a la izquierda y la pieza centrada a la derecha */
   @media (min-width: 900px) {

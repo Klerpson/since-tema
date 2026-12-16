@@ -1,29 +1,33 @@
 {%- comment -%}
-  Servicios como lista editorial siempre visible: número, servicio, texto, precio y enlace en cada fila (referencia 21st: Editorial service list 37530).
-  Todo el texto está en el HTML. Parámetros: items (lista {titulo, texto, enlace, url, desde, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
+  Servicios o guías en tarjetas: número grande, título, texto, precio y enlace siempre al pie. Si el elemento trae grupo o pantalla,
+  la tarjeta lleva arriba la franja negra con la pieza del servicio (como casos.html). Todo el texto está en el HTML.
+  Rejilla: una columna en el celular, dos desde 700 px y tres desde 1000 px; la última fila nunca queda coja (5 → 3 + 2 anchas, 7 → 3 + 3 + 1 horizontal).
+  Parámetros: items (lista {titulo, texto, enlace y url opcionales, grupo, pantalla, desde, desde_cop, unidad, precio_pendiente}), titulo, intro, id, clase.
   Precio: desde es el precio ya en la moneda del sitio (Ecuador, USD); desde_cop calcula el precio en la moneda del sitio; precio_pendiente: true lo deja como [dato].
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
-  <div class="ancho srv__rejilla aparece">
-    <div class="pila">
-      <div class="cabeza">
-        <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
-        {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
-      </div>
-      <div class="srv__lista">
-        {%- for s in include.items %}
-        <div class="srv__item">
-          <span class="srv__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{{ s.titulo }}</h3>
-          <div class="srv__panel">
-            <p>{{ s.texto }}</p>
-            {%- if s.desde %}<p class="srv__precio">Desde <b>${{ s.desde }}</b> {{ site.moneda }} {{ s.unidad }}</p>
-          {%- elsif s.desde_cop %}<p class="srv__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
-            {%- elsif s.precio_pendiente %}<p class="srv__precio">Desde <span class="pendiente">[dato]</span> {{ site.moneda }} {{ s.unidad }}</p>{% endif %}
-            <a class="flecha" href="{{ s.url | relative_url }}"><span>{{ s.enlace }}</span></a>
-          </div>
-        </div>
-        {%- endfor %}
-      </div>
+  <div class="ancho pila">
+    <div class="cabeza aparece">
+      <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
+      {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
     </div>
+    <ul class="srv__tarjetas">
+      {%- for s in include.items %}
+      <li class="cas__tarjeta srv__tarjeta{% if s.grupo or s.pantalla %} cas__tarjeta--arte{% endif %} aparece">
+        {%- if s.grupo %}<div class="cas__arte">{% include tema/grupo.html tipo=s.grupo %}</div>{% elsif s.pantalla %}<div class="cas__arte">{% include tema/pantalla.html tipo=s.pantalla %}</div>{% endif %}
+        <div class="cas__texto">
+          <span class="srv__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <h3>{{ s.titulo }}</h3>
+          <p>{{ s.texto }}</p>
+          {%- if s.desde %}<p class="srv__precio">Desde <b>${{ s.desde }}</b> {{ site.moneda }} {{ s.unidad }}</p>
+          {%- elsif s.desde_cop %}<p class="srv__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
+          {%- elsif s.precio_pendiente %}<p class="srv__precio">Desde <span class="pendiente">[dato]</span> {{ site.moneda }} {{ s.unidad }}</p>{% endif %}
+          {%- if s.url %}
+          <a class="boton boton--contorno boton--chico cas__enlace" href="{{ s.url | relative_url }}"{% if s.title %} title="{{ s.title }}"{% endif %}><span>{{ s.enlace }}</span></a>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
