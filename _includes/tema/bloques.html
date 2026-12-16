@@ -6,7 +6,7 @@
   bloques: lista; cada uno lleva tipo, id (único en la página), titulo (H2), intro (opcional) y plata: true para la franja gris.
     filas      items [{titulo, texto, grupo o pantalla}]: filas con pieza al lado; boton, mensaje, ubicacion (opcionales, de contorno).
     tarjetas   items como tema/srv.html (titulo, texto, grupo o pantalla, url y enlace opcionales, precio).
-    texto      parrafos [texto], lista [texto] (lista con ✓ debajo de los párrafos), subtitulo (H3 opcional), pieza: grupo, pantalla o mapa (con mapa: caja, pines, forma); boton, mensaje, ubicacion.
+    texto      parrafos [texto], lista [texto] (lista con ✓ debajo de los párrafos), subtitulo (H3 opcional), externo {texto, url, title, ubicacion} (botón de contorno ↗ a otro sitio), pieza: grupo, pantalla o mapa (con mapa: caja, pines, forma); boton, mensaje, ubicacion.
     pasos      items [{titulo, texto}] numerados con línea (tema/pasos.html); boton, mensaje, ubicacion.
     destacado  placa negra con su pieza: subtitulo (H3), texto, grupo, boton, mensaje, ubicacion (sin titulo H2).
     cifras     items de tema/dif.html; boton, mensaje, ubicacion, garantia.
@@ -57,6 +57,7 @@
       </ul>
       {%- endif %}
       {%- if b.boton %}<div class="cta">{% include tema/boton-cta.html texto=b.boton mensaje=b.mensaje ubicacion=b.ubicacion clase="boton--contorno" %}</div>{% endif %}
+      {%- if b.externo %}<a class="boton boton--contorno boton--externo" href="{{ b.externo.url }}" rel="noopener" target="_blank" title="{{ b.externo.title | default: b.externo.texto }}" data-location="{{ b.externo.ubicacion }}"><span>{{ b.externo.texto }}</span></a>{% endif %}
     </div>
   </div>
 </section>

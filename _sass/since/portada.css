@@ -124,6 +124,19 @@
   .gp-dias { left: 24px; top: 56px; width: 88px; height: 58px; background: radial-gradient(circle, var(--c2) 0 5px, #0000 5.5px) 0 0 / 22px 19px; }
   .gp-visto2 { left: 104px; top: 88px; width: 48px; height: 48px; border-radius: 50%; background: var(--ac); }
   .gp-visto2::after { left: 17px; top: 9px; width: 11px; height: 21px; border: solid var(--fondo); border-width: 0 5px 5px 0; rotate: 45deg; }
+  .gp-auto { left: 6px; top: 64px; width: 128px; height: 40px; border-radius: 14px 30px 8px 8px; background: var(--c1); }
+  .gp-auto::after { left: 30px; top: -24px; width: 62px; height: 30px; border-radius: 20px 24px 0 0; border: 4px solid var(--c1); border-bottom: 0; }
+  .gp-rueda { top: 92px; width: 30px; height: 30px; border-radius: 50%; background: var(--fondo); border: 7px solid var(--c2); }
+  .gp-auto ~ .gp-rueda { left: 22px; } .gp-auto ~ .gp-rueda + .gp-rueda { left: 90px; }
+  .gp-precio { left: 104px; top: 14px; width: 48px; height: 30px; border-radius: 6px; background: var(--ac); }
+  .gp-casa { left: 22px; top: 62px; width: 96px; height: 74px; border: 4px solid var(--c1); border-top: 0; background: linear-gradient(var(--c2) 0 0) 36px 34px / 22px 40px no-repeat; }
+  .gp-techo { left: 14px; top: 18px; width: 112px; height: 48px; background: var(--c1); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .gp-llave { left: 112px; top: 92px; width: 34px; height: 34px; border-radius: 50%; border: 8px solid var(--ac); }
+  .gp-llave::after { left: 22px; top: 6px; width: 22px; height: 7px; background: var(--ac); }
+  .gp-carro { left: 18px; top: 42px; width: 104px; height: 56px; border: 4px solid var(--c1); border-radius: 4px 4px 14px 14px; background: repeating-linear-gradient(90deg, #0000 0 22px, var(--c2) 22px 26px); }
+  .gp-carro::after { left: -22px; top: -16px; width: 26px; height: 4px; background: var(--c1); rotate: 30deg; }
+  .gp-carro ~ .gp-rueda { top: 104px; width: 24px; height: 24px; border-width: 6px; left: 32px; } .gp-carro ~ .gp-rueda + .gp-rueda { left: 90px; }
+  .gp-caja { left: 98px; top: 10px; width: 44px; height: 40px; border-radius: 6px; background: var(--ac); rotate: 10deg; }
   /* Piezas de las cifras (tema/dif.html): cien puntos, ocho barras en escalera y los cuatro grupos de servicios */
   .dif__pieza { position: relative; min-height: 104px; margin-bottom: 16px; }
   .dif__pieza--matriz > i { position: absolute; left: 0; bottom: 0; width: 96px; height: 96px; background: radial-gradient(circle, var(--amarillo) 3px, #0000 3.5px) 0 0 / 9.6px 9.6px; }

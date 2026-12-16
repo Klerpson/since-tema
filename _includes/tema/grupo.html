@@ -1,7 +1,7 @@
 {%- comment -%}
   Grupo de piezas geométricas que representa un servicio (prototipo aprobado el 2026-12-10, a partir de la plantilla Pixel Point Agency).
   Decorativo: va con aria-hidden y sin texto; el servicio se nombra en el texto que lo acompaña.
-  Parámetro: tipo (web, redes, pauta, seo, salud, ia, marca; y para negocios locales: carta, ficha de Google y reserva).
+  Parámetro: tipo (web, redes, pauta, seo, salud, ia, marca; y para negocios locales: carta, ficha de Google, reserva, auto, casa y carrito).
 {%- endcomment -%}
 <div class="grupo grupo--{{ include.tipo }}" aria-hidden="true">
   {%- case include.tipo -%}
@@ -14,6 +14,9 @@
   {%- when "carta" %}<i class="gp-carta"></i><i class="gp-plato"></i><i class="gp-vapor"></i>
   {%- when "ficha" %}<i class="gp-ficha"></i><i class="gp-estrellas"></i><i class="gp-ubica"></i>
   {%- when "reserva" %}<i class="gp-cal"></i><i class="gp-dias"></i><i class="gp-visto2"></i>
+  {%- when "auto" %}<i class="gp-auto"></i><i class="gp-rueda"></i><i class="gp-rueda"></i><i class="gp-precio"></i>
+  {%- when "casa" %}<i class="gp-casa"></i><i class="gp-techo"></i><i class="gp-llave"></i>
+  {%- when "carrito" %}<i class="gp-carro"></i><i class="gp-rueda"></i><i class="gp-rueda"></i><i class="gp-caja"></i>
   {%- when "marca" %}<i class="gp-logo"></i><i class="gp-tinta"></i><i class="gp-tinta"></i><i class="gp-tinta"></i>
   {%- endcase %}
 </div>
