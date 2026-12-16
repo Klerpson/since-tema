@@ -2,7 +2,9 @@
   Testimonios de clientes: vídeos verticales (de _data/testimonios_video.yml del sitio) y citas de texto, en tarjetas como las de casos.
   El vídeo no se descarga hasta que la persona pulsa play (preload="none" con póster); la transcripción queda en el HTML dentro de <details>.
   Solo clientes y citas que el sitio tiene documentados. 0 bytes de JS; carga testimonios.css («css: [portada, testimonios]»).
-  Parámetros: id, titulo, intro, videos (true: los vídeos de site.data.testimonios_video), items (lista {cita, nombre, rol}), pie (HTML bajo las tarjetas).
+  Parámetros: id, titulo, intro, videos (true: los vídeos de site.data.testimonios_video), items (lista {cita, nombre, rol, url, fuente}), pie (HTML bajo las tarjetas).
+  Con más de 4 tarjetas la rejilla lleva tes__rejilla--muchas: las citas bajan a letra de lectura para que la sección no se alargue.
+  url (opcional) enlaza la cita con la opinión original, por ejemplo la reseña en la ficha de Google; fuente nombra el sitio del enlace (por defecto «Google»).
 {%- endcomment -%}
 <section class="banda" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila">
@@ -10,7 +12,8 @@
       <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
       {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
     </div>
-    <div class="tes__rejilla">
+    {%- assign tes_total = include.items.size | default: 0 %}{% if include.videos %}{% assign tes_total = tes_total | plus: site.data.testimonios_video.size %}{% endif %}
+    <div class="tes__rejilla{% if tes_total > 4 %} tes__rejilla--muchas{% endif %}">
       {%- if include.videos %}
       {%- for v in site.data.testimonios_video %}
       <figure class="tes tes--video aparece">
@@ -36,7 +39,7 @@
       {%- for t in include.items %}
       <figure class="tes aparece">
         <blockquote><p>{{ t.cita }}</p></blockquote>
-        <figcaption><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}</figcaption>
+        <figcaption><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}{% if t.url %}{% assign tes_fuente = t.fuente | default: "Google" %} <a class="tes__fuente" href="{{ t.url }}" target="_blank" rel="noopener" title="Opinión de {{ t.nombre }} en {{ tes_fuente }}">Ver la opinión en {{ tes_fuente }} ↗</a>{% endif %}</figcaption>
       </figure>
       {%- endfor %}
     </div>
