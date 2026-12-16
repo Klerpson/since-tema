@@ -5,6 +5,7 @@
   Parámetros: pasos (lista {titulo, texto, pantalla}), titulo, intro, id, clase.
     pantalla.tipo   parrilla (rotulo, marcas[], boton), disenos (rotulo), reporte (rotulo, barras[]). La pantalla «comunidad» salió el 2026-12-16: Since no responde comentarios ni mensajes.
 {%- endcomment -%}
+{%- unless tema_css_escena %}{%- assign tema_css_escena = true %}<link rel="stylesheet" href="{{ '/assets/tema/escena.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">{%- endunless %}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila">
     <div class="cabeza aparece"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>

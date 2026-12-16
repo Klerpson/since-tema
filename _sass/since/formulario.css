@@ -1,0 +1,40 @@
+/* Formulario de cotización en pasos (tema/formulario.html). Sale de tema.css en v0.11.7 para que tema.css quede por debajo de 6 KB con gzip.
+   No se pide en el front matter: el include tema/formulario.html enlaza esta hoja la primera vez que se usa. Usa las capas y los tokens de tema.css. */
+
+@layer componentes {
+  /* Formulario en pasos (21st 47824 y 29790) */
+  .formulario { display: grid; gap: 20px; max-width: 640px; }
+  .formulario [hidden], .formulario[hidden] { display: none; }
+  .formulario__grupo { display: grid; gap: 18px; margin: 0; padding: 0; border: 0; }
+  .formulario__grupo legend { padding: 0; margin-bottom: 8px; font-size: var(--t-3); font-weight: 900; }
+  .formulario__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .formulario__atras::after { content: none; }
+  .formulario__progreso { --p: .25; position: relative; display: grid; gap: 8px; }
+  .formulario__progreso::before, .formulario__progreso::after { content: ""; height: 6px; border-radius: 99px; background: var(--plata); }
+  .formulario__progreso::after { position: absolute; inset: 0 0 auto; background: var(--negro); transform-origin: left; scale: var(--p) 1; }
+  .formulario__paso { order: 1; font-size: var(--t-s); color: var(--texto-2); }
+  .formulario__resumen { display: grid; gap: 8px; padding: 18px; border-radius: var(--radio-s); background: var(--plata-xl); }
+  .formulario__resumen dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; }
+  .formulario__resumen dt { font-weight: 700; }
+  .formulario__resumen dd .flecha { min-height: 24px; margin-left: 8px; }
+  .formulario__exito { display: none; max-width: 640px; gap: 16px; padding: 28px; border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
+  .formulario__exito:is(:target, .formulario__exito--ver) { display: grid; }
+  .formulario:has(+ .formulario__exito:target) { display: none; }
+  .campo { display: grid; gap: 6px; margin: 0; }
+  .campo label, .campo__rotulo { font-weight: 700; }
+  .campo :is(input, textarea) { min-height: 48px; padding: 10px 14px; border: 1px solid var(--plata-d); border-radius: 12px; background: var(--carta); color: var(--negro); font: inherit; }
+  .campo [aria-invalid] { border-color: var(--negro); box-shadow: 0 0 0 1px var(--negro); }
+  .campo__error { font-weight: 700; }
+  .campo__error::before { content: "⚠ " / ""; }
+}
+
+@layer movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Formulario: el paso nuevo entra 16 px desde la derecha y la barra crece */
+    .formulario--pasos .formulario__grupo { transition: opacity .26s var(--curva), translate .26s var(--curva), display .26s allow-discrete; }
+    .formulario__progreso::after { transition: scale .26s var(--curva); }
+    @starting-style {
+        .formulario--pasos .formulario__grupo { opacity: 0; translate: 16px 0; }
+    }
+  }
+}

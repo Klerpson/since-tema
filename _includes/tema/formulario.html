@@ -10,6 +10,7 @@
     siguiente, atras, enviar, resumen, cambiar, aviso, exito_titulo ([nombre]), exito_texto ([correo]), exito_enlaces[{texto, url}], error_envio
   ubicacion: data-location del envío. Las opciones y textos pueden llevar <span class="pendiente">[dato]</span>.
 {%- endcomment -%}
+{%- unless tema_css_formulario %}{%- assign tema_css_formulario = true %}<link rel="stylesheet" href="{{ '/assets/tema/formulario.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">{%- endunless %}
 {%- assign fd = include.datos -%}
 <form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% elsif site.cta_modo == "whatsapp" and site.whatsapp_numero != "" %} data-wa="{{ site.whatsapp_numero }}" data-wa-saludo="{{ fd.wa_saludo | default: 'Hola, quiero cotizar con Since.' }}"{% endif %} data-location="{{ include.ubicacion }}">
   <div class="formulario__progreso" role="progressbar" aria-label="Avance del formulario" aria-valuemin="1" aria-valuemax="{{ fd.pasos.size }}" aria-valuenow="1" hidden>
