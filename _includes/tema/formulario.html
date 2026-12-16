@@ -2,7 +2,8 @@
   Formulario de cotización en pasos (referencias 21st: Multi Step Form 47824 y Segmented Progress Questionnaire 29790, en nativo).
   Un <fieldset> por paso. Sin JS se ve completo y se envía igual; con tema.js se ve un paso a la vez, con barra de progreso,
   validación por paso con los mensajes del sitio, resumen antes de enviar y mensaje de éxito o de error.
-  La acción la fija el sitio en _config.yml (formulario_accion); vacía, el formulario se construye igual y no envía.
+  La acción la fija el sitio en _config.yml (formulario_accion). Sin acción y con cta_modo whatsapp, tema.js abre WhatsApp con las respuestas escritas
+  (wa_saludo + «paso: respuesta» por línea) y muestra el éxito; mide whatsapp_contact. Sin acción ni WhatsApp, el formulario se construye igual y no envía.
   Parámetros: datos (el bloque formulario del front matter de la página):
     pasos     lista {legend, progreso, corto, ayuda, error, grupos[{tipo: radio|checkbox, name, etiqueta, ayuda, opciones[]}],
               campos[{name, label, tipo: text|email|tel|url|textarea, autocomplete, inputmode, requerido, ayuda, error}]}
@@ -10,7 +11,7 @@
   ubicacion: data-location del envío. Las opciones y textos pueden llevar <span class="pendiente">[dato]</span>.
 {%- endcomment -%}
 {%- assign fd = include.datos -%}
-<form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% endif %} data-location="{{ include.ubicacion }}">
+<form class="formulario" id="formulario" method="post"{% if site.formulario_accion and site.formulario_accion != "" %} action="{{ site.formulario_accion }}"{% elsif site.cta_modo == "whatsapp" and site.whatsapp_numero != "" %} data-wa="{{ site.whatsapp_numero }}" data-wa-saludo="{{ fd.wa_saludo | default: 'Hola, quiero cotizar con Since.' }}"{% endif %} data-location="{{ include.ubicacion }}">
   <div class="formulario__progreso" role="progressbar" aria-label="Avance del formulario" aria-valuemin="1" aria-valuemax="{{ fd.pasos.size }}" aria-valuenow="1" hidden>
     <p class="formulario__paso" aria-live="polite">{{ fd.pasos[0].progreso }}</p>
   </div>

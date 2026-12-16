@@ -170,19 +170,24 @@
   .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
   .bento__t { grid-column: span 3; display: grid; gap: 24px; align-content: space-between; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radio); }
   .bento__t:first-child { grid-column: span 6; grid-row: span 2; }
-  .bento__t:first-child .grupo { zoom: 1.5; justify-self: start; }
+  .bento__t:first-child > .grupo { zoom: 1.5; justify-self: start; }
   .bento__t:first-child h3 { font-size: clamp(26px, 3vw, 38px); }
   .bento__t:nth-child(2), .bento__t:last-child { grid-column: span 6; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .bento__t:last-child { grid-column: 1 / -1; }
   :is(.bento__t:nth-child(2), .bento__t:last-child) .grupo { order: 1; }
-  .bento__t .grupo { justify-self: end; }
+  .bento__t > .grupo { justify-self: end; }
   .bento__t:first-child { background: var(--amarillo); color: var(--negro); --texto-2: #3A3104; }
-  .bento__t:first-child .grupo { --c1: var(--negro); --c2: #6B5A12; --ac: #fff; --fondo: var(--amarillo); }
+  .bento__t:first-child > .grupo { --c1: var(--negro); --c2: #6B5A12; --ac: #fff; --fondo: var(--amarillo); }
   .bento__t:first-child :focus-visible { outline-color: var(--negro); }
+  .bento__caja { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 16px; border-radius: var(--radio-s); background: var(--blanco); color: var(--negro); }
+  .bento__caja .grupo { zoom: .7; justify-self: start; --c1: var(--negro); --c2: var(--plata-d); --ac: var(--amarillo); --fondo: var(--blanco); }
+  .bento__caja p { margin: 0; color: var(--texto-2); }
+  .bento__caja strong { display: block; color: var(--negro); }
+  .bento__caja .boton { grid-column: 1 / -1; justify-self: start; }
   .bento__txt { display: grid; gap: 8px; justify-items: start; }
   .bento__txt p { color: var(--texto-2); }
   .bento__txt .bento__precio { color: inherit; }
-  @media (max-width: 899px) { .bento { grid-template-columns: minmax(0, 1fr); } .bento__t:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); } .bento__t .grupo { order: 0; zoom: .8; } }
+  @media (max-width: 899px) { .bento { grid-template-columns: minmax(0, 1fr); } .bento__t:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); } .bento__t > .grupo { order: 0; zoom: .8; } }
 
 }
 

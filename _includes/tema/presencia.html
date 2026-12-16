@@ -11,21 +11,18 @@
       <p>{{ include.texto }}</p>
     </div>
     <div class="presencia__cuerpo">
-      <div class="mapa" role="img" aria-label="Mapa: rutas desde la sede de Since en Bogotá hacia Quito, Guayaquil y Nezahualcóyotl, en el Estado de México">
+      <div class="mapa" role="img" aria-label="Mapa: rutas desde la sede de Since en Colombia hacia sus agencias en Ecuador y México">
         <svg viewBox="0 0 97.5 70.3" aria-hidden="true" focusable="false">
           <path class="mapa__puntos" d="{% include tema/mapa-puntos.txt %}"/>
           <path class="ruta" pathLength="1" d="M68.5 39.8 Q63.5 39 60.5 48.5"/>
-          <path class="ruta ruta--b" pathLength="1" d="M68.5 39.8 Q58.5 37 57.5 52"/>
           <path class="ruta ruta--c" pathLength="1" d="M68.5 39.8 Q50 10 23 13"/>
           <circle class="pin pin--llega" cx="60.5" cy="48.5" r="1.1"/>
-          <circle class="pin pin--llega" cx="57.5" cy="52" r="1.1"/>
           <circle class="pin pin--llega pin--mex" cx="23" cy="13" r="1.2"/>
           <circle class="pin pin--sede" cx="68.5" cy="39.8" r="1.5"/>
         </svg>
-        <span class="etq etq--bog">Bogotá<small>sede</small></span>
-        <span class="etq etq--uio">Quito</span>
-        <span class="etq etq--gye">Guayaquil</span>
-        <span class="etq etq--mex">Nezahualcóyotl<small>Estado de México</small></span>
+        <span class="etq etq--bog">Colombia<small>sede en Bogotá</small></span>
+        <span class="etq etq--uio">Ecuador</span>
+        <span class="etq etq--mex">México</span>
       </div>
       <div class="paises">
         {%- for p in site.data.paises %}
@@ -47,7 +44,7 @@
     {%- if include.asociado %}
     <div class="asociado aparece">
       <p class="asociado__rotulo">Asociado para el sector salud</p>
-      <h3>Medipro: consultoría comercial e IA para clínicas, IPS y profesionales de la salud</h3>
+      <h3>Medipro: consultoría comercial e IA para {% if site.pais == "mx" %}hospitales, clínicas y consultorios{% else %}clínicas, IPS y profesionales de la salud{% endif %}</h3>
       <p>{{ include.asociado_texto }}</p>
       <a class="boton boton--contorno boton--externo" href="https://medipro.com.co/" rel="noopener" target="_blank" title="Medipro, consultoría comercial para clínicas y profesionales de la salud" data-location="{{ include.ubicacion }}"><span>Conocer Medipro</span></a>
     </div>

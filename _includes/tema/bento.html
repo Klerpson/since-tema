@@ -1,7 +1,9 @@
 {%- comment -%}
   Servicios en tarjetas con su grupo de piezas (prototipo aprobado el 2026-12-10): fondo blanco, tarjetas negras y la primera en amarillo.
   Las dos primeras van anchas y el resto en tres columnas. Cada grupo se arma pieza por pieza al entrar; el texto está completo en el HTML.
-  Parámetros: items (lista {titulo, texto, enlace, url, title, grupo, desde, desde_cop, unidad, precio_pendiente}), titulo, intro, id.
+  Parámetros: items (lista {titulo, texto, enlace, url, title, grupo, desde, desde_cop, unidad, precio_pendiente, caja}), titulo, intro, id.
+    caja (opcional, para la tarjeta ancha): {titulo, texto, boton, mensaje, ubicacion}: una caja blanca con la pieza de IA y un botón de contorno
+    a WhatsApp, para llenar el alto de la primera tarjeta (pedido del documento de Since, 2026-12-16).
 {%- endcomment -%}
 <section class="banda banda--blanca" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila">
@@ -13,6 +15,13 @@
       {%- for s in include.items %}
       <article class="bento__t">
         {% include tema/grupo.html tipo=s.grupo %}
+        {%- if s.caja %}
+        <div class="bento__caja">
+          {% include tema/grupo.html tipo="ia" %}
+          <p><strong>{{ s.caja.titulo }}</strong> {{ s.caja.texto }}</p>
+          {% include tema/boton-cta.html texto=s.caja.boton mensaje=s.caja.mensaje ubicacion=s.caja.ubicacion clase="boton--contorno boton--chico" %}
+        </div>
+        {%- endif %}
         <div class="bento__txt">
           <h3>{{ s.titulo }}</h3>
           <p>{{ s.texto }}</p>

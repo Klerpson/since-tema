@@ -20,7 +20,7 @@
     {%- for p in include.paquetes %}
     <article class="panel" aria-labelledby="t-{{ p.id }}">
       <h3 id="t-{{ p.id }}">{{ p.titulo | default: p.nombre }}</h3>
-      <p class="panel__para">{{ p.para }}</p>
+      {%- if p.para %}<p class="panel__para">{{ p.para }}</p>{% endif %}
       <p class="panel__precio"><b>{% if include.pendiente %}$<span class="pendiente">[dato]</span>{% else %}${% include tema/precio.html cop=p.cop %}{% endif %}</b> {{ include.unidad }}</p>
       <ul class="panel__lista">
         {%- for i in p.incluye %}

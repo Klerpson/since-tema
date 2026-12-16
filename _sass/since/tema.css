@@ -1,4 +1,4 @@
-/* Tema Since v0.10.0 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.11.0 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -314,6 +314,8 @@
   .barra:nth-child(3) i { width: 62%; }
   .barra:nth-child(4) i { width: 46%; }
   .barra:nth-child(5) i { width: 30%; }
+  .tel__venta { justify-self: end; display: grid; place-items: center; inline-size: 56px; aspect-ratio: 1; border-radius: 50%; background: var(--amarillo); box-shadow: 0 0 0 6px rgb(255 195 2 / .25); font-size: 26px; line-height: 1; }
+  .tel__venta b::after { content: "↑"; font-size: 15px; vertical-align: top; }
   @media (min-width: 900px) {
     .escena { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); timeline-scope: --s1, --s2, --s3, --s4; }
     .escena__tel { position: sticky; top: calc(var(--barra) + 24px); align-self: start; }
@@ -429,6 +431,24 @@
         .escena__pantalla:nth-child(3) { animation-timeline: --s3; }
         .escena__pantalla:nth-child(4) { animation-name: ver-4; animation-timeline: --s4; }
       }
+
+      /* Escena que se pinta al bajar: amarillo uno a uno, barras que crecen y signo de ventas */
+      .escena :is(.mini i.m1, .mini:not(.mini--7) i:nth-child(3n+1)) { animation: esc-pinta linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; animation-range: entry calc(20% + sibling-index() * 2%) cover calc(30% + sibling-index() * 1%); }
+      .escena .barra i { transform-origin: left; animation: esc-crece linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
+      .escena .barra:nth-child(1 of .barra) i { animation-name: esc-crece, esc-pinta; }
+      .escena .tel__venta { animation: esc-sale linear both; animation-timeline: view(); animation-range: entry 60% cover 50%; }
+      @media (min-width: 900px) {
+        .escena .escena__pantalla:nth-child(1) :is(.mini i, .barra i, .tel__venta) { animation-timeline: --s1; }
+        .escena .escena__pantalla:nth-child(2) :is(.mini i, .barra i, .tel__venta) { animation-timeline: --s2; }
+        .escena .escena__pantalla:nth-child(3) :is(.mini i, .barra i, .tel__venta) { animation-timeline: --s3; }
+        .escena .escena__pantalla:nth-child(4) :is(.mini i, .barra i, .tel__venta) { animation-timeline: --s4; }
+        .escena :is(.mini i.m1, .mini:not(.mini--7) i:nth-child(3n+1)) { animation-range: cover 20% cover 55%; animation-range: cover calc(14% + sibling-index() * 1.2%) cover calc(22% + sibling-index() * 1.2%); }
+        .escena .barra i { animation-range: cover 22% cover 48%; }
+        .escena .tel__venta { animation-range: cover 40% cover 52%; }
+      }
+      @keyframes esc-pinta { to { background: var(--amarillo); } }
+      @keyframes esc-crece { from { scale: 0 1; } }
+      @keyframes esc-sale { from { opacity: 0; scale: .4; rotate: -25deg; } }
     }
   }
 

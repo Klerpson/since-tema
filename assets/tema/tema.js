@@ -1,6 +1,7 @@
 /* Tema Since: formulario en pasos (tema/formulario.html). Sin este archivo el formulario se ve completo y se envía de forma normal.
    Muestra un paso a la vez, valida cada uno con los mensajes del sitio (data-error), arma el resumen antes de enviar y,
-   si el sitio tiene formulario_accion, envía con fetch y muestra el éxito o el error. Envía una vez el evento formulario_enviado. */
+   si el sitio tiene formulario_accion, envía con fetch y muestra el éxito o el error (evento formulario_enviado). Sin acción y con
+   data-wa (cta_modo whatsapp), abre WhatsApp con las respuestas escritas, muestra el éxito y mide whatsapp_contact. */
 (() => {
 document.querySelectorAll('form.formulario').forEach(f => {
   const g = [...f.querySelectorAll('.formulario__grupo')];
@@ -9,6 +10,7 @@ document.querySelectorAll('form.formulario').forEach(f => {
   const fallo = f.querySelector('.formulario__fallo'), exito = f.nextElementSibling;
   const resumen = f.querySelector('.formulario__resumen'), dl = resumen.querySelector('dl');
   const campos = x => [...x.querySelectorAll('input, textarea')];
+  const valores = x => campos(x).filter(c => c.type === 'checkbox' || c.type === 'radio' ? c.checked : c.value.trim()).map(c => c.value.trim());
   let i = 0;
   const avisar = (x, msg, campo) => {
     const e = x.querySelector('.campo__error');
@@ -26,7 +28,7 @@ document.querySelectorAll('form.formulario').forEach(f => {
   const armar = () => {
     dl.replaceChildren();
     g.slice(0, -1).forEach((x, k) => {
-      const v = campos(x).filter(c => c.type === 'checkbox' || c.type === 'radio' ? c.checked : c.value.trim()).map(c => c.value.trim());
+      const v = valores(x);
       const dt = document.createElement('dt'), dd = document.createElement('dd'), b = document.createElement('button');
       dt.textContent = x.dataset.corto; dd.textContent = v.join(' · ') + ' ';
       b.type = 'button'; b.className = 'flecha'; b.textContent = dl.dataset.cambiar; b.addEventListener('click', () => ir(k, true));
@@ -54,13 +56,23 @@ document.querySelectorAll('form.formulario').forEach(f => {
     e.preventDefault();
     const k = g.findIndex(x => !valido(x));
     if (k > -1) { if (k !== i) { ir(k); valido(g[k]); } return; }
+    const ok = () => {
+      exito.querySelectorAll('[data-campo]').forEach(s => { s.textContent = f.elements[s.dataset.campo].value.trim(); });
+      f.hidden = true; exito.classList.add('formulario__exito--ver'); exito.focus();
+    };
+    if (f.dataset.wa) {
+      const t = [f.dataset.waSaludo, ...g.map(x => x.dataset.corto + ': ' + valores(x).join(', ')).filter(l => !l.endsWith(': '))].join('\n');
+      window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+      ok();
+      if (window.gtag) gtag('event', 'whatsapp_contact', { ubicacion: f.dataset.location, pagina: location.pathname });
+      return;
+    }
     if (!f.getAttribute('action')) return;
     fallo.hidden = true;
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
       .then(r => {
         if (!r.ok) throw 0;
-        exito.querySelectorAll('[data-campo]').forEach(s => { s.textContent = f.elements[s.dataset.campo].value.trim(); });
-        f.hidden = true; exito.classList.add('formulario__exito--ver'); exito.focus();
+        ok();
         if (window.gtag) gtag('event', 'formulario_enviado', { ubicacion: f.dataset.location, pagina: location.pathname });
       })
       .catch(() => { fallo.hidden = false; });

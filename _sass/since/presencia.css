@@ -16,7 +16,6 @@
   .etq small { display: block; color: var(--texto-d); font-size: 12px; font-weight: 400; text-align: center; }
   .etq--bog { left: 70.3%; top: 56.6%; translate: 10px -50%; }
   .etq--uio { left: 62.1%; top: 69%; translate: calc(-100% - 8px) -50%; }
-  .etq--gye { left: 59%; top: 74%; translate: -50% 8px; }
   .etq--mex { left: 23.6%; top: 18.5%; translate: -50% 8px; }
   .paises { display: grid; gap: clamp(28px, 3.5vw, 44px); }
   .pais { display: grid; gap: 8px; justify-items: start; }
@@ -38,7 +37,6 @@
     @supports (animation-timeline: view()) {
       .mapa { view-timeline: --mapa block; }
       .ruta { stroke-dasharray: 1; animation: dibujar-ruta linear both; animation-timeline: --mapa; animation-range: cover 12% cover 42%; }
-      .ruta--b { animation-range: cover 16% cover 46%; }
       .ruta--c { animation-range: cover 20% cover 52%; }
       .pin--llega { transform-box: fill-box; transform-origin: center; animation: brotar linear both; animation-timeline: --mapa; animation-range: cover 36% cover 46%; }
       .pin--mex { animation-range: cover 46% cover 54%; }
