@@ -1,4 +1,4 @@
-/* Tema Since v0.8.1, compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.9.0 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -116,7 +116,7 @@
   .dif__item p { max-width: 30ch; color: var(--texto-2); font-size: 18px; }
 
   /* Servicios: lista editorial abierta, sin rayas (21st 37530) */
-  .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 48px clamp(28px, 4vw, 64px); }
+  .srv__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
   .columnas .srv__lista { grid-template-columns: minmax(0, 1fr); }
   .srv__item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 12px; align-content: start; }
   .srv__n { padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--texto-2); }
@@ -125,7 +125,7 @@
   .srv__precio { color: var(--negro); }
 
   /* Tarjetas (21st casestudy-5 2201): casos, canales y razones; con .cas__enlace toda la tarjeta es enlace */
-  .cas__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 20px; }
+  .cas__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .cas__tarjeta { position: relative; display: grid; gap: 18px; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
   /* Caso con foto: sin caja; la foto ocupa el ancho y el texto se monta sobre su borde */
   .cas__tarjeta--foto { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; padding: 0; background: none; box-shadow: none; }
@@ -165,9 +165,6 @@
     .pasos:not(.pasos--despues) .paso { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
     .pasos:not(.pasos--despues) .paso__num { grid-row: auto; }
     .pasos:not(.pasos--despues) .paso:not(:last-child)::after { content: ""; position: absolute; inset: 28px -20px auto 64px; border-top: 1.5px dashed var(--plata-d); }
-    /* Cinco pasos o más: filas de tres, para que el texto no quede en columnas angostas */
-    .pasos:not(.pasos--despues):has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; }
-    .pasos:not(.pasos--despues):has(> :nth-child(5)) .paso:nth-child(3n)::after { content: none; }
   }
 
   /* Dos columnas con la cabecera fija a la izquierda; filas separadas por línea */
@@ -176,8 +173,6 @@
   .filas { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--plata-d); }
   .filas__item { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--plata-d); }
   .filas__item p { color: var(--texto-2); max-width: 68ch; }
-  /* Tres bloques o más en columnas: rejilla de hasta tres, para que no queden dos arriba y uno solo abajo */
-  @media (min-width: 861px) { .columnas:has(> .pila ~ .pila ~ .pila) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); } }
   @media (max-width: 860px) { .columnas { grid-template-columns: minmax(0, 1fr); } .columnas__fija { position: static; } }
   /* FAQ siempre visible: tarjetas en dos columnas que se acomodan por altura; la primera, negra */
   .faq { display: grid; gap: 36px; }
@@ -305,8 +300,8 @@
   .pie__rejilla { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   .pie :is(p, a) { color: var(--texto-d); font-size: 15px; }
   .pie__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; }
-  .pie__titulo a { font-weight: 700; color: var(--blanco-d); }
   .pie__lista a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+  .pie__titulo a { font-weight: 700; color: var(--blanco-d); }
   .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--linea); }
   .selector { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .selector ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 4px; list-style: none; border-radius: 99px; background: var(--negro-2); }
@@ -338,15 +333,15 @@
     /* Al llegar por un ancla (#paquetes), el H2 se subraya una vez */
     :target .cabeza h2 { background: linear-gradient(var(--plata-d) 0 0) 0 100% / 100% 3px no-repeat; animation: subrayar .3s var(--curva); }
 
-    /* Un solo gesto en todo el sitio: cada bloque entra una vez (opacity y 14 px) cuando aparece en pantalla, con su propio tiempo
-       (movimiento.js); los hermanos que entran juntos se escalonan 80 ms. Nada queda atado al scroll: ni bloques a media opacidad
-       al detenerse ni columnas fijas que se quedan a medias (pedido del 2026-12-15). */
-    .aparece:is(.espera, .visto) { animation: aparecer .55s var(--curva) both; animation-delay: calc((min(sibling-index(), 4) - 1) * 80ms); }
-    /* El número del paso se rellena cuando su paso ya entró (21st 50298) */
-    .paso:is(.espera, .visto) .paso__num { animation: llenar .4s var(--curva) .35s both; }
-    .espera, .espera * { animation-play-state: paused; }
-
     @supports (animation-timeline: view()) {
+      /* Un solo gesto en todo el sitio: cada bloque entra una vez (opacity y 14 px) en el primer tercio de su entrada */
+      .aparece { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+      /* Una columna fija (sticky) no se anima: su vista se corre al quedar pegada y el texto se quedaba a media opacidad. */
+      .columnas__fija.aparece { animation: none; }
+      /* El número del paso se rellena al cruzar el centro de la pantalla (21st 50298) */
+      .paso__num { animation: llenar linear both; animation-timeline: view(); animation-range: cover 40% cover 50%; }
+      /* La línea del pie se dibuja al entrar */
+
       @media (min-width: 900px) {
         /* Escena: cada pantalla se enciende mientras su paso cruza el centro */
         .escena__pantalla { animation: ver linear both; animation-range: cover 30% cover 70%; }

@@ -6,7 +6,6 @@
     titulo, intro, id   cabecera de la sección.
     de, por   reemplazo en las respuestas (por ejemplo %ads% por un precio calculado con tema/precio.html).
     clase     clase extra de la banda.
-    pieza     tipo de tema/grupo.html bajo el título fijo (ia: pregunta y respuesta), para que la columna no quede solo con texto.
     json      true: emite el JSON-LD de FAQPage con las mismas preguntas (texto plano). Solo si la página no tiene ya otro FAQPage.
 {%- endcomment -%}
 {%- assign faq_items = include.items | default: page.faq -%}
@@ -15,7 +14,6 @@
     <div class="cabeza columnas__fija aparece">
       <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
       {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
-      {%- if include.pieza %}{% include tema/grupo.html tipo=include.pieza %}{% endif %}
     </div>
     <div class="faq">
       {%- for q in faq_items %}

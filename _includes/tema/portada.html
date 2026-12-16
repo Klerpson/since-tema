@@ -1,16 +1,13 @@
 {%- comment -%}
-  Portada con piezas (prototipo aprobado el 2026-12-10; referencia: plantilla Pixel Point Agency de 21st, rehecha en CSS sin Rive ni canvas).
+  Portada con escena de piezas (prototipo aprobado el 2026-12-10; referencia: plantilla Pixel Point Agency de 21st, rehecha en CSS sin Rive ni canvas).
   El hero convierte como tema/hero.html (H1 con la keyword y marcador, diferencial, un solo sólido y microgarantía). A la derecha, una mesa con
-  cuatro grupos de piezas, uno por servicio. Debajo, dos frases, cada una en su columna junto a su gráfico: frase_1 (el problema) con los
-  cuatro grupos separados y frase_2 (un solo equipo) con los grupos juntos en un marco amarillo y el isotipo de Since armándose encima.
-  v0.7.1: sin escena fija de 330vh. Ningún texto comparte espacio con el hero ni con las piezas en ningún momento de la animación,
-  así que un navegador que se atrasa al subir (Safari) ya no puede mostrar las frases encima del H1.
-  v0.8.0: la mesa se arma al cargar y cada frase se anima una sola vez al entrar en pantalla (movimiento.js), sin atarse al scroll.
-  Todo el texto está en el HTML. Sin soporte de animation-timeline o con «reducir movimiento», todo queda quieto en su estado final.
+  cuatro grupos de piezas, uno por servicio. Al bajar, cada pieza se suelta por la pantalla (frase_1: el problema) y todas vuelven a formar
+  las figuras mientras el isotipo de Since se arma sobre el marco (frase_2: un solo equipo).
+  Todo el texto está en el HTML. Sin soporte de animation-timeline o con «reducir movimiento», es un hero quieto y las frases van debajo.
   Parámetros: h1, h1_marca, texto, boton, mensaje, ubicacion, garantia, frase_1, frase_2, frase_2_marca, secundario, secundario_url, secundario_ubicacion.
 {%- endcomment -%}
 <section class="portada" aria-labelledby="h1">
-  <div class="portada__hero">
+  <div class="portada__fija">
     <div class="hero__texto portada__texto">
       <h1 id="h1">{{ include.h1 }}{% if include.h1_marca %} <mark class="marca">{{ include.h1_marca }}</mark>{% endif %}</h1>
       <p>{{ include.texto }}</p>
@@ -27,28 +24,10 @@
       {% include tema/grupo.html tipo="pauta" %}
       {% include tema/grupo.html tipo="seo" %}
       {% include tema/grupo.html tipo="web" %}
+      {% include tema/sello.html chispas=8 %}
     </div>
-  </div>
-  <div class="portada__frases">
-    <div class="frase frase--sueltos">
-      <div class="frase__piezas">
-        {% include tema/grupo.html tipo="redes" %}
-        {% include tema/grupo.html tipo="pauta" %}
-        {% include tema/grupo.html tipo="seo" %}
-        {% include tema/grupo.html tipo="web" %}
-      </div>
+    <div class="portada__frases">
       <p>{{ include.frase_1 }}</p>
-    </div>
-    <div class="frase frase--equipo">
-      <div class="frase__piezas">
-        <div class="mesa">
-          {% include tema/grupo.html tipo="redes" %}
-          {% include tema/grupo.html tipo="pauta" %}
-          {% include tema/grupo.html tipo="seo" %}
-          {% include tema/grupo.html tipo="web" %}
-          {% include tema/sello.html chispas=0 %}
-        </div>
-      </div>
       <p>{{ include.frase_2 }}{% if include.frase_2_marca %} <span class="portada__marca">{{ include.frase_2_marca }}</span>{% endif %}</p>
     </div>
   </div>

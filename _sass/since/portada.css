@@ -3,28 +3,14 @@
 
 @layer componentes {
   /* Portada (plantilla Pixel Point Agency, rehecha en CSS): hero oscuro y una mesa con un grupo de piezas por servicio */
-  .portada__hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px clamp(32px, 6vw, 80px); padding: clamp(40px, 5vw, 72px) max(5vw, 16px, calc((100% - 1180px) / 2)) var(--esp); }
+  .portada__fija { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px clamp(32px, 6vw, 80px); padding: clamp(40px, 5vw, 72px) max(5vw, 16px, calc((100% - 1180px) / 2)) var(--esp); }
   .portada__texto > p:not(.cta__garantia) { font-size: clamp(18px, 2vw, 21px); color: var(--texto-2); max-width: 46ch; }
   :is(.portada .marca, .portada__marca) { background: none; color: var(--amarillo); }
   .mesa { --z: 1; position: relative; display: grid; grid-template-columns: repeat(2, 160px); gap: 28px; padding: 44px 32px 32px; border: 2px solid; border-radius: 28px; color: var(--plata-d); }
   .mesa::before { content: ""; position: absolute; left: 20px; top: 16px; width: 44px; height: 10px; background: radial-gradient(circle, currentColor 4px, #0000 4.5px) 0 0 / 15px 10px; }
-  @media (max-width: 999px) { .portada__hero { grid-template-columns: minmax(0, 1fr); } .mesa { --z: .62; zoom: .62; justify-self: center; } }
-  /* Por debajo de 1000 px la mesa del hero ya muestra los cuatro grupos: las frases van solo con su texto, así la figura sale una vez. */
-  @media (max-width: 999px) { .portada .frase .frase__piezas { display: none; } .portada__frases { gap: 12px; } }
-  /* Frases debajo del hero: cada una en su columna junto a su gráfico, así el texto nunca comparte espacio con las piezas */
-  .portada { overflow-x: clip; }
-  .portada__frases { display: grid; gap: var(--esp); padding: 0 max(5vw, 16px, calc((100% - 1180px) / 2)) var(--esp); }
-  .frase { --k: .25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px clamp(32px, 6vw, 80px); }
-  .frase--equipo { flex-direction: row-reverse; }
-  .frase > p { flex: 1 1 18ch; max-width: 24ch; font-size: clamp(22px, 3vw, 40px); font-weight: 700; line-height: 1.15; }
-  .frase__piezas { flex: none; padding: 40px 24px 24px; overflow: clip; }
-  .frase--sueltos .frase__piezas { display: grid; grid-template-columns: repeat(2, auto); gap: 40px 56px; zoom: .55; }
-  .frase--sueltos .grupo { translate: var(--x) var(--y); rotate: var(--r); }
-  .frase--sueltos .grupo:nth-child(1) { --x: -12px; --y: 8px; --r: -10deg; --jx: 48px; --jy: 40px; }
-  .frase--sueltos .grupo:nth-child(2) { --x: 10px; --y: -10px; --r: 8deg; --jx: -48px; --jy: 40px; }
-  .frase--sueltos .grupo:nth-child(3) { --x: -8px; --y: 12px; --r: 12deg; --jx: 48px; --jy: -40px; }
-  .frase--sueltos .grupo:nth-child(4) { --x: 14px; --y: -6px; --r: -6deg; --jx: -48px; --jy: -40px; }
-  .frase--equipo .mesa { --z: .6; zoom: .6; color: var(--amarillo); }
+  .portada__frases { grid-column: 1 / -1; display: grid; gap: 8px; font-size: clamp(22px, 3vw, 40px); font-weight: 700; line-height: 1.15; }
+  .portada__frases p { max-width: 24ch; }
+  @media (max-width: 999px) { .portada__fija { grid-template-columns: minmax(0, 1fr); } .mesa { --z: .62; zoom: .62; justify-self: center; } }
 
   /* Grupos de piezas: --c1 principal, --c2 secundario, --ac acento y --fondo para los huecos */
   .grupo { --c1: var(--blanco-d); --c2: var(--plata-d); --ac: var(--amarillo); --fondo: var(--negro); position: relative; width: 160px; height: 160px; }
@@ -145,63 +131,97 @@
 
 @layer movimiento {
   @media (prefers-reduced-motion: no-preference) {
-    /* Cada animación corre una sola vez, con su propio tiempo (movimiento.js marca .espera y luego .visto); nada queda atado al scroll,
-       así que nada se queda a medias si se deja de bajar ni se desarma al subir (pedido del 2026-12-15). El texto del hero nunca se mueve. */
-
-    /* Hero: la mesa se arma al cargar, un grupo tras otro; sus acentos laten unas veces y se quedan quietos */
-    .portada__hero .mesa .grupo > i { animation: armar .5s var(--curva) both; animation-delay: calc(var(--g, 0) * 160ms + min(sibling-index(), 9) * 40ms + 200ms); }
-    .portada__hero .mesa .grupo--pauta { --g: 1; }
-    .portada__hero .mesa .grupo--seo { --g: 2; }
-    .portada__hero .mesa .grupo--web { --g: 3; }
-    .portada__hero .mesa :is(.gp-corazon, .gp-diana, .gp-pin) { animation: armar .5s var(--curva) both, latir 1.4s var(--vaiven) 2.2s 6 alternate; }
+    /* Mesa de la portada: los acentos laten despacio */
+    .mesa :is(.gp-corazon, .gp-diana, .gp-pin, .gp-bloque) { animation: latir 2.8s var(--vaiven) infinite alternate; }
     /* Hero de servicio: la pantalla se arma al cargar, pieza por pieza */
     .hero__pantalla .mk > i { animation: armar .6s var(--curva) both; animation-delay: calc(sibling-index() * 120ms + 150ms); }
-
-    /* Frases de la portada: los grupos se separan (el problema) y el isotipo se arma sobre el marco amarillo (un solo equipo), una vez */
-    .frase:is(.espera, .visto) > p { animation: aparecer .6s var(--curva) .15s both; }
-    .frase--sueltos:is(.espera, .visto) .grupo { animation: separar .9s var(--curva) .2s both; }
-    .frase--equipo:is(.espera, .visto) .sello__a { animation: llegar-a .7s var(--curva) .3s both; }
-    .frase--equipo:is(.espera, .visto) .sello__b { animation: llegar-b .7s var(--curva) .3s both; }
-    .frase--equipo:is(.espera, .visto) .sello { animation: encender .7s var(--curva) .9s both; }
-
-    /* Piezas fuera de la portada (secciones, cifras y pantallas de ejemplo): se arman pieza por pieza al entrar */
-    :is(.grupo, .mk, .dif__pieza):is(.espera, .visto) > i { animation: armar .5s var(--curva) both; animation-delay: calc(min(sibling-index(), 9) * 55ms); }
-    .mk:is(.espera, .visto) > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
-    .dif__pieza--matriz:is(.espera, .visto) > i { animation: llenar-puntos .9s var(--curva) both; }
-    .dif__pieza--anios:is(.espera, .visto) > i { animation-name: crecer; }
-
-    /* Tarjetas de servicios: entran una tras otra */
-    .bento__t:is(.espera, .visto) { animation: aparecer .55s var(--curva) both; animation-delay: calc((min(sibling-index(), 5) - 1) * 70ms); }
-
-    /* Cursor: llega al botón de cotizar y hace clic una vez */
-    .cursor:is(.espera, .visto) { animation: apuntar 1.1s var(--curva) .2s both; }
-
-    /* Cierre: el isotipo se arma con sus chispas sobre la caja y el botón responde una vez */
-    .cie__caja:has(> .sello) { --k: .45; }
-    .cie__caja:is(.espera, .visto) > .sello > .chispa { display: block; animation: chispa .9s var(--curva) both; animation-delay: calc(min(sibling-index(), 9) * 30ms); }
-    .cie__caja:is(.espera, .visto) > .sello > .sello__a { animation: llegar-a .7s var(--curva) .2s both; }
-    .cie__caja:is(.espera, .visto) > .sello > .sello__b { animation: llegar-b .7s var(--curva) .2s both; }
-    .cie__caja:is(.espera, .visto) > .sello { animation: encender .7s var(--curva) .8s both; }
-    .cie__caja:is(.espera, .visto) .boton { animation: llamar .45s var(--curva) 1.1s both; }
-    .chispa:nth-child(3) { --cx: -38vw; --cy: 12svh; --cr: 60deg; }
-    .chispa:nth-child(4) { --cx: 36vw; --cy: 20svh; --cr: -45deg; }
-    .chispa:nth-child(5) { --cx: -20vw; --cy: 48svh; --cr: 90deg; }
-    .chispa:nth-child(6) { --cx: 24vw; --cy: 54svh; --cr: 30deg; }
-    .chispa:nth-child(7) { --cx: -42vw; --cy: 38svh; --cr: -70deg; }
-    .chispa:nth-child(8) { --cx: 12vw; --cy: 30svh; --cr: 120deg; }
-
-    /* Mientras espera, todo queda en su primer cuadro */
-    .espera, .espera * { animation-play-state: paused; }
+    @supports (animation-timeline: view()) {
+      /* Portada: la mesa va al centro, los grupos se separan (el problema) y vuelven a juntarse (un solo equipo).
+         Desde 1000 px la mesa empieza a la derecha; en celular aparece al bajar. Todo el texto sigue en el HTML. */
+      .portada { --ox: min(23vw, 300px); --oy: 0px; --o0: 1; view-timeline: --portada block; view-timeline-inset: var(--barra) 0; height: 330vh; }
+      .portada__fija { position: sticky; top: var(--barra); height: calc(100svh - var(--barra)); padding-block: 0; overflow: clip; }
+      .portada__texto { position: relative; z-index: 1; animation: salir linear both; animation-timeline: --portada; animation-range: contain 0% contain 14%; }
+      .mesa { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; animation: centrar linear both, marco linear both, bajar linear both; animation-timeline: --portada; animation-range: contain 4% contain 24%, contain 0% contain 100%, contain 76% contain 92%; }
+      /* Cada pieza se suelta por su cuenta: el lado de su grupo (--gx, --gy) más un desvío propio (--px, --py, --pr), en tres tandas */
+      .mesa .grupo > i { --e: 0%; animation: soltar linear both; animation-timeline: --portada; animation-range: contain calc(var(--a0) + var(--e)) contain calc(88% + var(--e)); }
+      .mesa .grupo > i:nth-child(3n+2) { --e: 3%; }
+      .mesa .grupo > i:nth-child(3n) { --e: 6%; }
+      .mesa .grupo { --a0: 20%; --j: 1; --gx: -26vw; --gy: -20svh; }
+      .mesa :is(.grupo--pauta, .grupo--web) { --gx: 26vw; }
+      .mesa :is(.grupo--seo, .grupo--web) { --gy: 20svh; }
+      .grupo > i:nth-child(1) { --px: -6vw; --py: -8svh; --pr: -20deg; }
+      .grupo > i:nth-child(2) { --px: 9vw; --py: -4svh; --pr: 25deg; }
+      .grupo > i:nth-child(3) { --px: -3vw; --py: 11svh; --pr: -35deg; }
+      .grupo > i:nth-child(4) { --px: 12vw; --py: 7svh; --pr: 15deg; }
+      .grupo > i:nth-child(5) { --px: -11vw; --py: 2svh; --pr: 40deg; }
+      .grupo > i:nth-child(6) { --px: 4vw; --py: -12svh; --pr: -15deg; }
+      .grupo > i:nth-child(7) { --px: -8vw; --py: 13svh; --pr: 30deg; }
+      .grupo > i:nth-child(8) { --px: 10vw; --py: -10svh; --pr: -40deg; }
+      .grupo > i:nth-child(9) { --px: 1vw; --py: 5svh; --pr: 20deg; }
+      /* El isotipo se arma sobre el marco con las chispas que vuelan hacia él */
+      .sello__a { animation: llegar-a linear both; animation-timeline: --portada; animation-range: contain 58% contain 86%; }
+      .sello__b { animation: llegar-b linear both; animation-timeline: --portada; animation-range: contain 58% contain 86%; }
+      .sello { animation: encender linear both; animation-timeline: --portada; animation-range: contain 80% contain 90%; }
+      .cie__caja > .sello { animation-timeline: --cierre; animation-range: cover 40% cover 52%; }
+      .sello > .chispa { display: block; animation: chispa linear both; animation-timeline: --portada; animation-range: contain 24% contain 86%; }
+      .chispa:nth-child(3) { --cx: -38vw; --cy: 12svh; --cr: 60deg; }
+      .chispa:nth-child(4) { --cx: 36vw; --cy: 20svh; --cr: -45deg; }
+      .chispa:nth-child(5) { --cx: -20vw; --cy: 48svh; --cr: 90deg; }
+      .chispa:nth-child(6) { --cx: 24vw; --cy: 54svh; --cr: 30deg; }
+      .chispa:nth-child(7) { --cx: -42vw; --cy: 38svh; --cr: -70deg; }
+      .chispa:nth-child(8) { --cx: 12vw; --cy: 30svh; --cr: 120deg; }
+      .chispa:nth-child(9) { --cx: -8vw; --cy: 62svh; --cr: -30deg; }
+      .chispa:nth-child(10) { --cx: 40vw; --cy: 44svh; --cr: 75deg; }
+      /* Cierre: el isotipo se arma con sus chispas sobre la caja y el botón de cotizar responde una vez */
+      .cie__caja:has(> .sello) { --k: .45; view-timeline: --cierre block; }
+      .cie__caja > .sello :is(.sello__a, .sello__b, .chispa) { animation-timeline: --cierre; animation-range: entry 10% cover 48%; }
+      .cie__caja:has(> .sello) .boton { animation: llamar linear both; animation-timeline: --cierre; animation-range: cover 46% cover 58%; }
+      /* El cursor llega al botón de cotizar y hace clic */
+      .cursor { animation: apuntar linear both; animation-timeline: view(); animation-range: entry 60% cover 55%; }
+      .portada__frases { position: absolute; inset: 0; place-content: center; justify-items: center; text-align: center; padding: 0 16px; pointer-events: none; }
+      .portada__frases p { grid-area: 1 / 1; animation: frase linear both; animation-timeline: --portada; animation-range: contain 30% contain 62%; }
+      .portada__frases p:last-child { grid-area: auto; position: absolute; inset: 9svh 16px auto; margin-inline: auto; animation-name: quedar; animation-range: contain 70% contain 88%; }
+      @media (max-width: 999px) {
+        .portada { --ox: 0px; --oy: 18svh; --o0: 0; }
+        .mesa .grupo { --a0: 28%; --j: .6; --gx: -20vw; --gy: -26svh; }
+        .mesa :is(.grupo--pauta, .grupo--web) { --gx: 20vw; }
+        .mesa :is(.grupo--seo, .grupo--web) { --gy: 24svh; }
+        .portada__frases p:last-child { top: 6svh; }
+        /* En celular la mesa aparece cuando el texto ya salió, para que nunca quede debajo de él */
+        .portada__texto { animation-range: contain 0% contain 10%; }
+        .mesa { animation-range: contain 14% contain 28%, contain 0% contain 100%, contain 76% contain 92%; }
+      }
+      /* Pantallas de ejemplo: las piezas se arman y la línea de clics se traza al entrar */
+      .mk > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+      .mk > i:nth-child(2) { animation-range: entry 35% cover 45%; }
+      .mk > i:nth-child(3) { animation-range: entry 50% cover 50%; }
+      .mk > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
+      /* Cifras: los puntos se llenan de abajo arriba y las barras crecen al entrar */
+      .dif__pieza--matriz > i { animation: llenar linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+      .dif__pieza--anios > i { animation: crecer linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+      /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
+      .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      :is(.bento, .dif) .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+      :is(.bento, .dif) .grupo > i:nth-child(2) { animation-range: entry 45% cover 42%; }
+      :is(.bento, .dif) .grupo > i:nth-child(3) { animation-range: entry 60% cover 46%; }
+      :is(.bento, .dif) .grupo > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
+    }
   }
-  @keyframes separar { from { translate: var(--jx) var(--jy); rotate: 0deg; } }
-  @keyframes llegar-a { from { opacity: 0; transform: translate(calc(-30vw * var(--k, 1) / var(--z, 1)), calc(-14svh * var(--k, 1) / var(--z, 1))) rotate(-120deg); } }
-  @keyframes llegar-b { from { opacity: 0; transform: translate(calc(30vw * var(--k, 1) / var(--z, 1)), calc(14svh * var(--k, 1) / var(--z, 1))) rotate(120deg); } }
-  @keyframes chispa { 0% { opacity: 0; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) scale(0); } 30% { opacity: 1; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1) * .6), calc(var(--cy) * var(--k, 1) / var(--z, 1) * .6)) rotate(var(--cr)); } 100% { opacity: 0; transform: scale(.3); } }
+  @keyframes salir { to { opacity: 0; translate: 0 -32px; } }
+  @keyframes centrar { from { translate: calc(var(--ox) / var(--z)) calc(var(--oy) / var(--z)); opacity: var(--o0); animation-timing-function: var(--vaiven); } }
+  @keyframes bajar { 0% { animation-timing-function: var(--vaiven); } to { transform: translateY(12svh) scale(.8); } }
+  @keyframes marco { 0%, 22% { color: var(--plata-d); } 32%, 80% { color: #0000; } 92%, 100% { color: var(--amarillo); } }
+  @keyframes soltar { 0%, 100% { transform: none; animation-timing-function: var(--vaiven); } 40%, 56% { transform: translate(calc((var(--gx) + var(--px) * var(--j)) / var(--z)), calc((var(--gy) + var(--py) * var(--j)) / var(--z))) rotate(var(--pr)); animation-timing-function: var(--vaiven); } }
+  @keyframes llegar-a { from { opacity: 0; transform: translate(calc(-30vw * var(--k, 1) / var(--z, 1)), calc(-14svh * var(--k, 1) / var(--z, 1))) rotate(-120deg); animation-timing-function: var(--vaiven); } }
+  @keyframes llegar-b { from { opacity: 0; transform: translate(calc(30vw * var(--k, 1) / var(--z, 1)), calc(14svh * var(--k, 1) / var(--z, 1))) rotate(120deg); animation-timing-function: var(--vaiven); } }
+  @keyframes chispa { 0% { opacity: 0; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) scale(0); } 15%, 60% { opacity: 1; transform: translate(calc(var(--cx) * var(--k, 1) / var(--z, 1)), calc(var(--cy) * var(--k, 1) / var(--z, 1))) rotate(var(--cr)); animation-timing-function: var(--vaiven); } 100% { opacity: 0; transform: scale(.3); } }
   @keyframes encender { from { box-shadow: 0 0 0 0 #0000; } 60% { box-shadow: 0 0 0 18px color-mix(in srgb, var(--amarillo) 45%, transparent); } }
   @keyframes llamar { 50% { scale: 1.06; } }
-  @keyframes apuntar { 0% { opacity: 0; transform: translate(90px, 70px) rotate(-14deg); } 70% { opacity: 1; transform: none; } 82% { scale: .82; } }
+  @keyframes apuntar { 0% { opacity: 0; transform: translate(90px, 70px) rotate(-14deg); animation-timing-function: var(--vaiven); } 70% { opacity: 1; transform: none; } 82% { scale: .82; } }
+  @keyframes frase { 0% { opacity: 0; translate: 0 16px; animation-timing-function: var(--curva); } 25%, 75% { opacity: 1; translate: none; animation-timing-function: var(--curva); } 100% { opacity: 0; translate: 0 -16px; } }
+  @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
   @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }
-  @keyframes llenar-puntos { from { clip-path: inset(100% 0 0); } }
+  @keyframes llenar { from { clip-path: inset(100% 0 0); } }
   @keyframes crecer { from { scale: 1 0; } }
   @keyframes trazar { from { scale: 0 1; } }
   @keyframes latir { to { scale: 1.08; } }

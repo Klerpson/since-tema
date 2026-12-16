@@ -1,9 +1,7 @@
 {%- comment -%}
   Casos en tarjetas (referencia 21st: Bento Grid casestudy-5 2201): toda la tarjeta es enlace cuando trae url. Solo casos documentados en la ficha.
-  Parámetros: items (lista {etiqueta, titulo, texto, url, externo, enlace, ubicacion, imagen, alt, title, pantalla}), titulo, intro, id, clase, pie (HTML bajo las tarjetas).
+  Parámetros: items (lista {etiqueta, titulo, texto, url, externo, enlace, ubicacion, imagen, alt, title}), titulo, intro, id, clase, pie (HTML bajo las tarjetas).
   imagen: captura real (con alt y title); la tarjeta pasa a dos columnas desde 820 px.
-  pantalla: tipo de tema/pantalla.html (plan, redes, anuncios, seo, web) arriba de la tarjeta, cuando el caso o la guía no tiene foto real;
-  ilustra el servicio, nunca resultados. Con cuatro tarjetas, la rejilla va de 2 en 2.
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
   <div class="ancho pila aparece">
@@ -11,7 +9,6 @@
     <div class="cas__rejilla">
       {%- for c in include.items %}
       <article class="cas__tarjeta{% if c.imagen %} cas__tarjeta--foto{% endif %}">
-        {%- if c.pantalla and c.imagen == nil %}{% include tema/pantalla.html tipo=c.pantalla %}{% endif %}
         <div class="cas__texto">
           <span class="cas__etiqueta">{{ c.etiqueta }}</span>
           <h3>{{ c.titulo }}</h3>
