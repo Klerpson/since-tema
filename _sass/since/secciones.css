@@ -1,15 +1,21 @@
 /* Piezas que acompañan las secciones largas de servicios, home y páginas internas (pedido de Juli del 2026-12-15: menos bloques de solo texto).
-   Lo pide la página con css: [portada, secciones]. Usa las piezas de portada.css; tope propio: 1 KB con gzip. */
+   Lo pide la página con css: [portada, secciones]. Usa las piezas de portada.css; tope propio: 1,5 KB con gzip (con el mapa de país de tema/mapa.html). */
 
 @layer componentes {
   /* En fondo claro las piezas van en negro */
-  :is(.columnas__fija, .cabeza) > .grupo { --c1: var(--negro); --fondo: var(--blanco); }
+  :is(.columnas__fija, .cabeza, .filas__item) > .grupo { --c1: var(--negro); --fondo: var(--blanco); }
+  .banda--plata :is(.columnas__fija, .cabeza, .filas__item) > .grupo { --fondo: var(--plata-xl); }
+  /* Filas con la pieza de su servicio a la izquierda: cada servicio se arma junto a su texto al bajar */
+  .filas__item:has(> .grupo) { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(16px, 3vw, 32px); }
+  .filas__item > .grupo { zoom: .7; }
+  .filas__item:has(> .grupo) > div { display: grid; gap: 8px; }
+  @media (max-width: 560px) { .filas__item > .grupo { zoom: .5; } }
   .columnas__fija > :is(.grupo, .mk) { margin-top: 24px; }
   /* Título con pieza al lado: el texto a la izquierda y la pieza centrada a la derecha */
   @media (min-width: 900px) {
-    .cabeza:not(.columnas__fija):has(> :is(.grupo, .mk)) { max-width: none; grid-template-columns: minmax(0, 760px) auto; justify-content: space-between; column-gap: 48px; }
-    .cabeza:not(.columnas__fija):has(> :is(.grupo, .mk)) > * { grid-column: 1; }
-    .cabeza:not(.columnas__fija) > :is(.grupo, .mk) { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
+    .cabeza:not(.columnas__fija):has(> :is(.grupo, .mk, .mapa-pais)) { max-width: none; grid-template-columns: minmax(0, 760px) auto; justify-content: space-between; column-gap: 48px; }
+    .cabeza:not(.columnas__fija):has(> :is(.grupo, .mk, .mapa-pais)) > * { grid-column: 1; }
+    .cabeza:not(.columnas__fija) > :is(.grupo, .mk, .mapa-pais) { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
   }
   .cabeza--centro > :is(.grupo, .mk) { justify-self: center; }
   /* Agente de IA: mensaje, respuesta y chispa */
@@ -23,4 +29,28 @@
   .gp-tinta { top: 96px; left: 8px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--fondo); background: var(--c1); }
   .gp-tinta:nth-child(3) { left: 54px; background: var(--c2); }
   .gp-tinta:nth-child(4) { left: 100px; background: var(--ac); }
+  /* Mapa de un país con sus ciudades (tema/mapa.html), en fondo claro */
+  .mapa-pais { justify-self: center; width: min(100%, 24rem); }
+  .cabeza > .mapa-pais { width: min(100%, 22rem); }
+  @media (max-width: 899px) { .mapa-pais, .cabeza > .mapa-pais { width: min(86%, 19rem); } }
+  .mapa-pais svg { display: block; width: 100%; height: auto; mask-image: radial-gradient(closest-side, #000 72%, #0000); }
+  .mapa-pais .mapa__puntos { fill: none; stroke: color-mix(in srgb, var(--negro) 9%, transparent); stroke-width: .62; stroke-linecap: round; }
+  .mapa-pais .mapa__puntos--pais { stroke: color-mix(in srgb, var(--negro) 42%, transparent); }
+  .mapa-pais .pin { fill: var(--amarillo); stroke: var(--negro); stroke-width: .16; transform-box: fill-box; transform-origin: center; }
+  .mapa-pais .pin--sede { fill: var(--negro); stroke: var(--amarillo); stroke-width: .3; }
+}
+
+@layer movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Los pines brotan uno tras otro mientras el mapa entra: la sede primero y las ciudades en tres tandas */
+      .mapa-pais { view-timeline: --mapa block; }
+      .mapa-pais .pin { animation: brotar-pin linear both; animation-timeline: --mapa; animation-range: entry 40% cover 42%; }
+      .mapa-pais .pin:nth-of-type(3n+2) { animation-range: entry 55% cover 46%; }
+      .mapa-pais .pin:nth-of-type(3n) { animation-range: entry 70% cover 50%; }
+      .mapa-pais .pin.pin--sede { animation-name: brotar-sede; animation-range: entry 10% cover 30%; }
+    }
+  }
+  @keyframes brotar-pin { 0% { scale: 0; } 70% { scale: 1.6; } }
+  @keyframes brotar-sede { 0% { scale: 0; } 60% { scale: 2.2; } }
 }

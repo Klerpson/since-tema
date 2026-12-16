@@ -1,18 +1,22 @@
-/* Testimonios de clientes (tema/testimonios.html): vídeo vertical con su cita al lado y citas de texto, en tarjetas como las de casos.
-   Se carga con «css: [portada, testimonios]». Usa las capas y los tokens de tema.css. Rejilla y tarjeta intrínsecas, sin media queries. Tope: 1 KB con gzip. */
+/* Testimonios de clientes (tema/testimonios.html): el vídeo ocupa el ancho de su tarjeta con la cita debajo; la cita sin vídeo va en una tarjeta negra.
+   En el celular las tarjetas se deslizan de lado (se asoma la siguiente); desde 900 px van en una fila.
+   Se carga con «css: [portada, testimonios]». Usa las capas y los tokens de tema.css. Tope: 1 KB con gzip. */
 
 @layer componentes {
-  .tes__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 20px; }
-  .tes { display: grid; gap: 16px; align-content: start; margin: 0; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
-  .tes--video { display: flex; flex-wrap: wrap; align-items: start; grid-column: span 1; }
-  .tes video { flex: 0 0 150px; width: 150px; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radio-s); background: var(--negro); object-fit: cover; }
-  .tes__texto { display: grid; gap: 14px; flex: 1 1 16ch; }
+  .tes__rejilla { display: grid; grid-auto-flow: column; grid-auto-columns: min(84%, 22rem); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+  @media (min-width: 900px) { .tes__rejilla { grid-auto-columns: minmax(0, 1fr); overflow: visible; } }
+  .tes { display: grid; grid-template-rows: auto 1fr; margin: 0; border-radius: var(--radio); overflow: clip; background: var(--carta); box-shadow: 0 0 0 1px var(--plata); scroll-snap-align: start; }
+  .tes video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--negro); }
+  .tes__texto { display: grid; gap: 12px; align-content: start; padding: 20px clamp(20px, 2.4vw, 28px) 24px; }
   .tes blockquote { margin: 0; }
   .tes blockquote p { font-size: 17px; line-height: 1.5; }
-  .tes blockquote p::before { content: "“"; display: block; height: .5em; color: var(--amarillo); font-size: 56px; font-weight: 700; line-height: .9; }
   .tes figcaption { display: grid; gap: 2px; }
   .tes figcaption span { color: var(--texto-2); font-size: var(--t-s); }
   .tes__transcripcion { font-size: var(--t-s); color: var(--texto-2); }
-  .tes__transcripcion summary { cursor: pointer; color: var(--negro); font-weight: 700; }
+  .tes__transcripcion summary { cursor: pointer; color: var(--negro); font-weight: 700; min-height: 32px; }
   .tes__transcripcion p { margin-top: 8px; }
+  /* Cita sin vídeo: tarjeta negra, comilla amarilla grande y la frase en grande */
+  .tes:not(.tes--video) { grid-template-rows: 1fr auto; gap: 24px; padding: clamp(24px, 3vw, 36px); background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); box-shadow: none; }
+  .tes:not(.tes--video) blockquote p { font-size: clamp(21px, 2vw, 26px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+  .tes:not(.tes--video) blockquote p::before { content: "“" / ""; display: block; height: .62em; color: var(--amarillo); font-size: 120px; font-weight: 900; line-height: .9; }
 }

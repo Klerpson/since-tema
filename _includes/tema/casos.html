@@ -1,6 +1,7 @@
 {%- comment -%}
   Casos en tarjetas (referencia 21st: Bento Grid casestudy-5 2201): toda la tarjeta es enlace cuando trae url. Solo casos documentados en la ficha.
-  Parámetros: items (lista {etiqueta, titulo, texto, url, externo, enlace, ubicacion, imagen, alt, title}), titulo, intro, id, clase, pie (HTML bajo las tarjetas).
+  Parámetros: items (lista {etiqueta, titulo, texto, url, externo, enlace, ubicacion, imagen, alt, title, grupo}), titulo, intro, id, clase, pie (HTML bajo las tarjetas).
+  grupo (web, redes, pauta, seo, salud): la pieza del servicio en una franja negra arriba de la tarjeta; se arma al bajar (portada.css).
   imagen: captura real (con alt y title); la tarjeta pasa a dos columnas desde 820 px.
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
@@ -8,13 +9,14 @@
     <div class="cabeza"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
     <div class="cas__rejilla">
       {%- for c in include.items %}
-      <article class="cas__tarjeta{% if c.imagen %} cas__tarjeta--foto{% endif %}">
+      <article class="cas__tarjeta{% if c.imagen %} cas__tarjeta--foto{% elsif c.grupo %} cas__tarjeta--arte{% endif %}">
+        {%- if c.grupo and c.imagen == nil %}<div class="cas__arte">{% include tema/grupo.html tipo=c.grupo %}</div>{% endif %}
         <div class="cas__texto">
           <span class="cas__etiqueta">{{ c.etiqueta }}</span>
           <h3>{{ c.titulo }}</h3>
           {%- if c.texto %}<p>{{ c.texto }}</p>{% endif %}
           {%- if c.url %}
-          <a class="boton boton--contorno{% if c.externo %} boton--externo{% endif %} cas__enlace" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener" target="_blank{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
+          <a class="boton boton--contorno boton--chico{% if c.externo %} boton--externo{% endif %} cas__enlace" data-location="{{ c.ubicacion }}" href="{% if c.externo %}{{ c.url }}" rel="noopener" target="_blank{% else %}{{ c.url | relative_url }}{% endif %}"><span>{{ c.enlace }}</span></a>
           {%- endif %}
         </div>
         {%- if c.imagen %}<img class="cas__foto" src="{{ c.imagen | relative_url }}" width="960" height="600" alt="{{ c.alt }}" title="{{ c.title }}" loading="lazy" decoding="async">{% endif %}

@@ -4,6 +4,8 @@
 @layer componentes {
   /* Portada (plantilla Pixel Point Agency, rehecha en CSS): hero oscuro y una mesa con un grupo de piezas por servicio */
   .portada__fija { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px clamp(32px, 6vw, 80px); padding: clamp(40px, 5vw, 72px) max(5vw, 16px, calc((100% - 1180px) / 2)) var(--esp); }
+  .portada__texto { max-width: 640px; }
+  .portada__texto h1 { overflow-wrap: anywhere; }
   .portada__texto > p:not(.cta__garantia) { font-size: clamp(18px, 2vw, 21px); color: var(--texto-2); max-width: 46ch; }
   :is(.portada .marca, .portada__marca) { background: none; color: var(--amarillo); }
   .mesa { --z: 1; position: relative; display: grid; grid-template-columns: repeat(2, 160px); gap: 28px; padding: 44px 32px 32px; border: 2px solid; border-radius: 28px; color: var(--plata-d); }
@@ -149,12 +151,12 @@
       .mesa .grupo { --a0: 20%; --j: 1; --gx: -26vw; --gy: -20svh; }
       .mesa :is(.grupo--pauta, .grupo--web) { --gx: 26vw; }
       .mesa :is(.grupo--seo, .grupo--web) { --gy: 20svh; }
-      .grupo > i:nth-child(1) { --px: -6vw; --py: -8svh; --pr: -20deg; }
-      .grupo > i:nth-child(2) { --px: 9vw; --py: -4svh; --pr: 25deg; }
-      .grupo > i:nth-child(3) { --px: -3vw; --py: 11svh; --pr: -35deg; }
-      .grupo > i:nth-child(4) { --px: 12vw; --py: 7svh; --pr: 15deg; }
-      .grupo > i:nth-child(5) { --px: -11vw; --py: 2svh; --pr: 40deg; }
-      .grupo > i:nth-child(6) { --px: 4vw; --py: -12svh; --pr: -15deg; }
+      :is(.grupo, .mk) > i:nth-child(1) { --px: -6vw; --py: -8svh; --pr: -20deg; }
+      :is(.grupo, .mk) > i:nth-child(2) { --px: 9vw; --py: -4svh; --pr: 25deg; }
+      :is(.grupo, .mk) > i:nth-child(3) { --px: -3vw; --py: 11svh; --pr: -35deg; }
+      :is(.grupo, .mk) > i:nth-child(4) { --px: 12vw; --py: 7svh; --pr: 15deg; }
+      :is(.grupo, .mk) > i:nth-child(5) { --px: -11vw; --py: 2svh; --pr: 40deg; }
+      :is(.grupo, .mk) > i:nth-child(6) { --px: 4vw; --py: -12svh; --pr: -15deg; }
       .grupo > i:nth-child(7) { --px: -8vw; --py: 13svh; --pr: 30deg; }
       .grupo > i:nth-child(8) { --px: 10vw; --py: -10svh; --pr: -40deg; }
       .grupo > i:nth-child(9) { --px: 1vw; --py: 5svh; --pr: 20deg; }
@@ -191,20 +193,18 @@
         .portada__texto { animation-range: contain 0% contain 10%; }
         .mesa { animation-range: contain 14% contain 28%, contain 0% contain 100%, contain 76% contain 92%; }
       }
-      /* Pantallas de ejemplo: las piezas se arman y la línea de clics se traza al entrar */
-      .mk > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
-      .mk > i:nth-child(2) { animation-range: entry 35% cover 45%; }
-      .mk > i:nth-child(3) { animation-range: entry 50% cover 50%; }
-      .mk > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
+      /* Fuera de la portada, cada grupo y cada pantalla repiten su gesto: las piezas llegan sueltas desde donde las dejó
+         la portada y se juntan mientras el bloque entra. Quedan armadas antes de llegar al centro de la pantalla, así que
+         nunca se lee un texto junto a una pieza a medias; al subir se sueltan otra vez. */
+      .grupo:not(.mesa .grupo) > i, .mk:not(.hero__pantalla .mk) > i { animation: juntar linear both; animation-timeline: view(); animation-range: entry calc(15% + var(--e, 0%)) cover calc(38% + var(--e, 0%)); }
+      :is(.grupo:not(.mesa .grupo), .mk) > i:nth-child(3n+2) { --e: 4%; }
+      :is(.grupo:not(.mesa .grupo), .mk) > i:nth-child(3n) { --e: 8%; }
+      .mk:not(.hero__pantalla .mk) > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
       /* Cifras: los puntos se llenan de abajo arriba y las barras crecen al entrar */
       .dif__pieza--matriz > i { animation: llenar linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
       .dif__pieza--anios > i { animation: crecer linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
       /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
       .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-      :is(.bento, .dif) .grupo > i { animation: armar linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
-      :is(.bento, .dif) .grupo > i:nth-child(2) { animation-range: entry 45% cover 42%; }
-      :is(.bento, .dif) .grupo > i:nth-child(3) { animation-range: entry 60% cover 46%; }
-      :is(.bento, .dif) .grupo > i:nth-child(n+4) { animation-range: entry 75% cover 50%; }
     }
   }
   @keyframes salir { to { opacity: 0; translate: 0 -32px; } }
@@ -221,6 +221,7 @@
   @keyframes frase { 0% { opacity: 0; translate: 0 16px; animation-timing-function: var(--curva); } 25%, 75% { opacity: 1; translate: none; animation-timing-function: var(--curva); } 100% { opacity: 0; translate: 0 -16px; } }
   @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
   @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }
+  @keyframes juntar { from { opacity: 0; transform: translate(calc(var(--px, 0px) * .6), calc(var(--py, 24px) * .6)) rotate(var(--pr, 0deg)) scale(.6); animation-timing-function: var(--vaiven); } 30% { opacity: 1; } }
   @keyframes llenar { from { clip-path: inset(100% 0 0); } }
   @keyframes crecer { from { scale: 1 0; } }
   @keyframes trazar { from { scale: 0 1; } }

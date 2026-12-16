@@ -1,0 +1,23 @@
+{%- comment -%}
+  Mapa de puntos de un país con un pin por ciudad (pedido del 2026-12-15: que las secciones de texto lleven un visual).
+  Usa el dibujo de tema/mapa-puntos.txt, el mismo de tema/presencia.html, recortado con caja (viewBox). Coordenadas de un pin en ese dibujo:
+  x = 68,5 + (longitud + 74,07) × 1,825 · y = 39,8 + (4,71 − latitud) × 1,825 (Bogotá queda en 68,5 · 39,8).
+  Los pines brotan uno tras otro mientras el mapa entra en pantalla (animation-timeline en secciones.css). Decorativo con etiqueta: las ciudades también van en el texto.
+  forma (opcional): contorno aproximado del país en las mismas coordenadas; sus puntos van más oscuros que los de los vecinos.
+  Parámetros: caja (viewBox), pines (lista {x, y, sede}), etiqueta, forma. CSS en secciones.css. Un solo mapa por página (ids fijos).
+{%- endcomment -%}
+<div class="mapa-pais" role="img" aria-label="{{ include.etiqueta }}">
+  <svg viewBox="{{ include.caja }}" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="mapa-pais-puntos" d="{% include tema/mapa-puntos.txt %}"/>
+      {%- if include.forma %}<clipPath id="mapa-pais-forma"><polygon points="{{ include.forma }}"/></clipPath>{% endif %}
+    </defs>
+    <use class="mapa__puntos" href="#mapa-pais-puntos"/>
+    {%- if include.forma %}
+    <use class="mapa__puntos mapa__puntos--pais" href="#mapa-pais-puntos" clip-path="url(#mapa-pais-forma)"/>
+    {%- endif %}
+    {%- for p in include.pines %}
+    <circle class="pin{% if p.sede %} pin--sede{% endif %}" cx="{{ p.x }}" cy="{{ p.y }}" r="{% if p.sede %}.85{% else %}.5{% endif %}"/>
+    {%- endfor %}
+  </svg>
+</div>

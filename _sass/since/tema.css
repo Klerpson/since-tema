@@ -1,4 +1,4 @@
-/* Tema Since v0.9.0 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.9.1 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -112,7 +112,7 @@
   .dif > .pila { gap: clamp(56px, 7vw, 96px); }
   .dif__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 64px clamp(40px, 6vw, 96px); margin: 0; padding: 0; list-style: none; }
   .dif__item { display: grid; gap: 18px; align-content: start; }
-  .dif__num { font-size: clamp(56px, 7vw, 88px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--amarillo); }
+  .dif__num { white-space: nowrap; font-size: clamp(56px, 7vw, 88px); font-weight: 900; line-height: .9; letter-spacing: -.05em; color: var(--amarillo); }
   .dif__item p { max-width: 30ch; color: var(--texto-2); font-size: 18px; }
 
   /* Servicios: lista editorial abierta, sin rayas (21st 37530) */
@@ -135,7 +135,15 @@
   .cas__texto p { color: var(--texto-2); }
   .cas__enlace::before { content: ""; position: absolute; inset: 0; }
   .cas__foto { border-radius: var(--radio-s); box-shadow: 0 0 0 1px var(--plata); }
-  @media (max-width: 820px) { .cas__rejilla, .cas__tarjeta--foto { grid-template-columns: minmax(0, 1fr); } .cas__tarjeta--foto .cas__texto { order: 1; margin: -48px 12px 0; } }
+  /* Tres tarjetas: una fila de tres desde 900 px, nunca dos arriba y una sola abajo */
+  @media (min-width: 900px) { .cas__rejilla:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* Tarjeta con pieza: franja negra con el grupo del servicio, la etiqueta encima y el enlace siempre al pie */
+  .cas__tarjeta--arte { grid-template-rows: auto 1fr; gap: 0; padding: 0; overflow: clip; }
+  .cas__arte { display: grid; place-items: center; height: 200px; background: var(--negro); }
+  .cas__tarjeta--arte .cas__etiqueta { position: absolute; top: 16px; left: 16px; background: var(--blanco-d); }
+  .cas__tarjeta--arte .cas__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(20px, 2.4vw, 28px); }
+  .cas__tarjeta--arte .cas__enlace { margin-top: auto; }
+  @media (max-width: 820px) { .cas__rejilla, .cas__tarjeta--foto { grid-template-columns: minmax(0, 1fr); } .cas__tarjeta--foto .cas__texto { order: 1; margin: -48px 12px 0; } .cas__arte { height: 168px; } }
 
   /* Cifras en placa negra (21st 18908) */
   .cif__placa { display: grid; margin: 0; padding: clamp(20px, 4vw, 48px); border-radius: var(--radio); list-style: none; }
@@ -296,13 +304,34 @@
   .cie__caja { display: grid; gap: 16px; justify-items: center; text-align: center; }
   .cie__caja h2 { font-size: clamp(30px, 4.4vw, 52px); max-width: 20ch; }
   .cie__caja > p:not(.cta__garantia) { color: var(--texto-d); font-size: 18px; max-width: 58ch; }
-  .pie { padding: 48px max(5vw, 16px); }
-  .pie__rejilla { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  /* Pie compacto: marca arriba; en el celular cada grupo se pliega (<details>) y desde 900 px van en columnas abiertas */
+  .pie { padding: 40px max(5vw, 16px) 24px; }
+  .pie__rejilla { display: grid; gap: 0 32px; }
   .pie :is(p, a) { color: var(--texto-d); font-size: 15px; }
-  .pie__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0 20px; margin: 0; padding: 0; list-style: none; }
-  .pie__lista a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
-  .pie__titulo a { font-weight: 700; color: var(--blanco-d); }
-  .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--linea); }
+  .pie__marca { display: grid; gap: 12px; justify-items: start; align-content: start; padding-bottom: 20px; }
+  .pie__marca img { width: 108px; }
+  .pie__marca p { max-width: 42ch; }
+  .pie__redes { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; }
+  .pie__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0 20px; margin: 0; padding: 0 0 12px; list-style: none; }
+  .pie a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+  .pie__marca p a { text-decoration: underline; }
+  .pie__grupo { border-top: 1px solid var(--linea); }
+  .pie__titulo { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-weight: 700; color: var(--blanco-d); cursor: pointer; list-style: none; }
+  .pie__titulo::-webkit-details-marker { display: none; }
+  .pie__titulo::after { content: "+" / ""; font-size: 24px; font-weight: 400; line-height: 1; }
+  .pie__grupo[open] .pie__titulo::after { content: "−" / ""; }
+  .pie__lista.pie__lista--suelta { display: flex; flex-wrap: wrap; gap: 0 20px; padding-top: 12px; border-top: 1px solid var(--linea); }
+  .pie__lista--suelta a { font-size: 14px; }
+  @media (min-width: 900px) {
+    .pie__rejilla { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: minmax(0, 1.5fr); }
+    .pie__grupo, .pie__lista--suelta { border: 0; padding-top: 0; }
+    .pie__titulo { min-height: 0; margin-bottom: 8px; pointer-events: none; }
+    .pie__titulo::after { content: none; }
+    .pie__grupo::details-content { content-visibility: visible; block-size: auto; }
+    .pie__lista, .pie__lista.pie__lista--suelta { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .pie__lista a { min-height: 30px; font-size: 14px; }
+  }
+  .pie__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--linea); }
   .selector { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .selector ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 4px; list-style: none; border-radius: 99px; background: var(--negro-2); }
   .selector :is(a, span) { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 99px; font-size: 15px; text-decoration: none; color: var(--texto-d); }
