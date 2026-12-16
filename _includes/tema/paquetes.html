@@ -1,15 +1,24 @@
 {%- comment -%}
   Paquetes con precio (referencia 21st: Pricing Interval 47823, con radios nativos + :has()). Todo el contenido está en el HTML.
-  Desde 900 px se ven todos los paneles; en el celular se elige uno y el panel cruza con translate + opacity.
-  Parámetros: paquetes (lista {id, nombre, titulo, para, cop, pauta_cop, incluye[]}), unidad, nota, ubicacion, mensaje_base (solo WhatsApp),
-  boton (texto antes del nombre en el botón sólido de cada panel, «Quiero» por defecto), pendiente (true: el precio sale como [dato]).
+  Desde 900 px se ven todos los paneles (3 columnas como máximo); en el celular se elige uno y el panel cruza con translate + opacity.
+  Parámetros: paquetes (lista {id, nombre, titulo, para, cop, incluye[], por_unidad {n, texto}, boton}), unidad, nota, ubicacion, mensaje_base (solo WhatsApp),
+  boton (texto antes del nombre en el botón sólido de cada panel, «Quiero» por defecto; el boton de un paquete reemplaza el texto entero), pendiente (true: el precio sale como [dato]),
+  prefijo (texto antes del precio, como «Desde»), grupo (nombre de los radios si la página lleva más de un bloque de paquetes).
+  Neuromarketing, solo con datos de la ficha:
+  - destacado (id) y sello («Recomendado» por defecto): el paquete recomendado va en negro con el sello amarillo y sale marcado en el celular.
+    El del medio se lee como la elección segura frente a los extremos (efecto de compromiso). El sello nunca dice «el más vendido» sin ese dato.
+  - por_unidad de cada paquete: el precio dividido entre las unidades («$74.000 por creativo») reencuadra la cifra y deja ver qué plan rinde más.
+  - garantia: microgarantía bajo el botón de cada panel (por ejemplo «Sin permanencia: pagas mes a mes»), para quitar el miedo a comprometerse.
 {%- endcomment -%}
+{%- assign pq_grupo = include.grupo | default: "paquete" -%}
 <div class="paquetes">
   <fieldset class="paquetes__elegir">
     <legend>Elige un paquete</legend>
     {%- for p in include.paquetes %}
+    {%- assign pq_marcado = false -%}
+    {%- if include.destacado -%}{%- if p.id == include.destacado %}{% assign pq_marcado = true %}{% endif -%}{%- elsif forloop.first -%}{%- assign pq_marcado = true -%}{%- endif %}
     <label class="opcion">
-      <input type="radio" name="paquete" value="{{ p.id }}"{% if forloop.first %} checked{% endif %}>
+      <input type="radio" name="{{ pq_grupo }}" value="{{ p.id }}"{% if pq_marcado %} checked{% endif %}>
       <span class="opcion__nombre">{{ p.nombre }}</span>
       <span class="opcion__precio">{% if include.pendiente %}${{ '[dato]' }}{% else %}${% include tema/precio.html cop=p.cop %}{% endif %}</span>
     </label>
@@ -18,21 +27,33 @@
 
   <div class="paquetes__paneles">
     {%- for p in include.paquetes %}
-    <article class="panel" aria-labelledby="t-{{ p.id }}">
+    <article class="panel{% if p.id == include.destacado %} panel--destacado{% endif %}" aria-labelledby="t-{{ p.id }}">
+      {%- if p.id == include.destacado %}
+      <p class="panel__sello">{{ include.sello | default: "Recomendado" }}</p>
+      {%- endif %}
       <h3 id="t-{{ p.id }}">{{ p.titulo | default: p.nombre }}</h3>
       <p class="panel__para">{{ p.para }}</p>
-      <p class="panel__precio"><b>{% if include.pendiente %}$<span class="pendiente">[dato]</span>{% else %}${% include tema/precio.html cop=p.cop %}{% endif %}</b> {{ include.unidad }}</p>
+      <p class="panel__precio">{% if include.prefijo %}<span>{{ include.prefijo }}</span> {% endif %}<b>{% if include.pendiente %}$<span class="pendiente">[dato]</span>{% else %}${% include tema/precio.html cop=p.cop %}{% endif %}</b> {{ include.unidad }}</p>
+      {%- if p.por_unidad and include.pendiente != true %}
+      {%- assign pq_cop_u = p.cop | divided_by: p.por_unidad.n | divided_by: 100 | times: 100 %}
+      <p class="panel__unidad">${% include tema/precio.html cop=pq_cop_u %} por {{ p.por_unidad.texto }}</p>
+      {%- endif %}
       <ul class="panel__lista">
         {%- for i in p.incluye %}
         <li>{{ i }}</li>
         {%- endfor %}
       </ul>
       {%- capture msg %}{{ include.mensaje_base }} {{ p.nombre }}.{% endcapture %}
-      {%- capture pq_texto %}{{ include.boton | default: "Quiero" }} {{ p.nombre }}{% endcapture %}
+      {%- capture pq_texto %}{% if p.boton %}{{ p.boton }}{% else %}{{ include.boton | default: "Quiero" }} {{ p.nombre }}{% endif %}{% endcapture %}
       {%- capture pq_ubic %}{{ include.ubicacion }}-{{ p.id }}{% endcapture %}
       {% include tema/boton-cta.html texto=pq_texto mensaje=msg ubicacion=pq_ubic %}
+      {%- if include.garantia %}
+      <p class="panel__garantia">{{ include.garantia }}</p>
+      {%- endif %}
     </article>
     {%- endfor %}
   </div>
+  {%- if include.nota %}
   <p class="nota">{{ include.nota }}</p>
+  {%- endif %}
 </div>
