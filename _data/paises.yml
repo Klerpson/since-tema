@@ -6,6 +6,7 @@
 
 co:
   nombre: Colombia
+  sede: Bogotá
   lanzado: true
   url: https://agenciasincemarketing.com/
   dominio: agenciasincemarketing.com
@@ -17,6 +18,7 @@ co:
 
 ec:
   nombre: Ecuador
+  sede: Quito y Guayaquil
   lanzado: true
   url: https://agenciamarketingecuador.com/
   dominio: agenciamarketingecuador.com
@@ -28,6 +30,7 @@ ec:
 
 mx:
   nombre: México
+  sede: Nezahualcóyotl, Estado de México
   lanzado: false                             # true cuando el dominio esté comprado y el sitio publicado
   url: https://sincemarketing.mx/            # [confirmar] dominio pendiente de compra
   dominio: sincemarketing.mx                 # [confirmar]

@@ -3,7 +3,9 @@
   debajo, el botón de cotizar con la microgarantía. Todo el texto está en el HTML; las piezas son decorativas (aria-hidden). Sin tarjetas: cada cifra va suelta (dirección editorial, 2026-12-10).
   Parámetros: items (lista {valor, texto, pieza}), titulo, intro, id,
   boton, mensaje, ubicacion, garantia (opcionales: CTA del sitio debajo); url: enlace interno (p. ej. #cotizar) en vez de WhatsApp.
-  pieza: matriz (cien puntos que se llenan), anios (ocho barras en escalera) o equipo (los cuatro grupos de servicios).
+  pieza: matriz (cien puntos que se encienden en diagonal), anios (nueve barras, de 2018 a 2026, que suben una tras otra)
+  o equipo (los seis grupos de servicios, que se arman uno tras otro). Piezas de redes sociales: perfiles (doce perfiles con su aro de
+  historia), feed (cuadrícula de nueve publicaciones que se llena) y personas (cinco avatares que entran en fila).
   El CSS de las piezas está en portada.css.
 {%- endcomment -%}
 <section class="banda dif" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
@@ -14,7 +16,7 @@
       <li class="dif__item aparece">
         {%- if d.pieza %}
         <div class="dif__pieza dif__pieza--{{ d.pieza }}" aria-hidden="true">
-          {%- if d.pieza == "equipo" %}{% include tema/grupo.html tipo="redes" %}{% include tema/grupo.html tipo="pauta" %}{% include tema/grupo.html tipo="seo" %}{% include tema/grupo.html tipo="web" %}{% else %}<i></i>{% endif -%}
+          {%- if d.pieza == "equipo" %}{% include tema/grupo.html tipo="redes" %}{% include tema/grupo.html tipo="pauta" %}{% include tema/grupo.html tipo="seo" %}{% include tema/grupo.html tipo="web" %}{% include tema/grupo.html tipo="marca" %}{% include tema/grupo.html tipo="ia" %}{% elsif d.pieza == "anios" or d.pieza == "feed" %}<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>{% elsif d.pieza == "perfiles" %}<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>{% elsif d.pieza == "personas" %}<i></i><i></i><i></i><i></i><i></i>{% else %}<i></i>{% endif -%}
         </div>
         {%- endif %}
         <b class="dif__num">{{ d.valor }}</b>

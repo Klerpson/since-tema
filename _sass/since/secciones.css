@@ -18,17 +18,6 @@
     .cabeza:not(.columnas__fija) > :is(.grupo, .mk, .mapa-pais) { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
   }
   .cabeza--centro > :is(.grupo, .mk) { justify-self: center; }
-  /* Agente de IA: mensaje, respuesta y chispa */
-  .gp-chat { left: 4px; top: 12px; width: 100px; height: 54px; border-radius: 22px 22px 22px 4px; background: var(--c1); }
-  .gp-chat::after { left: 22px; top: 24px; width: 7px; height: 7px; border-radius: 50%; background: var(--fondo); box-shadow: 14px 0 var(--fondo), 28px 0 var(--fondo); }
-  .gp-resp { right: 4px; top: 78px; width: 88px; height: 46px; border-radius: 22px 22px 4px 22px; background: var(--ac); }
-  .gp-chispa { left: 18px; top: 92px; width: 44px; height: 44px; background: var(--c2); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-  /* Marca: logotipo y tres tintas de la paleta */
-  .gp-logo { left: 26px; top: 6px; width: 108px; height: 74px; border: 4px solid var(--c1); border-radius: 14px; }
-  .gp-logo::after { inset: 14px 38px; background: var(--ac); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .gp-tinta { top: 96px; left: 8px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--fondo); background: var(--c1); }
-  .gp-tinta:nth-child(3) { left: 54px; background: var(--c2); }
-  .gp-tinta:nth-child(4) { left: 100px; background: var(--ac); }
   /* Mapa de un país con sus ciudades (tema/mapa.html), en fondo claro */
   .mapa-pais { justify-self: center; width: min(100%, 24rem); }
   .cabeza > .mapa-pais { width: min(100%, 22rem); }
@@ -38,11 +27,54 @@
   .mapa-pais .mapa__puntos--pais { stroke: color-mix(in srgb, var(--negro) 42%, transparent); }
   .mapa-pais .pin { fill: var(--amarillo); stroke: var(--negro); stroke-width: .16; transform-box: fill-box; transform-origin: center; }
   .mapa-pais .pin--sede { fill: var(--negro); stroke: var(--amarillo); stroke-width: .3; }
+  /* El mes de redes: la foto real del tablero y encima la lista del mes, con casillas que se marcan al bajar */
+  .mes { display: grid; justify-items: center; }
+  .mes img { width: min(100%, 22rem); border-radius: var(--radio); box-shadow: 0 0 0 1px var(--plata); }
+  .mes__tarjeta { display: grid; gap: 12px; width: min(100%, 24rem); margin-top: -120px; padding: 24px; border-radius: var(--radio); background: var(--carta); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--negro) 40%, transparent), 0 0 0 1px var(--plata); }
+  .mes__t { font-weight: 700; }
+  .mes__lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .mes__lista li { display: flex; align-items: center; gap: 12px; }
+  .mes__lista li::before { content: "✓" / ""; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--negro); color: var(--blanco-d); font-size: 14px; font-weight: 700; }
+  .mes__gancho { font-size: clamp(20px, 2vw, 24px); font-weight: 700; line-height: 1.35; color: var(--negro); }
+  /* Canales de contacto: WhatsApp en placa negra con el chat que se arma, y el resto con el dato grande para copiar o tocar */
+  .canales { display: grid; gap: 16px; }
+  .canal { align-content: start; }
+  .canal h3 { font-size: 20px; }
+  .canal--wa { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); box-shadow: none; }
+  .canal--wa .cas__etiqueta { background: var(--negro-2); color: var(--blanco-d); }
+  .canal--wa .boton { justify-self: start; }
+  .chat { display: grid; gap: 8px; padding: 16px; border-radius: var(--radio-s); background: var(--negro-2); }
+  .chat > * { max-width: 88%; margin: 0; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--negro); color: var(--texto-d); font-size: 14px; }
+  .chat > .chat__yo { justify-self: end; border-radius: 16px 16px 4px 16px; background: var(--blanco-d); color: var(--negro); }
+  .chat__escribe { display: flex; gap: 5px; justify-self: start; }
+  .chat__escribe i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-d); }
+  .canal__dato { font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--negro); text-decoration: none; }
+  .canal__dato--correo { font-size: clamp(18px, 1.7vw, 22px); }
+  .canal__rutas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .canal__rutas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 16px; border-radius: var(--radio-s); background: var(--plata-xl); font-weight: 700; }
+  .canal__rutas span { font-weight: 400; color: var(--texto-2); }
+  @media (min-width: 900px) {
+    .canales { grid-template-columns: 1.2fr 1fr 1fr; }
+    .canal--wa { grid-row: span 2; }
+    .canal--rutas { grid-column: span 2; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .canal--rutas .canal__rutas { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  }
 }
 
 @layer movimiento {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
+      .mes__lista li::before { animation: marcar linear both; animation-timeline: view(); animation-range: entry 60% cover 45%; }
+      .mes__lista li:nth-child(2)::before { animation-range: entry 70% cover 48%; } .mes__lista li:nth-child(3)::before { animation-range: entry 80% cover 51%; }
+      .mes__lista li:nth-child(4)::before { animation-range: entry 90% cover 54%; } .mes__lista li:nth-child(5)::before { animation-range: entry 100% cover 57%; }
+      .mes__lista li:nth-child(6)::before { animation-range: cover 30% cover 60%; }
+      /* El chat de WhatsApp se arma al bajar: tu mensaje, el detalle y Since escribiendo */
+      .chat > * { animation: chat-entra linear both; animation-timeline: view(); animation-range: entry 30% cover 30%; }
+      .chat > :nth-child(2) { animation-range: entry 60% cover 40%; }
+      .chat > :nth-child(3) { animation-range: entry 90% cover 50%; }
+      .chat__escribe i { animation: escribe linear both; animation-timeline: view(); animation-range: cover 45% cover 75%; }
+      .chat__escribe i:nth-child(2) { animation-range: cover 48% cover 78%; }
+      .chat__escribe i:nth-child(3) { animation-range: cover 51% cover 81%; }
       /* Los pines brotan uno tras otro mientras el mapa entra: la sede primero y las ciudades en tres tandas */
       .mapa-pais { view-timeline: --mapa block; }
       .mapa-pais .pin { animation: brotar-pin linear both; animation-timeline: --mapa; animation-range: entry 40% cover 42%; }
@@ -51,6 +83,9 @@
       .mapa-pais .pin.pin--sede { animation-name: brotar-sede; animation-range: entry 10% cover 30%; }
     }
   }
+  @keyframes marcar { from { background: var(--plata-l); color: #0000; scale: .7; } 70% { scale: 1.15; } }
+  @keyframes chat-entra { from { opacity: 0; translate: 0 14px; scale: .94; } }
+  @keyframes escribe { 16%, 50%, 83% { translate: 0 -4px; opacity: .5; } 0%, 33%, 66%, 100% { translate: 0; opacity: 1; } }
   @keyframes brotar-pin { 0% { scale: 0; } 70% { scale: 1.6; } }
   @keyframes brotar-sede { 0% { scale: 0; } 60% { scale: 2.2; } }
 }

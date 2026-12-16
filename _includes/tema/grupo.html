@@ -1,7 +1,7 @@
 {%- comment -%}
   Grupo de piezas geométricas que representa un servicio (prototipo aprobado el 2026-12-10, a partir de la plantilla Pixel Point Agency).
   Decorativo: va con aria-hidden y sin texto; el servicio se nombra en el texto que lo acompaña.
-  Parámetro: tipo (web, redes, pauta, seo, salud; ia y marca necesitan secciones.css).
+  Parámetro: tipo (web, redes, pauta, seo, salud, ia, marca).
 {%- endcomment -%}
 <div class="grupo grupo--{{ include.tipo }}" aria-hidden="true">
   {%- case include.tipo -%}

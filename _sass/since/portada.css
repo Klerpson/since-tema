@@ -101,13 +101,43 @@
   .mk-web { left: 16px; top: 14px; width: 150px; height: 122px; border-radius: 8px; background: linear-gradient(var(--c2) 0 0) 0 0 / 100% 14px, linear-gradient(var(--negro) 0 0) 10px 26px / 62% 9px, linear-gradient(var(--c2) 0 0) 10px 42px / 48% 6px, linear-gradient(var(--ac) 0 0) 10px 56px / 44px 14px, linear-gradient(var(--c2) 0 0) 10px 82px / 40% 30px, linear-gradient(var(--c2) 0 0) 92% 82px / 40% 30px, var(--c1); background-repeat: no-repeat; }
   .mk-cel { right: 18px; top: 30px; width: 58px; height: 108px; border-radius: 11px; border: 3px solid var(--c1); background: linear-gradient(var(--c1) 0 0) 7px 14px / 70% 6px, linear-gradient(var(--c2) 0 0) 7px 26px / 50% 5px, linear-gradient(var(--ac) 0 0) 7px 40px / 60% 12px, linear-gradient(var(--suave) 0 0) 7px 62px / 80% 30px, var(--negro); background-repeat: no-repeat; }
 
+  /* Agente de IA: mensaje, respuesta y chispa */
+  .gp-chat { left: 4px; top: 12px; width: 100px; height: 54px; border-radius: 22px 22px 22px 4px; background: var(--c1); }
+  .gp-chat::after { left: 22px; top: 24px; width: 7px; height: 7px; border-radius: 50%; background: var(--fondo); box-shadow: 14px 0 var(--fondo), 28px 0 var(--fondo); }
+  .gp-resp { right: 4px; top: 78px; width: 88px; height: 46px; border-radius: 22px 22px 4px 22px; background: var(--ac); }
+  .gp-chispa { left: 18px; top: 92px; width: 44px; height: 44px; background: var(--c2); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  /* Marca: logotipo y tres tintas de la paleta */
+  .gp-logo { left: 26px; top: 6px; width: 108px; height: 74px; border: 4px solid var(--c1); border-radius: 14px; }
+  .gp-logo::after { inset: 14px 38px; background: var(--ac); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .gp-tinta { top: 96px; left: 8px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--fondo); background: var(--c1); }
+  .gp-tinta:nth-child(3) { left: 54px; background: var(--c2); }
+  .gp-tinta:nth-child(4) { left: 100px; background: var(--ac); }
   /* Piezas de las cifras (tema/dif.html): cien puntos, ocho barras en escalera y los cuatro grupos de servicios */
-  .dif__pieza { position: relative; min-height: 96px; margin-bottom: 16px; }
-  .dif__pieza > i { position: absolute; left: 0; bottom: 0; display: block; height: 96px; }
-  .dif__pieza--matriz > i { width: 96px; background: radial-gradient(circle, var(--amarillo) 3px, #0000 3.5px) 0 0 / 9.6px 9.6px; }
-  .dif__pieza--anios > i { width: 128px; transform-origin: bottom; background: repeating-linear-gradient(90deg, var(--amarillo) 0 10px, #0000 10px 16px); clip-path: polygon(0 100%, 0 87.5%, 12.5% 87.5%, 12.5% 75%, 25% 75%, 25% 62.5%, 37.5% 62.5%, 37.5% 50%, 50% 50%, 50% 37.5%, 62.5% 37.5%, 62.5% 25%, 75% 25%, 75% 12.5%, 87.5% 12.5%, 87.5% 0, 100% 0, 100% 100%); }
-  .dif__pieza--equipo { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 4px 8px; }
-  .dif__pieza--equipo .grupo { zoom: .4; }
+  .dif__pieza { position: relative; min-height: 104px; margin-bottom: 16px; }
+  .dif__pieza--matriz > i { position: absolute; left: 0; bottom: 0; width: 96px; height: 96px; background: radial-gradient(circle, var(--amarillo) 3px, #0000 3.5px) 0 0 / 9.6px 9.6px; }
+  .dif__pieza--anios { display: flex; align-items: flex-end; gap: 5px; height: 96px; }
+  .dif__pieza--anios > i { width: 10px; height: calc(var(--i, 9) * 11.1%); border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--blanco-d) calc(var(--i, 9) * 8% + 10%), transparent); transform-origin: bottom; }
+  .dif__pieza--anios > i:last-child { background: var(--amarillo); }
+  .dif__pieza > i:nth-child(1) { --i: 1; } .dif__pieza > i:nth-child(2) { --i: 2; } .dif__pieza > i:nth-child(3) { --i: 3; } .dif__pieza > i:nth-child(4) { --i: 4; }
+  .dif__pieza > i:nth-child(5) { --i: 5; } .dif__pieza > i:nth-child(6) { --i: 6; } .dif__pieza > i:nth-child(7) { --i: 7; } .dif__pieza > i:nth-child(8) { --i: 8; }
+  .dif__pieza > i:nth-child(9) { --i: 9; } .dif__pieza > i:nth-child(10) { --i: 10; } .dif__pieza > i:nth-child(11) { --i: 11; } .dif__pieza > i:nth-child(12) { --i: 12; }
+  /* Piezas de redes sociales: perfiles con aro de historia, feed de nueve publicaciones y el equipo en fila */
+  .dif__pieza--perfiles { display: grid; grid-template-columns: repeat(6, 26px); gap: 6px; align-content: end; }
+  .dif__pieza--perfiles > i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--plata-d) 0 50%, var(--negro) 52% 64%, var(--texto-2) 66%); }
+  .dif__pieza--perfiles > i:nth-child(3n+1) { background: radial-gradient(circle, var(--blanco-d) 0 50%, var(--negro) 52% 64%, var(--amarillo) 66%); }
+  .dif__pieza--feed { display: grid; grid-template-columns: repeat(3, 29px); gap: 4px; align-content: end; }
+  .dif__pieza--feed > i { aspect-ratio: 1; border-radius: 6px; background: var(--negro-2); box-shadow: inset 0 0 0 1px var(--linea); }
+  .dif__pieza--feed > i:nth-child(3n+2) { background: linear-gradient(var(--texto-2) 0 0) 50% 70% / 60% 3px no-repeat, var(--negro-2); }
+  .dif__pieza--feed > i:nth-child(4n+1) { background: color-mix(in srgb, var(--blanco-d) 70%, transparent); }
+  .dif__pieza--feed > i:last-child { background: var(--amarillo); }
+  .dif__pieza--personas { display: flex; align-items: flex-end; padding-left: 10px; }
+  .dif__pieza--personas > i { width: 52px; height: 52px; margin-left: -10px; border-radius: 50%; box-shadow: 0 0 0 3px var(--negro); background: radial-gradient(circle at 50% 38%, var(--negro) 0 17%, #0000 18%), radial-gradient(circle at 50% 110%, var(--negro) 0 40%, #0000 41%), var(--blanco-d); }
+  .dif__pieza--personas > i:nth-child(even) { background-color: var(--plata-d); }
+  .dif__pieza--personas > i:last-child { background-color: var(--amarillo); }
+  .dif__pieza--equipo { display: grid; grid-template-columns: repeat(3, max-content); align-content: end; gap: 4px 8px; }
+  .dif__pieza--equipo .grupo { zoom: .3; }
+  .dif__pieza--equipo .grupo:nth-child(2) { --g: 6%; } .dif__pieza--equipo .grupo:nth-child(3) { --g: 12%; }
+  .dif__pieza--equipo .grupo:nth-child(4) { --g: 18%; } .dif__pieza--equipo .grupo:nth-child(5) { --g: 24%; } .dif__pieza--equipo .grupo:nth-child(6) { --g: 30%; }
 
   /* Servicios en tarjetas con su grupo: fondo blanco, tarjetas negras y la primera en amarillo */
   .banda--blanca { background: #fff; }
@@ -196,13 +226,16 @@
       /* Fuera de la portada, cada grupo y cada pantalla repiten su gesto: las piezas llegan sueltas desde donde las dejó
          la portada y se juntan mientras el bloque entra. Quedan armadas antes de llegar al centro de la pantalla, así que
          nunca se lee un texto junto a una pieza a medias; al subir se sueltan otra vez. */
-      .grupo:not(.mesa .grupo) > i, .mk:not(.hero__pantalla .mk) > i { animation: juntar linear both; animation-timeline: view(); animation-range: entry calc(15% + var(--e, 0%)) cover calc(38% + var(--e, 0%)); }
+      .grupo:not(.mesa .grupo) > i, .mk:not(.hero__pantalla .mk) > i { animation: juntar linear both; animation-timeline: view(); animation-range: entry calc(15% + var(--e, 0%) + var(--g, 0%)) cover calc(38% + var(--e, 0%) + var(--g, 0%)); }
       :is(.grupo:not(.mesa .grupo), .mk) > i:nth-child(3n+2) { --e: 4%; }
       :is(.grupo:not(.mesa .grupo), .mk) > i:nth-child(3n) { --e: 8%; }
       .mk:not(.hero__pantalla .mk) > :is(.mk-imp, .mk-clic) { animation-name: trazar; }
       /* Cifras: los puntos se llenan de abajo arriba y las barras crecen al entrar */
-      .dif__pieza--matriz > i { animation: llenar linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
-      .dif__pieza--anios > i { animation: crecer linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+      /* Cifras: los cien puntos se encienden en diagonal, las barras de los años suben una tras otra y los seis servicios se arman por turnos */
+      .dif__pieza--matriz > i { animation: barrer linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
+      .dif__pieza:is(.dif__pieza--perfiles, .dif__pieza--feed) > i { animation: asomar linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i, 1) * 5%) cover calc(22% + var(--i, 1) * 2%); }
+      .dif__pieza--personas > i { animation: entrar-fila linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i, 1) * 10%) cover calc(25% + var(--i, 1) * 3%); }
+      .dif__pieza--anios > i { animation: crecer linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i, 9) * 6%) cover calc(25% + var(--i, 9) * 2.5%); }
       /* Tarjetas de servicios: cada grupo se arma pieza por pieza al entrar */
       .bento__t { animation: aparecer linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     }
@@ -222,8 +255,10 @@
   @keyframes quedar { from { opacity: 0; translate: 0 16px; } }
   @keyframes armar { from { opacity: 0; scale: .4; translate: 0 18px; } }
   @keyframes juntar { from { opacity: 0; transform: translate(calc(var(--px, 0px) * .6), calc(var(--py, 24px) * .6)) rotate(var(--pr, 0deg)) scale(.6); animation-timing-function: var(--vaiven); } 30% { opacity: 1; } }
-  @keyframes llenar { from { clip-path: inset(100% 0 0); } }
-  @keyframes crecer { from { scale: 1 0; } }
+  @keyframes barrer { from { mask: linear-gradient(45deg, #000 40%, #0000 60%) 100% 0 / 300% 300%; } to { mask: linear-gradient(45deg, #000 40%, #0000 60%) 0 100% / 300% 300%; } }
+  @keyframes asomar { from { opacity: 0; scale: .3; } 70% { opacity: 1; scale: 1.15; } }
+  @keyframes entrar-fila { from { opacity: 0; translate: 40px 0; } }
+  @keyframes crecer { from { scale: 1 0; } 80% { scale: 1 1.12; } }
   @keyframes trazar { from { scale: 0 1; } }
   @keyframes latir { to { scale: 1.08; } }
 }

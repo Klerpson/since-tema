@@ -1,21 +1,16 @@
 {%- comment -%}
-  Pie negro. Columnas: la marca (texto, correo y redes de site.social), un grupo por cada elemento del menú con hijos
-  y una lista con el resto del menú y las páginas legales. pie-extra.html (vacío en el tema) añade lo propio del sitio.
-  En el celular cada grupo es un <details> cerrado (los enlaces siguen en el HTML); desde 900 px se ven todos abiertos en columnas.
+  Pie negro con el mapa de puntos de las sedes (estructura de la referencia de Adyen en 21st: columnas arriba, mapa al fondo, base legal).
+  Columnas: la marca, un grupo por cada elemento del menú con hijos y «Empresa» con el resto del menú. En el celular cada grupo es
+  un <details> cerrado (los enlaces siguen en el HTML); desde 900 px se ven abiertos en columnas.
+  Sedes: lista de _data/paises.yml sobre el mapa; los puntos salen de assets/tema/mapa-puntos.svg (en caché entre páginas) y las
+  rutas desde Bogotá se dibujan al llegar al pie. pie-extra.html (vacío en el tema) añade lo propio del sitio.
 {%- endcomment -%}
 <footer class="pie" data-pagefind-ignore>
   <div class="ancho pie__rejilla">
     <div class="pie__marca">
       <img src="{{ '/assets/tema/marca/logo-since-oscuro.svg' | relative_url }}" width="135" height="42" alt="{{ site.logo_alt | default: 'Since Marketing' }}" loading="lazy">
       <p>{{ site.pie_texto }}</p>
-      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-      {%- if site.social %}
-      <ul class="pie__redes">
-        {%- for red in site.social %}{% if red[1] and red[1] != "" %}
-        <li><a href="{{ red[1] }}" rel="nofollow noreferrer noopener" target="_blank" title="{{ site.logo_alt | default: 'Since Marketing' }} en {{ red[0] | capitalize }}">{{ red[0] | capitalize | replace: 'Linkedin', 'LinkedIn' | replace: 'Tiktok', 'TikTok' | replace: 'Youtube', 'YouTube' }}</a></li>
-        {%- endif %}{% endfor %}
-      </ul>
-      {%- endif %}
+      <p><a href="mailto:{{ site.email }}">{{ site.email | replace: '@', '@<wbr>' }}</a></p>
     </div>
     {%- for item in site.data.menu %}{% if item.hijos %}
     <nav aria-label="{{ item.texto }}">
@@ -30,28 +25,55 @@
       </details>
     </nav>
     {%- endif %}{% endfor %}
-    <nav aria-label="Pie">
-      <ul class="pie__lista pie__lista--suelta">
+    <nav aria-label="Empresa">
+      <details class="pie__grupo">
+      <summary class="pie__titulo">Empresa</summary>
+      <ul class="pie__lista">
         {%- for item in site.data.menu %}{% unless item.hijos %}
         <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
         {%- endunless %}{% endfor %}
-        {%- for item in site.data.legales %}
-        <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
-        {%- endfor %}
       </ul>
+      </details>
     </nav>
   </div>
-  {%- include pie-extra.html %}
-  <div class="ancho pie__base">
-    <nav class="selector" aria-label="Sitios de Since en otros países">
-      <p>Since en:</p>
+  <div class="ancho pie__sedes">
+    <nav class="pie__paises" aria-label="Sitios de Since en otros países">
+      <p class="pie__titulo">Since en {{ site.data.paises | size }} países</p>
       <ul>
         {%- for p in site.data.paises %}
         {%- assign clave = p[0] -%}{%- assign d = p[1] %}
-        <li>{% if clave == site.pais %}<a href="{{ '/' | relative_url }}" aria-current="page">{{ d.nombre }}</a>{% elsif d.lanzado == true %}<a href="{{ d.url }}">{{ d.nombre }}</a>{% else %}<span>{{ d.nombre }}, pronto</span>{% endif %}</li>
+        <li>{% if clave == site.pais %}<a href="{{ '/' | relative_url }}" aria-current="page">{{ d.nombre }}<small>{{ d.sede }} · estás aquí</small></a>{% elsif d.lanzado == true %}<a href="{{ d.url }}">{{ d.nombre }}<small>{{ d.sede }}</small></a>{% else %}<span>{{ d.nombre }}<small>{{ d.sede }} · sitio pronto</small></span>{% endif %}</li>
         {%- endfor %}
       </ul>
     </nav>
-    <p>© {{ site.time | date: '%Y' }} Since Marketing</p>
+    <div class="pie__mapa" aria-hidden="true">
+      <img src="{{ '/assets/tema/mapa-puntos.svg' | relative_url }}" width="975" height="703" alt="" loading="lazy">
+      <svg viewBox="0 0 97.5 70.3" focusable="false">
+        <path class="pie__ruta" pathLength="1" d="M68.5 39.8 Q63.5 39 60.5 48.5"/>
+        <path class="pie__ruta" pathLength="1" d="M68.5 39.8 Q58.5 37 57.5 52"/>
+        <path class="pie__ruta" pathLength="1" d="M68.5 39.8 Q50 10 23 13"/>
+        <circle class="pie__pin" cx="60.5" cy="48.5" r="1.1"/>
+        <circle class="pie__pin" cx="57.5" cy="52" r="1.1"/>
+        <circle class="pie__pin" cx="23" cy="13" r="1.2"/>
+        <circle class="pie__pin pie__pin--halo" cx="68.5" cy="39.8" r="3.4"/>
+        <circle class="pie__pin pie__pin--sede" cx="68.5" cy="39.8" r="1.6"/>
+      </svg>
+    </div>
+  </div>
+  {%- include pie-extra.html %}
+  <div class="ancho pie__base">
+    <ul class="pie__legal">
+      {%- for item in site.data.legales %}
+      <li><a href="{{ item.url | relative_url }}">{{ item.texto }}</a></li>
+      {%- endfor %}
+      <li>© {{ site.time | date: '%Y' }} Since Marketing</li>
+    </ul>
+    {%- if site.social %}
+    <ul class="pie__redes">
+      {%- for red in site.social %}{% if red[1] and red[1] != "" %}
+      <li><a href="{{ red[1] }}" rel="nofollow noreferrer noopener" target="_blank" title="{{ site.logo_alt | default: 'Since Marketing' }} en {{ red[0] | capitalize }}">{{ red[0] | capitalize | replace: 'Linkedin', 'LinkedIn' | replace: 'Tiktok', 'TikTok' | replace: 'Youtube', 'YouTube' }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    {%- endif %}
   </div>
 </footer>

@@ -1,0 +1,3 @@
+---
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97.5 70.3"><path fill="none" stroke="#F2F1ED" stroke-opacity=".26" stroke-width=".62" stroke-linecap="round" d="{% include tema/mapa-puntos.txt %}"/></svg>
