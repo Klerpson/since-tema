@@ -1,10 +1,17 @@
 /* Precios en tarjetas: lo nuevo de los paquetes (destacado, sello, precio por unidad, garantía) y las tarifas por servicio (tema/tarifas.html). La base de .paquetes sigue en tema.css. Desde v0.11.4 (2026-12-16).
    Lo pide la página con css: [precios]. Neuromarketing con datos reales: plan destacado en el centro, precio por unidad y microgarantía junto al botón.
-   El movimiento del panel (cruce de 220 ms) sigue en la capa movimiento de tema.css. Tope propio: 0,8 KB con gzip. */
+   El movimiento del panel (cruce de 220 ms) sigue en la capa movimiento de tema.css. Tope propio: 1,4 KB con gzip.
+   Movimiento desde v0.11.8 (referencia 21st: Pricing Plan Tilt 46292, sin React ni Motion): luz que recorre el borde del plan destacado mientras se ve
+   (precios.js le pone .en-vista) y, con mouse desde 900 px, inclinación 3D y elevación, con brillo en el destacado (precios.js pone --rx, --ry, --gx y --gy). */
+
+@property --giro { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --rx { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --ry { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 
 @layer componentes {
   .panel__unidad, .panel__garantia, .tarifa__texto { color: var(--texto-2); }
   .panel--destacado { background: var(--negro); border-color: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --linea: color-mix(in srgb, var(--blanco-d) 14%, transparent); box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--negro) 70%, transparent); }
+  .panel, .tarifa { position: relative; }
   .panel--destacado :focus-visible { outline-color: var(--blanco-d); }
   .panel__sello { padding: 4px 12px; border-radius: 99px; background: var(--amarillo); color: var(--negro); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .panel--destacado .panel__precio b { color: var(--blanco-d); }
@@ -17,4 +24,23 @@
   .tarifa .flecha { margin-top: auto; }
   .tarifa__pago { padding: 2px 10px; border-radius: 99px; background: var(--plata-l); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   @media (min-width: 900px) { .tarifa:last-child:nth-child(3n+1) { grid-column: 1 / -1; } .panel--destacado { margin-block: -12px; padding-block: 38px; } }
+}
+
+@layer movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+    .panel--destacado::before { content: ""; position: absolute; inset: -1px; padding: 2px; border-radius: inherit; background: conic-gradient(from var(--giro), transparent 0 62%, var(--plata), var(--blanco-d) 88%, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: girar 6s linear infinite paused; pointer-events: none; }
+    .panel--destacado.en-vista::before { animation-play-state: running; }
+    @keyframes girar { to { --giro: 360deg; } }
+    @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+      .panel, .tarifa { transition: opacity .22s var(--curva), translate .22s var(--curva), visibility .22s, transform .25s var(--curva), box-shadow .25s var(--curva); }
+      .panel:hover, .tarifa:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition-duration: .22s, .22s, .22s, .15s, .25s; }
+      .panel:hover { box-shadow: 0 24px 40px -28px color-mix(in srgb, var(--negro) 45%, transparent); }
+      .panel--destacado:hover { box-shadow: 0 32px 56px -28px color-mix(in srgb, var(--negro) 80%, transparent); }
+      .tarifa:hover { box-shadow: 0 0 0 1px var(--plata), 0 24px 40px -28px color-mix(in srgb, var(--negro) 45%, transparent); }
+      /* El brillo solo en el destacado: sobre el papel claro se leía como una mancha gris */
+      .panel--destacado::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--blanco-d) 40%, transparent), transparent 60%); mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s var(--curva); pointer-events: none; }
+      .panel--destacado:hover::after { opacity: 1; }
+      .panel--destacado .boton { position: relative; z-index: 1; }
+    }
+  }
 }

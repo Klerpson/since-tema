@@ -9,6 +9,7 @@
     El del medio se lee como la elección segura frente a los extremos (efecto de compromiso). El sello nunca dice «el más vendido» sin ese dato.
   - por_unidad de cada paquete: el precio dividido entre las unidades («$74.000 por creativo») reencuadra la cifra y deja ver qué plan rinde más.
   - garantia: microgarantía bajo el botón de cada panel (por ejemplo «Sin permanencia: pagas mes a mes»), para quitar el miedo a comprometerse.
+  Movimiento (21st Pricing Plan Tilt 46292): con css: [precios], precios.js (una vez por página) inclina la tarjeta con el mouse y enciende la luz del destacado mientras se ve.
 {%- endcomment -%}
 {%- assign pq_grupo = include.grupo | default: "paquete" -%}
 <div class="paquetes">
@@ -57,3 +58,4 @@
   <p class="nota">{{ include.nota }}</p>
   {%- endif %}
 </div>
+{%- if page.css contains "precios" %}{% unless tema_precios_js %}{% assign tema_precios_js = true %}<script src="{{ '/assets/tema/precios.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>{% endunless %}{% endif %}

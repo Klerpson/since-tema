@@ -4,6 +4,7 @@
   El precio de partida grande y la forma de pago a la vista anclan la cifra antes del detalle; la acción principal (cotizar) va fuera, una sola vez.
   Parámetros: items (lista {nombre, cop, pago, unidad, texto, url, enlace, title, sin_precio}).
   - cop: precio de partida en COP; sale con «Desde» y la conversión de tema/precio.html. Sin cop, sale sin_precio (por ejemplo «Precio según el volumen»).
+  Movimiento: con css: [precios], precios.js (una vez por página) inclina la tarjeta con el mouse, como los paquetes.
   - pago: etiqueta de arriba («Mensual», «Pago único»). unidad: texto después del precio («al mes», «más la pauta»).
 {%- endcomment -%}
 <ul class="tarifas">
@@ -25,3 +26,4 @@
   </li>
   {%- endfor %}
 </ul>
+{%- if page.css contains "precios" %}{% unless tema_precios_js %}{% assign tema_precios_js = true %}<script src="{{ '/assets/tema/precios.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>{% endunless %}{% endif %}
