@@ -1,19 +1,33 @@
 {%- comment -%}
-  Testimonios de clientes: vídeos verticales (de _data/testimonios_video.yml del sitio) y citas de texto, en tarjetas como las de casos.
-  El vídeo no se descarga hasta que la persona pulsa play (preload="none" con póster); la transcripción queda en el HTML dentro de <details>.
-  Solo clientes y citas que el sitio tiene documentados. 0 bytes de JS; carga testimonios.css («css: [portada, testimonios]»).
+  Testimonios de clientes en un slider de historias (referencias 21st: Rippling «Customer stories carousel», Materialize y Loom «Customer testimonial carousel»).
+  Cada historia es una tarjeta ancha: el vídeo vertical a la izquierda y la cita en grande a la derecha; la cita sin vídeo va en una placa negra.
+  Se asoma la siguiente; arriba a la derecha van el contador y las flechas, y debajo una barra de segmentos (carrusel.js, 1 KB, solo si hay 2 o más).
+  Sin JS es una fila que se desliza con el dedo o el trackpad (scroll-snap) y todo el texto está en el HTML.
+  El vídeo no se descarga hasta que la persona pulsa play (preload="none" con póster) y se pausa al pasar a otra historia; la transcripción queda dentro de <details>.
+  Solo clientes y citas que el sitio tiene documentados. Carga testimonios.css («css: [portada, testimonios]»).
   Parámetros: id, titulo, intro, videos (true: los vídeos de site.data.testimonios_video), items (lista {cita, nombre, rol}), pie (HTML bajo las tarjetas).
 {%- endcomment -%}
-<section class="banda" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
+{% assign tes_n = include.items | size %}{% if include.videos %}{% assign tes_n = tes_n | plus: site.data.testimonios_video.size %}{% endif %}
+<section class="banda carrusel" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t" data-carrusel>
   <div class="ancho pila">
-    <div class="cabeza aparece">
-      <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
-      {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
+    <div class="carrusel__cabeza">
+      <div class="cabeza aparece">
+        <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
+        {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
+      </div>
+      {%- if tes_n > 1 %}
+      <div class="carrusel__mando" hidden>
+        <span class="carrusel__cuenta" aria-hidden="true"><b>01</b> / {% if tes_n < 10 %}0{% endif %}{{ tes_n }}</span>
+        <button class="carrusel__btn" type="button" data-dir="-1" aria-label="Historia anterior">←</button>
+        <button class="carrusel__btn" type="button" data-dir="1" aria-label="Historia siguiente">→</button>
+      </div>
+      {%- endif %}
     </div>
-    <div class="tes__rejilla">
+  </div>
+  <div class="carrusel__pista" role="region" aria-roledescription="carrusel" aria-label="{{ include.titulo | escape }}" tabindex="0">
       {%- if include.videos %}
       {%- for v in site.data.testimonios_video %}
-      <figure class="tes tes--video aparece">
+      <figure class="tes tes--video" aria-roledescription="historia" aria-label="{{ forloop.index }} de {{ tes_n }}">
         <video controls preload="none" playsinline width="720" height="1280" poster="{{ v.poster_480 | default: v.poster | relative_url }}" title="{{ v.titulo }}" aria-label="Testimonio en vídeo de {{ v.nombre }} ({{ v.duracion_texto }})">
           <source src="{{ v.video | relative_url }}" type="video/mp4">
           <a href="{{ v.video | relative_url }}" title="{{ v.titulo }}">Ver el testimonio de {{ v.nombre }}</a>
@@ -33,18 +47,22 @@
       </figure>
       {%- endfor %}
       {%- endif %}
+      {%- assign tes_v = 0 %}{% if include.videos %}{% assign tes_v = site.data.testimonios_video.size %}{% endif %}
       {%- for t in include.items %}
-      <figure class="tes aparece">
+      <figure class="tes" aria-roledescription="historia" aria-label="{{ forloop.index | plus: tes_v }} de {{ tes_n }}">
         <blockquote><p>{{ t.cita }}</p></blockquote>
-        <figcaption><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}</figcaption>
+        <figcaption data-inicial="{{ t.nombre | strip | slice: 0 }}"><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}</figcaption>
       </figure>
       {%- endfor %}
-    </div>
+  </div>
+  <div class="ancho pila">
+    {%- if tes_n > 1 %}<div class="carrusel__marcas" hidden></div>{% endif %}
     {%- if include.pie %}
     <p class="nota aparece">{{ include.pie }}</p>
     {%- endif %}
   </div>
 </section>
+{%- if tes_n > 1 %}<script src="{{ '/assets/tema/carrusel.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>{% endif %}
 {%- if include.videos %}
 {%- for v in site.data.testimonios_video %}
 {%- capture tes_transcripcion %}{% for linea in v.transcripcion %}{{ linea.texto }} {% endfor %}{% endcapture %}

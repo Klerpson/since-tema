@@ -9,10 +9,13 @@
     texto      parrafos [texto], lista [texto] (lista con ✓ debajo de los párrafos), subtitulo (H3 opcional), externo {texto, url, title, ubicacion} (botón de contorno ↗ a otro sitio), pieza: grupo, pantalla o mapa (con mapa: caja, pines, forma); boton, mensaje, ubicacion.
     pasos      items [{titulo, texto}] numerados con línea (tema/pasos.html); boton, mensaje, ubicacion.
     destacado  placa negra con su pieza: subtitulo (H3), texto, grupo, boton, mensaje, ubicacion (sin titulo H2).
+    indice     tarjetas armadas con las páginas del sitio que llevan la clave del front matter `clave` (ciudad o sector), por orden alfabético;
+               region: nacional (sin geo_region) o internacional (con geo_region); prefijo (texto antes del nombre en el H3, p. ej. «Marketing digital en »);
+               enlace (texto del botón, con [nombre]), pieza (grupo para todas, opcional). Una página nueva con esa clave aparece sola.
     cifras     items de tema/dif.html; boton, mensaje, ubicacion, garantia.
     casos      items de tema/casos.html.
-    faq        items [{pregunta, respuesta}]; json: true emite el FAQPage.
-    cierre     texto, boton, mensaje, ubicacion, garantia.
+    faq        items [{pregunta, respuesta}]; json: true emite el FAQPage; de y por (reemplazo, p. ej. un precio capturado por la página).
+    cierre     texto, boton, mensaje, ubicacion, garantia, sello (true: isotipo que se arma).
   Los textos admiten HTML (enlaces con la ruta escrita completa, sin relative_url).
 {%- endcomment -%}
 {%- assign hb = page.hero_bloque -%}
@@ -76,13 +79,39 @@
     </article>
   </div>
 </section>
+{%- when "indice" %}
+{%- assign ps = site.pages | where_exp: "p", "p[b.clave]" -%}
+{%- if b.region == "nacional" %}{% assign ps = ps | where_exp: "p", "p.geo_region == nil" %}{% elsif b.region == "internacional" %}{% assign ps = ps | where_exp: "p", "p.geo_region" %}{% endif -%}
+{%- assign ps = ps | sort: b.clave %}
+<section class="banda {{ clase }}" id="{{ b.id }}" aria-labelledby="{{ b.id }}-t">
+  <div class="ancho pila">
+    <div class="cabeza aparece">
+      <h2 id="{{ b.id }}-t">{{ b.titulo }}</h2>
+      {%- if b.intro %}<p>{{ b.intro }}</p>{% endif %}
+    </div>
+    <ul class="srv__tarjetas">
+      {%- for p in ps %}
+      {%- assign nombre = p[b.clave] %}
+      <li class="cas__tarjeta srv__tarjeta{% if b.pieza %} cas__tarjeta--arte{% endif %} aparece">
+        {%- if b.pieza %}<div class="cas__arte">{% include tema/grupo.html tipo=b.pieza %}</div>{% endif %}
+        <div class="cas__texto">
+          <span class="srv__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <h3>{{ b.prefijo }}{{ nombre }}</h3>
+          <p>{{ p.excerpt | default: p.description | strip_html }}</p>
+          <a class="boton boton--contorno boton--chico cas__enlace" href="{{ p.url | relative_url }}"><span>{{ b.enlace | default: "Ver [nombre]" | replace: "[nombre]", nombre }}</span></a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
 {%- when "cifras" %}
 {% include tema/dif.html id=b.id titulo=b.titulo intro=b.intro items=b.items boton=b.boton mensaje=b.mensaje ubicacion=b.ubicacion garantia=b.garantia %}
 {%- when "casos" %}
 {% include tema/casos.html id=b.id clase=clase titulo=b.titulo intro=b.intro items=b.items %}
 {%- when "faq" %}
-{% include tema/faq.html id=b.id clase=clase titulo=b.titulo intro=b.intro items=b.items json=b.json %}
+{% include tema/faq.html id=b.id clase=clase titulo=b.titulo intro=b.intro items=b.items json=b.json de=b.de por=b.por %}
 {%- when "cierre" %}
-{% include tema/cierre.html titulo=b.titulo texto=b.texto boton=b.boton mensaje=b.mensaje ubicacion=b.ubicacion garantia=b.garantia %}
+{% include tema/cierre.html titulo=b.titulo texto=b.texto boton=b.boton mensaje=b.mensaje ubicacion=b.ubicacion garantia=b.garantia sello=b.sello %}
 {%- endcase %}
 {%- endfor %}

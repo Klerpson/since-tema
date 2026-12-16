@@ -1,22 +1,55 @@
-/* Testimonios de clientes (tema/testimonios.html): el vídeo ocupa el ancho de su tarjeta con la cita debajo; la cita sin vídeo va en una tarjeta negra.
-   En el celular las tarjetas se deslizan de lado (se asoma la siguiente); desde 900 px van en una fila.
-   Se carga con «css: [portada, testimonios]». Usa las capas y los tokens de tema.css. Tope: 1 KB con gzip. */
+/* Testimonios de clientes (tema/testimonios.html): slider de historias. Cada historia es una tarjeta ancha (vídeo vertical + cita en grande,
+   o cita sola en placa negra) y se asoma la siguiente. Contador, flechas y barra de segmentos con carrusel.js; sin JS se desliza igual.
+   La historia que entra o sale se atenúa con animation-timeline: view(inline) (mejora progresiva, sin mover el texto).
+   Se carga con «css: [portada, testimonios]». Usa las capas y los tokens de tema.css. Tope: 1,6 KB con gzip. */
 
 @layer componentes {
-  .tes__rejilla { display: grid; grid-auto-flow: column; grid-auto-columns: min(84%, 22rem); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-  @media (min-width: 900px) { .tes__rejilla { grid-auto-columns: minmax(0, 1fr); overflow: visible; } }
-  .tes { display: grid; grid-template-rows: auto 1fr; margin: 0; border-radius: var(--radio); overflow: clip; background: var(--carta); box-shadow: 0 0 0 1px var(--plata); scroll-snap-align: start; }
-  .tes video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--negro); }
-  .tes__texto { display: grid; gap: 12px; align-content: start; padding: 20px clamp(20px, 2.4vw, 28px) 24px; }
+  .carrusel { display: grid; gap: clamp(24px, 3vw, 36px); }
+  .carrusel__cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+  .carrusel__mando { display: flex; align-items: center; gap: 10px; }
+  .carrusel__mando[hidden], .carrusel__marcas[hidden] { display: none; }
+  .carrusel__cuenta { margin-right: 6px; color: var(--texto-2); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+  .carrusel__cuenta b { color: var(--negro); }
+  .carrusel__btn { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--negro); border-radius: 50%; background: var(--carta); color: var(--negro); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; transition: background-color .2s, color .2s, opacity .2s; }
+  .carrusel__btn:hover:not(:disabled) { background: var(--negro); color: var(--blanco-d); }
+  .carrusel__btn:disabled { opacity: .3; cursor: default; }
+  .carrusel__pista { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 980px); gap: 16px; margin-inline: calc(-1 * max(5vw, 16px)); padding: 4px calc(max(5vw, 16px) + max(0px, (100% - 1180px) / 2)) 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: calc(max(5vw, 16px) + max(0px, (100% - 2 * max(5vw, 16px) - 1180px) / 2)); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .carrusel__pista::-webkit-scrollbar { display: none; }
+  .carrusel__pista:focus-visible { outline: 2px solid var(--negro); outline-offset: 4px; }
+  .carrusel__marcas { display: flex; gap: 6px; }
+  .carrusel__marca { width: 28px; height: 24px; padding: 0; border: 0; background: linear-gradient(var(--plata) 0 0) center / 100% 3px no-repeat; cursor: pointer; transition: width .3s, background-size .3s; }
+  .carrusel__marca[aria-current] { width: 56px; background-image: linear-gradient(var(--negro) 0 0); }
+
+  .tes { display: grid; margin: 0; border-radius: var(--radio); overflow: clip; background: var(--carta); box-shadow: 0 0 0 1px var(--plata); scroll-snap-align: start; }
+  .tes video { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--negro); }
+  .tes__texto { display: grid; gap: 16px; align-content: center; padding: 24px clamp(20px, 3vw, 48px) 28px; }
   .tes blockquote { margin: 0; }
-  .tes blockquote p { font-size: 17px; line-height: 1.5; }
+  .tes blockquote p { font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
   .tes figcaption { display: grid; gap: 2px; }
   .tes figcaption span { color: var(--texto-2); font-size: var(--t-s); }
   .tes__transcripcion { font-size: var(--t-s); color: var(--texto-2); }
   .tes__transcripcion summary { cursor: pointer; color: var(--negro); font-weight: 700; min-height: 32px; }
   .tes__transcripcion p { margin-top: 8px; }
-  /* Cita sin vídeo: tarjeta negra, comilla amarilla grande y la frase en grande */
-  .tes:not(.tes--video) { grid-template-rows: 1fr auto; gap: 24px; padding: clamp(24px, 3vw, 36px); background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); box-shadow: none; }
-  .tes:not(.tes--video) blockquote p { font-size: clamp(21px, 2vw, 26px); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
-  .tes:not(.tes--video) blockquote p::before { content: "“" / ""; display: block; height: .62em; color: var(--amarillo); font-size: 120px; font-weight: 900; line-height: .9; }
+  @media (min-width: 760px) { .tes--video { grid-template-columns: minmax(240px, 36%) 1fr; } .tes--video video { aspect-ratio: auto; min-height: 420px; } }
+  /* Cita sin vídeo: placa negra, comilla amarilla grande y la frase en grande */
+  .tes:not(.tes--video) { grid-template-rows: 1fr auto; gap: 24px; padding: clamp(28px, 4vw, 52px); background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); box-shadow: none; }
+  .tes:not(.tes--video) blockquote p { max-width: 34ch; font-size: clamp(21px, 2.3vw, 30px); }
+  .tes:not(.tes--video) blockquote p::before { content: "“" / ""; display: block; height: .55em; color: var(--amarillo); font-size: 110px; font-weight: 900; line-height: .9; }
+  .tes:not(.tes--video) figcaption { grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .tes:not(.tes--video) figcaption::before { content: attr(data-inicial) / ""; grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--blanco-d); color: var(--negro); font-size: 22px; font-weight: 900; }
+  @media (min-width: 900px) {
+    .tes:not(.tes--video) { grid-template-columns: minmax(0, 1fr) 240px; grid-template-rows: auto; align-items: end; column-gap: 48px; }
+    .tes:not(.tes--video) figcaption { grid-template-columns: 1fr; row-gap: 4px; padding-left: 28px; border-left: 1px solid color-mix(in srgb, var(--blanco-d) 20%, transparent); }
+    .tes:not(.tes--video) figcaption::before { grid-row: auto; width: 72px; height: 72px; margin-bottom: 12px; font-size: 30px; }
+  }
+}
+
+@layer movimiento {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tes { animation: tes-entra linear both, tes-sale linear both; animation-timeline: view(inline), view(inline); animation-range: entry 0% entry 100%, exit 0% exit 100%; }
+      @keyframes tes-entra { from { opacity: .35; scale: .94; } }
+      @keyframes tes-sale { to { opacity: .35; scale: .94; } }
+    }
+  }
 }
