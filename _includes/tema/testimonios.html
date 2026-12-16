@@ -5,7 +5,8 @@
   Sin JS es una fila que se desliza con el dedo o el trackpad (scroll-snap) y todo el texto está en el HTML.
   El vídeo no se descarga hasta que la persona pulsa play (preload="none" con póster) y se pausa al pasar a otra historia; la transcripción queda dentro de <details>.
   Solo clientes y citas que el sitio tiene documentados. Carga testimonios.css («css: [portada, testimonios]»).
-  Parámetros: id, titulo, intro, videos (true: los vídeos de site.data.testimonios_video), items (lista {cita, nombre, rol}), pie (HTML bajo las tarjetas).
+  Parámetros: id, titulo, intro, videos (true: los vídeos de site.data.testimonios_video), items (lista {cita, nombre, rol, url, fuente}), pie (HTML bajo las tarjetas).
+  url (opcional, de v0.9.6) enlaza la cita con la opinión original, por ejemplo la reseña en la ficha de Google; fuente nombra el sitio del enlace (por defecto «Google»).
 {%- endcomment -%}
 {% assign tes_n = include.items | size %}{% if include.videos %}{% assign tes_n = tes_n | plus: site.data.testimonios_video.size %}{% endif %}
 <section class="banda carrusel" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t" data-carrusel>
@@ -51,7 +52,7 @@
       {%- for t in include.items %}
       <figure class="tes" aria-roledescription="historia" aria-label="{{ forloop.index | plus: tes_v }} de {{ tes_n }}">
         <blockquote><p>{{ t.cita }}</p></blockquote>
-        <figcaption data-inicial="{{ t.nombre | strip | slice: 0 }}"><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}</figcaption>
+        <figcaption data-inicial="{{ t.nombre | strip | slice: 0 }}"><strong>{{ t.nombre }}</strong>{% if t.rol %} <span>{{ t.rol }}</span>{% endif %}{% if t.url %}{% assign tes_fuente = t.fuente | default: "Google" %} <a class="tes__fuente" href="{{ t.url }}" target="_blank" rel="noopener" title="Opinión de {{ t.nombre }} en {{ tes_fuente }}">Ver la opinión en {{ tes_fuente }} ↗</a>{% endif %}</figcaption>
       </figure>
       {%- endfor %}
   </div>
