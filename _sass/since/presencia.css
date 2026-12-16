@@ -30,6 +30,8 @@
     .presencia__cuerpo { grid-template-columns: minmax(0, 1fr); }
     .etq { font-size: 11px; }
   }
+  /* En celulares angostos la etiqueta de Bogotá sube sobre su punto: a la derecha se salía 7 px a 320 */
+  @media (max-width: 420px) { .etq--bog { translate: -50% calc(-100% - 8px); } }
 }
 
 @layer movimiento {
