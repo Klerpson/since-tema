@@ -11,7 +11,7 @@
     destacado  placa negra con su pieza: subtitulo (H3), texto, grupo, boton, mensaje, ubicacion (sin titulo H2).
     indice     tarjetas armadas con las páginas del sitio que llevan la clave del front matter `clave` (ciudad o sector), por orden alfabético;
                region: nacional (sin geo_region) o internacional (con geo_region); prefijo (texto antes del nombre en el H3, p. ej. «Marketing digital en »);
-               enlace (texto del botón, con [nombre]), pieza (grupo para todas, opcional). Una página nueva con esa clave aparece sola.
+               enlace (texto del botón, con [nombre]), pieza (grupo para todas, opcional). Una página nueva con esa clave aparece sola; la página actual no se lista.
     cifras     items de tema/dif.html; boton, mensaje, ubicacion, garantia.
     casos      items de tema/casos.html.
     faq        items [{pregunta, respuesta}]; json: true emite el FAQPage; de y por (reemplazo, p. ej. un precio capturado por la página).
@@ -80,7 +80,7 @@
   </div>
 </section>
 {%- when "indice" %}
-{%- assign ps = site.pages | where_exp: "p", "p[b.clave]" -%}
+{%- assign ps = site.pages | where_exp: "p", "p[b.clave]" | where_exp: "p", "p.url != page.url" -%}
 {%- if b.region == "nacional" %}{% assign ps = ps | where_exp: "p", "p.geo_region == nil" %}{% elsif b.region == "internacional" %}{% assign ps = ps | where_exp: "p", "p.geo_region" %}{% endif -%}
 {%- assign ps = ps | sort: b.clave %}
 <section class="banda {{ clase }}" id="{{ b.id }}" aria-labelledby="{{ b.id }}-t">
