@@ -1,7 +1,7 @@
 {%- comment -%}
   Casos en tarjetas (referencia 21st: Bento Grid casestudy-5 2201): toda la tarjeta es enlace cuando trae url. Solo casos documentados en la ficha.
   Parámetros: items (lista {etiqueta, titulo, texto, url, externo, enlace, ubicacion, imagen, alt, title, grupo}), titulo, intro, id, clase, pie (HTML bajo las tarjetas).
-  grupo (web, redes, pauta, seo, salud): la pieza del servicio en una franja negra arriba de la tarjeta; se arma al bajar (portada.css).
+  grupo (web, redes, pauta, seo, salud) o pantalla (tipos de tema/pantalla.html): la pieza en una franja negra arriba de la tarjeta; se arma al bajar (portada.css).
   imagen: captura real (con alt y title); la tarjeta pasa a dos columnas desde 820 px.
 {%- endcomment -%}
 <section class="banda{% if include.clase %} {{ include.clase }}{% endif %}" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
@@ -9,8 +9,8 @@
     <div class="cabeza"><h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>{% if include.intro %}<p>{{ include.intro }}</p>{% endif %}</div>
     <div class="cas__rejilla">
       {%- for c in include.items %}
-      <article class="cas__tarjeta{% if c.imagen %} cas__tarjeta--foto{% elsif c.grupo %} cas__tarjeta--arte{% endif %}">
-        {%- if c.grupo and c.imagen == nil %}<div class="cas__arte">{% include tema/grupo.html tipo=c.grupo %}</div>{% endif %}
+      <article class="cas__tarjeta{% if c.imagen %} cas__tarjeta--foto{% elsif c.grupo or c.pantalla %} cas__tarjeta--arte{% endif %}">
+        {%- if c.imagen == nil %}{% if c.grupo %}<div class="cas__arte">{% include tema/grupo.html tipo=c.grupo %}</div>{% elsif c.pantalla %}<div class="cas__arte">{% include tema/pantalla.html tipo=c.pantalla %}</div>{% endif %}{% endif %}
         <div class="cas__texto">
           <span class="cas__etiqueta">{{ c.etiqueta }}</span>
           <h3>{{ c.titulo }}</h3>

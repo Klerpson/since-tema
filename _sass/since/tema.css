@@ -137,6 +137,7 @@
   .cas__foto { border-radius: var(--radio-s); box-shadow: 0 0 0 1px var(--plata); }
   /* Tres tarjetas: una fila de tres desde 900 px, nunca dos arriba y una sola abajo */
   @media (min-width: 900px) { .cas__rejilla:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .cas__rejilla:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   /* Tarjeta con pieza: franja negra con el grupo del servicio, la etiqueta encima y el enlace siempre al pie */
   .cas__tarjeta--arte { grid-template-rows: auto 1fr; gap: 0; padding: 0; overflow: clip; }
   .cas__arte { display: grid; place-items: center; height: 200px; background: var(--negro); }
