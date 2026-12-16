@@ -70,6 +70,8 @@
   .highlighted-title > .grupo { --c1: var(--negro); --fondo: var(--blanco); margin: 24px auto 0; }
   .bg_cta .highlighted-title > .grupo { --c1: var(--blanco-d); --fondo: var(--negro); }
   :is(.two_columns, .text-left) > .highlighted-title > .grupo, .highlighted-title.text-left > .grupo { margin-inline: 0; }
+  /* En los posts, la pieza va bajo el H2 o H3 que abre un tramo largo, centrada en la columna del texto */
+  .post_content .flow > .grupo { --c1: var(--negro); --fondo: var(--blanco); margin-inline: auto; }
 
   /* Astronauta recortado (sin fondo): flota suelto junto al texto; el borde de abajo se desvanece porque varias ilustraciones vienen cortadas */
   .astro { justify-self: center; width: auto; max-width: min(78%, 22rem); max-height: 28rem; mask-image: linear-gradient(#000 76%, #0000); }
