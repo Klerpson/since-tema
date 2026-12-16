@@ -1,0 +1,87 @@
+{%- comment -%}
+  Página armada solo con datos: industrias, ciudades y cualquier landing de los tres sitios. El cuerpo de la página es
+  {% include tema/bloques.html %} y todo sale del front matter, así el diseño vive en el tema y cada sitio pone el texto.
+  La página carga css: [portada, secciones].
+  hero_bloque: {h1, h1_marca, texto, boton, mensaje, ubicacion, garantia, secundario, secundario_url, secundario_ubicacion, pantalla}
+  bloques: lista; cada uno lleva tipo, id (único en la página), titulo (H2), intro (opcional) y plata: true para la franja gris.
+    filas      items [{titulo, texto, grupo o pantalla}]: filas con pieza al lado; boton, mensaje, ubicacion (opcionales, de contorno).
+    tarjetas   items como tema/srv.html (titulo, texto, grupo o pantalla, url y enlace opcionales, precio).
+    texto      parrafos [texto], lista [texto] (lista con ✓ debajo de los párrafos), subtitulo (H3 opcional), pieza: grupo, pantalla o mapa (con mapa: caja, pines, forma); boton, mensaje, ubicacion.
+    pasos      items [{titulo, texto}] numerados con línea (tema/pasos.html); boton, mensaje, ubicacion.
+    destacado  placa negra con su pieza: subtitulo (H3), texto, grupo, boton, mensaje, ubicacion (sin titulo H2).
+    cifras     items de tema/dif.html; boton, mensaje, ubicacion, garantia.
+    casos      items de tema/casos.html.
+    faq        items [{pregunta, respuesta}]; json: true emite el FAQPage.
+    cierre     texto, boton, mensaje, ubicacion, garantia.
+  Los textos admiten HTML (enlaces con la ruta escrita completa, sin relative_url).
+{%- endcomment -%}
+{%- assign hb = page.hero_bloque -%}
+{%- if hb %}
+{% include tema/hero.html h1=hb.h1 h1_marca=hb.h1_marca texto=hb.texto boton=hb.boton mensaje=hb.mensaje ubicacion=hb.ubicacion garantia=hb.garantia secundario=hb.secundario secundario_url=hb.secundario_url secundario_ubicacion=hb.secundario_ubicacion pantalla=hb.pantalla %}
+{%- endif %}
+{%- for b in page.bloques %}
+{%- capture clase %}{% if b.plata %}banda--plata{% endif %}{% endcapture %}
+{%- case b.tipo %}
+{%- when "filas" %}
+<section class="banda {{ clase }}" id="{{ b.id }}" aria-labelledby="{{ b.id }}-t">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="{{ b.id }}-t">{{ b.titulo }}</h2>
+      {%- if b.intro %}<p>{{ b.intro }}</p>{% endif %}
+      {%- if b.boton %}<div class="cta">{% include tema/boton-cta.html texto=b.boton mensaje=b.mensaje ubicacion=b.ubicacion clase="boton--contorno" %}</div>{% endif %}
+    </div>
+    <ul class="filas aparece">
+      {%- for f in b.items %}
+      <li class="filas__item">{% if f.grupo %}{% include tema/grupo.html tipo=f.grupo %}{% elsif f.pantalla %}{% include tema/pantalla.html tipo=f.pantalla %}{% endif %}<div><h3>{{ f.titulo }}</h3><p>{{ f.texto }}</p></div></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- when "tarjetas" %}
+{% include tema/srv.html id=b.id clase=clase titulo=b.titulo intro=b.intro items=b.items %}
+{%- when "texto" %}
+<section class="banda {{ clase }}" id="{{ b.id }}" aria-labelledby="{{ b.id }}-t">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="{{ b.id }}-t">{{ b.titulo }}</h2>
+      {%- if b.grupo %}{% include tema/grupo.html tipo=b.grupo %}{% elsif b.pantalla %}{% include tema/pantalla.html tipo=b.pantalla %}{% elsif b.mapa %}{% include tema/mapa.html caja=b.mapa.caja pines=b.mapa.pines forma=b.mapa.forma etiqueta=b.mapa.etiqueta %}{% endif %}
+    </div>
+    <div class="pila aparece">
+      {%- if b.subtitulo %}<h3>{{ b.subtitulo }}</h3>{% endif %}
+      {%- for p in b.parrafos %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+      {%- if b.lista %}
+      <ul class="mes__lista">
+        {%- for l in b.lista %}<li>{{ l }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if b.boton %}<div class="cta">{% include tema/boton-cta.html texto=b.boton mensaje=b.mensaje ubicacion=b.ubicacion clase="boton--contorno" %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{%- when "pasos" %}
+{% include tema/pasos.html id=b.id titulo=b.titulo intro=b.intro pasos=b.items enlace=b.boton mensaje=b.mensaje ubicacion=b.ubicacion %}
+{%- when "destacado" %}
+<section class="banda {{ clase }}" id="{{ b.id }}">
+  <div class="ancho">
+    <article class="cas__tarjeta destacado aparece">
+      {%- if b.grupo %}{% include tema/grupo.html tipo=b.grupo %}{% endif %}
+      <div class="cas__texto">
+        <h3>{{ b.subtitulo }}</h3>
+        <p>{{ b.texto }}</p>
+        {%- if b.boton %}{% include tema/boton-cta.html texto=b.boton mensaje=b.mensaje ubicacion=b.ubicacion %}{% endif %}
+      </div>
+    </article>
+  </div>
+</section>
+{%- when "cifras" %}
+{% include tema/dif.html id=b.id titulo=b.titulo intro=b.intro items=b.items boton=b.boton mensaje=b.mensaje ubicacion=b.ubicacion garantia=b.garantia %}
+{%- when "casos" %}
+{% include tema/casos.html id=b.id clase=clase titulo=b.titulo intro=b.intro items=b.items %}
+{%- when "faq" %}
+{% include tema/faq.html id=b.id clase=clase titulo=b.titulo intro=b.intro items=b.items json=b.json %}
+{%- when "cierre" %}
+{% include tema/cierre.html titulo=b.titulo texto=b.texto boton=b.boton mensaje=b.mensaje ubicacion=b.ubicacion garantia=b.garantia %}
+{%- endcase %}
+{%- endfor %}

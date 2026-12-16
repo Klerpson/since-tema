@@ -37,6 +37,11 @@
   .mes__lista li { display: flex; align-items: center; gap: 12px; }
   .mes__lista li::before { content: "✓" / ""; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--negro); color: var(--blanco-d); font-size: 14px; font-weight: 700; }
   .mes__gancho { font-size: clamp(20px, 2vw, 24px); font-weight: 700; line-height: 1.35; color: var(--negro); }
+  /* Destacado de tema/bloques.html: placa negra con la pieza a la izquierda */
+  .destacado { background: var(--negro); color: var(--blanco-d); --texto-2: var(--texto-d); --c1: var(--blanco-d); --fondo: var(--negro); box-shadow: none; justify-items: center; }
+  .destacado .cas__texto { justify-items: start; }
+  .destacado h3 { font-size: clamp(22px, 2.4vw, 30px); }
+  @media (min-width: 900px) { .destacado { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; padding: 48px; } }
   /* Canales de contacto: WhatsApp en placa negra con el chat que se arma, y el resto con el dato grande para copiar o tocar */
   .canales { display: grid; gap: 16px; }
   .canal { align-content: start; }

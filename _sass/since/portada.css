@@ -112,6 +112,18 @@
   .gp-tinta { top: 96px; left: 8px; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--fondo); background: var(--c1); }
   .gp-tinta:nth-child(3) { left: 54px; background: var(--c2); }
   .gp-tinta:nth-child(4) { left: 100px; background: var(--ac); }
+  /* Negocios locales: carta con plato, ficha de Google con estrellas y ubicación, y calendario de reservas */
+  .gp-carta { left: 8px; top: 18px; width: 72px; height: 112px; border: 4px solid var(--c1); border-radius: 10px; background: repeating-linear-gradient(var(--c2) 0 6px, #0000 6px 18px) 12px 18px / 40px 78px no-repeat; }
+  .gp-plato { left: 76px; top: 58px; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle, var(--ac) 0 30%, var(--fondo) 31% 40%, var(--c1) 41%); }
+  .gp-vapor { left: 98px; top: 20px; width: 6px; height: 26px; border-radius: 3px; background: var(--c2); box-shadow: 14px -6px 0 var(--c2), 28px 0 0 var(--c2); }
+  .gp-ficha { left: 6px; top: 34px; width: 122px; height: 92px; border: 4px solid var(--c1); border-radius: 12px; background: linear-gradient(var(--c2) 0 0) 14px 16px / 60px 8px no-repeat, linear-gradient(var(--c2) 0 0) 14px 32px / 84px 6px no-repeat; }
+  .gp-estrellas { left: 20px; top: 96px; width: 96px; height: 14px; background: radial-gradient(circle, var(--ac) 0 6px, #0000 6.5px) 0 50% / 19px 14px repeat-x; }
+  .gp-ubica { left: 108px; top: 8px; width: 42px; height: 42px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--ac); }
+  .gp-ubica::after { inset: 12px; border-radius: 50%; background: var(--fondo); }
+  .gp-cal { left: 10px; top: 20px; width: 112px; height: 106px; border: 4px solid var(--c1); border-radius: 12px; background: linear-gradient(var(--c1) 0 0) 0 0 / 100% 20px no-repeat; }
+  .gp-dias { left: 24px; top: 56px; width: 88px; height: 58px; background: radial-gradient(circle, var(--c2) 0 5px, #0000 5.5px) 0 0 / 22px 19px; }
+  .gp-visto2 { left: 104px; top: 88px; width: 48px; height: 48px; border-radius: 50%; background: var(--ac); }
+  .gp-visto2::after { left: 17px; top: 9px; width: 11px; height: 21px; border: solid var(--fondo); border-width: 0 5px 5px 0; rotate: 45deg; }
   /* Piezas de las cifras (tema/dif.html): cien puntos, ocho barras en escalera y los cuatro grupos de servicios */
   .dif__pieza { position: relative; min-height: 104px; margin-bottom: 16px; }
   .dif__pieza--matriz > i { position: absolute; left: 0; bottom: 0; width: 96px; height: 96px; background: radial-gradient(circle, var(--amarillo) 3px, #0000 3.5px) 0 0 / 9.6px 9.6px; }
