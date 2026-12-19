@@ -1,4 +1,4 @@
-/* Tema Since v0.11.9 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.11.10 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -230,13 +230,17 @@
   .opcion:has(input:focus-visible) { outline: 3px solid var(--negro); outline-offset: 3px; }
   .opcion:has(input:checked) .pendiente { background: var(--negro-2); color: inherit; }
   .paquetes__paneles { display: grid; }
-  .panel { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radio); background: var(--carta); border: 1px solid var(--plata); visibility: hidden; opacity: 0; translate: 0 10px; }
+  .panel { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(24px, 2.8vw, 34px); border-radius: var(--radio); background: var(--carta); border: 1px solid var(--plata); visibility: hidden; opacity: 0; translate: 0 10px; }
+  .panel h3 { font-size: 22px; }
+  .panel__para { min-height: 2lh; }
   .panel__para, .panel__precio { color: var(--texto-2); }
-  .panel__precio b { color: var(--negro); font-size: clamp(32px, 4vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
-  .panel__lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .panel__lista li { position: relative; padding-left: 22px; }
-  .panel__lista li::before { content: "✓" / ""; position: absolute; left: 0; font-weight: 900; }
-  .panel .boton { margin-top: auto; }
+  .panel__precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 4px; }
+  .panel__precio b { color: var(--negro); font-size: clamp(36px, 4.2vw, 48px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+  .panel__lista { display: grid; gap: 12px; align-self: stretch; margin: 4px 0 12px; padding: 20px 0 0; border-top: 1px solid var(--linea); list-style: none; }
+  .panel__lista li { position: relative; padding-left: 28px; }
+  .panel__lista li::before { content: "✓" / ""; position: absolute; left: 2px; font-weight: 900; color: var(--check, var(--negro)); }
+  .panel .boton { margin-top: auto; align-self: stretch; }
+  .panel .boton--contorno::after { content: none; }
   .paquetes:has(.opcion:nth-of-type(1) :checked) .panel:nth-of-type(1), .paquetes:has(.opcion:nth-of-type(2) :checked) .panel:nth-of-type(2),
   .paquetes:has(.opcion:nth-of-type(3) :checked) .panel:nth-of-type(3), .paquetes:has(.opcion:nth-of-type(4) :checked) .panel:nth-of-type(4),
   .paquetes:has(.opcion:nth-of-type(5) :checked) .panel:nth-of-type(5) { visibility: visible; opacity: 1; translate: none; z-index: 1; }

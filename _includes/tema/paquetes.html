@@ -9,6 +9,7 @@
     El del medio se lee como la elección segura frente a los extremos (efecto de compromiso). El sello nunca dice «el más vendido» sin ese dato.
   - por_unidad de cada paquete: el precio dividido entre las unidades («$74.000 por creativo») reencuadra la cifra y deja ver qué plan rinde más.
   - garantia: microgarantía bajo el botón de cada panel (por ejemplo «Sin permanencia: pagas mes a mes»), para quitar el miedo a comprometerse.
+  Diseño de tarjeta desde v0.11.10 (referencia de Sebastián, 18-dic-2026): sello arriba a la derecha, precio grande con la unidad al lado, línea divisoria, lista con ✓ y botón a todo el ancho; el destacado lleva el botón sólido y los demás el de contorno.
   Movimiento (21st Pricing Plan Tilt 46292): con css: [precios], precios.js (una vez por página) inclina la tarjeta con el mouse y enciende la luz del destacado mientras se ve.
 {%- endcomment -%}
 {%- assign pq_grupo = include.grupo | default: "paquete" -%}
@@ -47,7 +48,8 @@
       {%- capture msg %}{{ include.mensaje_base }} {{ p.nombre }}.{% endcapture %}
       {%- capture pq_texto %}{% if p.boton %}{{ p.boton }}{% else %}{{ include.boton | default: "Quiero" }} {{ p.nombre }}{% endif %}{% endcapture %}
       {%- capture pq_ubic %}{{ include.ubicacion }}-{{ p.id }}{% endcapture %}
-      {% include tema/boton-cta.html texto=pq_texto mensaje=msg ubicacion=pq_ubic %}
+      {%- if p.id == include.destacado %}{% assign pq_clase = nil %}{% else %}{% assign pq_clase = "boton--contorno" %}{% endif %}
+      {% include tema/boton-cta.html texto=pq_texto mensaje=msg ubicacion=pq_ubic clase=pq_clase %}
       {%- if include.garantia %}
       <p class="panel__garantia">{{ include.garantia }}</p>
       {%- endif %}
