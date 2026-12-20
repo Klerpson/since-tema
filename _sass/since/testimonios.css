@@ -55,3 +55,27 @@
     }
   }
 }
+
+/* Reseñas de Google (tema/resenas.html, desde v0.11.11) */
+@layer componentes {
+  .resenas__cabeza { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+  .resenas__resumen { display: grid; grid-template-columns: auto auto; gap: 2px 12px; align-items: center; padding: 18px 22px; border-radius: var(--radio); background: var(--negro); color: var(--blanco-d); text-decoration: none; }
+  .resenas__resumen b { grid-row: span 2; font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+  .resenas__resumen span:not(.resenas__estrellas) { font-size: 14px; color: var(--texto-d); }
+  .resenas__resumen .resenas__ver { grid-column: 1 / -1; margin-top: 8px; font-weight: 700; color: var(--amarillo); }
+  .resenas__estrellas { color: var(--amarillo); font-size: 18px; letter-spacing: 2px; }
+  .resenas__muro { columns: 3 300px; column-gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .resenas__tarjeta { break-inside: avoid; margin-bottom: 16px; }
+  .resenas__tarjeta figure { display: grid; gap: 12px; margin: 0; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radio); background: var(--carta); box-shadow: 0 0 0 1px var(--plata); }
+  .resenas__tarjeta figcaption { display: flex; gap: 12px; align-items: center; }
+  .resenas__tarjeta figcaption > span:last-child { display: grid; }
+  .resenas__tarjeta small { font-size: 13px; color: var(--texto-2); }
+  .resenas__inicial { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--negro); color: var(--amarillo); font-weight: 800; }
+  .resenas__tarjeta:nth-child(3n+2) .resenas__inicial { background: var(--amarillo); color: var(--negro); }
+  .resenas__tarjeta:nth-child(3n) .resenas__inicial { background: var(--plata-l); color: var(--negro); }
+  .resenas__tarjeta blockquote { margin: 0; }
+  .resenas__tarjeta blockquote p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; margin: 0; }
+  .resenas__enlace { justify-self: start; font-size: 14px; font-weight: 700; color: var(--negro); }
+  .resenas__pie { font-size: var(--t-s); color: var(--texto-2); }
+  @media (max-width: 760px) { .resenas__cabeza { grid-template-columns: minmax(0, 1fr); } .resenas__resumen { justify-self: start; } }
+}

@@ -1,4 +1,4 @@
-/* Tema Since v0.11.10 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
+/* Tema Since v0.11.11 (diseño de la vista previa de México del 2026-12-10), compartido por Colombia, Ecuador y México. Papel blanco roto con franjas plata; el negro en la barra, las placas y el pie;
    el amarillo #FFC302 solo en la conversión y en el marcador del H1. Roboto alojada. Tope: 6 KB con gzip (interactividad-wow-seo). */
 
 @layer tokens, base, compat, primitivas, componentes, movimiento;
@@ -76,12 +76,20 @@
   .cabecera__barra { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px max(5vw, 16px, calc((100% - 1180px) / 2)); }
   .cabecera__logo img { width: 108px; }
   .menu { background: var(--blanco); border-bottom: 1px solid var(--plata); }
-  /* menu.js pone .menu-oculto al bajar y lo quita apenas se sube; con el foco dentro, el menú se queda */
-  .menu-oculto .menu:not(:focus-within) { translate: 0 -100%; opacity: 0; }
   .menu__lista { display: flex; gap: 4px 24px; margin-block: 0; padding: 0 max(5vw, 16px, calc((100% - 1180px) / 2)); list-style: none; overflow-x: auto; scrollbar-width: none; }
   .menu__lista > li { flex: none; }
   .menu a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--texto-2); text-decoration: none; white-space: nowrap; }
   .menu a[aria-current] { color: var(--negro); font-weight: 700; box-shadow: 0 -2px 0 var(--negro) inset; }
+  .menu__sub { display: none; }
+  @media (min-width: 900px) and (hover: hover) {
+    .menu__lista { overflow: visible; }
+    .menu__item--sub { position: relative; }
+    .menu__item--sub > a::after { content: "▾" / ""; margin-left: 6px; font-size: 11px; }
+    .menu__sub { position: absolute; top: 100%; left: -18px; display: grid; min-width: 280px; margin: 0; padding: 8px; list-style: none; border-radius: var(--radio-s); background: var(--carta); box-shadow: 0 0 0 1px var(--plata), 0 18px 40px -18px #0004; opacity: 0; visibility: hidden; translate: 0 6px; transition: .16s var(--curva); transition-property: opacity, translate, visibility; }
+    .menu__item--sub:is(:hover, :focus-within) > .menu__sub { opacity: 1; visibility: visible; translate: 0; }
+    .menu__sub a { display: flex; min-height: 40px; padding: 0 12px; border-radius: 8px; color: var(--negro); }
+    .menu__sub a:hover { background: var(--plata-l); }
+  }
 
   /* Hero: el texto convierte y la foto real va debajo; --lado pone un teléfono o una tarjeta a la derecha desde 900 px */
   .hero { padding: clamp(40px, 5vw, 72px) max(5vw, 16px) var(--esp); background: linear-gradient(var(--blanco) 55%, var(--plata-xl)); }
@@ -160,6 +168,10 @@
   .cas__etiqueta { justify-self: start; padding: 4px 12px; border-radius: 99px; background: var(--plata-l); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .cas__texto { display: grid; gap: 12px; align-content: start; justify-items: start; }
   .cas__texto p { color: var(--texto-2); }
+  .cas__cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; align-self: stretch; margin: 0; padding-top: 14px; border-top: 1px solid var(--linea); }
+  .cas__cifras div { display: flex; flex-direction: column-reverse; }
+  .cas__cifras dd { margin: 0; font-size: clamp(24px, 2.4vw, 30px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; color: var(--negro); }
+  .cas__cifras dt { font-size: 13px; color: var(--texto-2); }
   .cas__enlace::before { content: ""; position: absolute; inset: 0; }
   .cas__foto { border-radius: var(--radio-s); box-shadow: 0 0 0 1px var(--plata); }
   /* Tres tarjetas: una fila de tres desde 900 px, nunca dos arriba y una sola abajo */
@@ -357,7 +369,6 @@
       .tel { opacity: 0; translate: 0 24px; }
       .tel__pieza { opacity: 0; translate: 0 10px; }
     }
-    .menu { transition: translate .3s var(--curva), opacity .3s var(--curva); }
     /* Al llegar por un ancla (#paquetes), el H2 se subraya una vez */
     :target .cabeza h2 { background: linear-gradient(var(--plata-d) 0 0) 0 100% / 100% 3px no-repeat; animation: subrayar .3s var(--curva); }
 

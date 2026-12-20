@@ -176,6 +176,10 @@
   .bento__t:last-child { grid-column: 1 / -1; }
   :is(.bento__t:nth-child(2), .bento__t:last-child) .grupo { order: 1; }
   .bento__t > .grupo { justify-self: end; }
+  .bento:has(.bento__t--par) > .bento__t:first-child { grid-row: auto; }
+  .bento:has(.bento__t--par) > .bento__t:first-child > .grupo { zoom: 1.1; }
+  .bento > .bento__t--par { grid-column: span 6; grid-template-columns: minmax(0, 1fr) auto; align-items: end; align-content: end; }
+  .bento__t--par .grupo { order: 1; }
   .bento__t:first-child { background: var(--amarillo); color: var(--negro); --texto-2: #3A3104; }
   .bento__t:first-child > .grupo { --c1: var(--negro); --c2: #6B5A12; --ac: #fff; --fondo: var(--amarillo); }
   .bento__t:first-child :focus-visible { outline-color: var(--negro); }

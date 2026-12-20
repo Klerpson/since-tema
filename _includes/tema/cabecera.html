@@ -1,5 +1,6 @@
 {%- comment -%}
-  Barra fija en negro roto con el logo (SVG para fondo oscuro) y un solo CTA compacto. Debajo, el menú en blanco roto, que se oculta al bajar (CSS con scroll()).
+  Barra fija en negro roto con el logo (SVG para fondo oscuro) y un solo CTA compacto. Debajo, el menú en blanco roto, siempre visible al bajar (desde v0.11.11; antes se ocultaba).
+  desplegable: true en un elemento con hijos lo abre al pasar el mouse en escritorio (desde v0.11.11); en el celular el enlace va al índice.
   El menú sale de _data/menu.yml del sitio y el alt del logo de logo_alt en _config.yml.
   Un elemento con hijos (lista {texto, url, title}) muestra aquí solo su enlace al índice de la sección; los hijos van en el pie.
   Marca la sección con aria-current="true" cuando la página es uno de sus hijos o empieza por su prefijo (opcional).
@@ -18,7 +19,14 @@
       {%- assign mn_seccion = false -%}
       {%- for h in item.hijos %}{% if h.url == page.url %}{% assign mn_seccion = true %}{% endif %}{% endfor -%}
       {%- if item.prefijo and page.url contains item.prefijo %}{% assign mn_seccion = true %}{% endif %}
-      <li><a href="{{ item.url | relative_url }}"{% if item.title %} title="{{ item.title }}"{% endif %}{% if page.url == item.url %} aria-current="page"{% elsif mn_seccion %} aria-current="true"{% endif %}>{{ item.texto }}</a></li>
+      <li{% if item.desplegable and item.hijos %} class="menu__item--sub"{% endif %}><a href="{{ item.url | relative_url }}"{% if item.title %} title="{{ item.title }}"{% endif %}{% if page.url == item.url %} aria-current="page"{% elsif mn_seccion %} aria-current="true"{% endif %}>{{ item.texto }}</a>
+        {%- if item.desplegable and item.hijos %}
+        <ul class="menu__sub">
+          {%- for h in item.hijos %}
+          <li><a href="{{ h.url | relative_url }}"{% if h.title %} title="{{ h.title }}"{% endif %}{% if page.url == h.url %} aria-current="page"{% endif %}>{{ h.texto }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}</li>
       {%- endfor %}
       {%- include menu-extra.html %}
     </ul>

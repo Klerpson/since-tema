@@ -1,7 +1,8 @@
 {%- comment -%}
   Servicios en tarjetas con su grupo de piezas (prototipo aprobado el 2026-12-10): fondo blanco, tarjetas negras y la primera en amarillo.
   Las dos primeras van anchas y el resto en tres columnas. Cada grupo se arma pieza por pieza al entrar; el texto está completo en el HTML.
-  Parámetros: items (lista {titulo, texto, enlace, url, title, grupo, desde, desde_cop, unidad, precio_pendiente, caja}), titulo, intro, id.
+  Parámetros: items (lista {titulo, texto, enlace, url, title, grupo, desde, desde_cop, unidad, precio_pendiente, caja, par, externo}), titulo, intro, id.
+    par (desde v0.11.11): tarjeta ancha debajo de la primera, que entonces ocupa una sola fila (la amarilla ya no queda alta y vacía). externo: el enlace abre en otra pestaña.
     caja (opcional, para la tarjeta ancha): {titulo, texto, boton, mensaje, ubicacion}: una caja blanca con la pieza de IA y un botón de contorno
     a WhatsApp, para llenar el alto de la primera tarjeta (pedido del documento de Since, 2026-12-16).
 {%- endcomment -%}
@@ -13,7 +14,7 @@
     </div>
     <div class="bento">
       {%- for s in include.items %}
-      <article class="bento__t">
+      <article class="bento__t{% if s.par %} bento__t--par{% endif %}">
         {% include tema/grupo.html tipo=s.grupo %}
         {%- if s.caja %}
         <div class="bento__caja">
@@ -28,7 +29,7 @@
           {%- if s.desde %}<p class="bento__precio">Desde <b>${{ s.desde }}</b> {{ site.moneda }} {{ s.unidad }}</p>
           {%- elsif s.desde_cop %}<p class="bento__precio">Desde <b>${% include tema/precio.html cop=s.desde_cop %}</b> {{ site.moneda }} {{ s.unidad }}</p>
           {%- elsif s.precio_pendiente %}<p class="bento__precio">Desde <span class="pendiente">[dato]</span> {{ site.moneda }} {{ s.unidad }}</p>{% endif %}
-          <a class="flecha" href="{{ s.url | relative_url }}"{% if s.title %} title="{{ s.title }}"{% endif %}><span>{{ s.enlace }}</span></a>
+          <a class="flecha" href="{{ s.url | relative_url }}"{% if s.title %} title="{{ s.title }}"{% endif %}{% if s.externo %} target="_blank" rel="noopener"{% endif %}><span>{{ s.enlace }}</span></a>
         </div>
       </article>
       {%- endfor %}

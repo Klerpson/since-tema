@@ -1,0 +1,38 @@
+{%- comment -%}
+  Reseñas de Google en tarjetas (desde v0.11.11, pedido de Sebastián del 19-dic-2026): las opiniones reales de la ficha, completas y con enlace a la original.
+  Arriba, el resumen (promedio, estrellas y total) con el botón a la ficha. Las tarjetas van en columnas (como un muro); un texto largo se corta a 9 líneas
+  en pantalla, pero está completo en el HTML. Carga testimonios.css.
+  Parámetros: id, titulo, intro, items (lista {nombre, rol, texto, url}), promedio (texto, «5,0»), total, ficha_url, pie (HTML bajo las tarjetas).
+{%- endcomment -%}
+<section class="banda resenas" id="{{ include.id }}" aria-labelledby="{{ include.id }}-t">
+  <div class="ancho pila">
+    <div class="resenas__cabeza aparece">
+      <div class="cabeza">
+        <h2 id="{{ include.id }}-t">{{ include.titulo }}</h2>
+        {%- if include.intro %}<p>{{ include.intro }}</p>{% endif %}
+      </div>
+      <a class="resenas__resumen" href="{{ include.ficha_url }}" target="_blank" rel="noopener" title="Opiniones de Since en Google Maps">
+        <b>{{ include.promedio }}</b>
+        <span class="resenas__estrellas" aria-hidden="true">★★★★★</span>
+        <span>{{ include.total }} opiniones en Google</span>
+        <span class="resenas__ver">Ver la ficha ↗</span>
+      </a>
+    </div>
+    <ul class="resenas__muro">
+      {%- for r in include.items %}
+      <li class="resenas__tarjeta">
+        <figure>
+          <figcaption>
+            <span class="resenas__inicial" aria-hidden="true">{{ r.nombre | slice: 0 }}</span>
+            <span><strong>{{ r.nombre }}</strong>{% if r.rol %}<small>{{ r.rol }}</small>{% else %}<small>Opinión en Google</small>{% endif %}</span>
+          </figcaption>
+          <span class="resenas__estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote{% if r.url %} cite="{{ r.url }}"{% endif %}><p>{{ r.texto | newline_to_br }}</p></blockquote>
+          {%- if r.url %}<a class="resenas__enlace" href="{{ r.url }}" target="_blank" rel="noopener" title="Opinión de {{ r.nombre }} en Google">Leer en Google ↗</a>{% endif %}
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- if include.pie %}<p class="resenas__pie">{{ include.pie }}</p>{% endif %}
+  </div>
+</section>
