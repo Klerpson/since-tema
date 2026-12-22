@@ -4,7 +4,7 @@ Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su pl
 
 ## Publicación: no se publica; es la gema del tema de los sitios de Since
 
-- La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data`, `_sass` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. since-mexico la carga en local con `path: "../since-tema"` y, para publicar, con `git:` y la etiqueta de versión (hoy `v0.2.0`).
+- La gema (`since-tema.gemspec`, que empaqueta `_layouts`, `_includes`, `_data`, `_sass` y `assets`) la usan los sitios de Since en México, Colombia y Ecuador. Cada sitio la carga con `git:` en su `Gemfile`, fijada con `tag:` o `ref:`; la versión que usa se lee ahí.
 - Un cambio aquí llega a un sitio solo cuando ese sitio sube de etiqueta. Un cambio de versión sube `spec.version` en el gemspec, la cabecera de `_sass/since/tema.css` y una etiqueta `vX.Y.Z`.
 - Push y etiquetas: solo con el sí de la persona que dirige el trabajo para esta tarea (regla 7 del protocolo del equipo).
 
