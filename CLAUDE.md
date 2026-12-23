@@ -1,5 +1,7 @@
 # since-tema: reglas propias de la gema del tema de Since
 
+> Congelado: los sitios de Since no reciben cambios hasta ser clientes SEO, y esta gema tampoco; solo se tocan archivos de contexto (lista en ~/dev/centro/sitios.md). Desde el 2026-12-19.
+
 Este repo no tiene `_plans`: es una gema de tema, no un sitio. Su estado y su plan viven en los sitios que la usan: `~/dev/sitios/since-mexico/_plans/estrategia/04-TEMA-COMPARTIDO.md` y `~/dev/sitios/since-web/_plans/planes/2026-12-02-mexico-y-rediseno.md`. Las reglas comunes del equipo están en las skills (protocolo del equipo, `metodo-web`, `redaccion-geo`): no se repiten aquí.
 
 ## Publicación: no se publica; es la gema del tema de los sitios de Since
